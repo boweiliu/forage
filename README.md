@@ -1,5 +1,11 @@
 # Forage
 
+## Sapiens Hackathon
+
+- December 5, 2026
+- Names of contributors: Bowei and Cayden
+- Track: Thinking
+
 Forage is an early prototype for helping students meet outside their usual circles. The idea is to bring a small group together for one new experience each week.
 
 The prototype includes a landing page and two alternate designs. The signup form is a demo and doesn't send or store email addresses.
