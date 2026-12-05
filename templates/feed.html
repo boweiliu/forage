@@ -1,0 +1,38 @@
+{% extends "_base.html" %}
+{% block title %}Feed — Forage{% endblock %}
+{% block extra_css %}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.card{background:var(--ink2);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:10px;transition:border-color .15s,transform .15s}
+.card:hover{border-color:var(--lime);transform:translateY(-2px)}
+.card h3{font-size:20px;letter-spacing:-.5px}
+.card p{font-size:13px;line-height:1.55;color:var(--muted)}
+.card .go{margin-top:auto;font-size:13px;font-weight:700;color:var(--paper)}
+.daynote{font-size:13px;color:var(--muted);margin-top:22px}
+{% endblock %}
+{% block content %}
+<section class="hero"><div class="wrap">
+  <div class="eyebrow">Feed</div>
+  <h1 class="display">Today's picks.</h1>
+  <p class="lede">Cards are sources, not posts. A bounded set for today — not an infinite scroll.</p>
+</div></section>
+<section class="section"><div class="wrap">
+  <div class="chips" aria-label="Filter by medium">
+    <button class="chip" aria-pressed="true">Events</button>
+    <button class="chip" aria-pressed="true">Places</button>
+    <button class="chip" aria-pressed="false">People</button>
+    <button class="chip" aria-pressed="true">Sources</button>
+    <a class="chip" href="/settings">Change mediums</a>
+  </div>
+  <div class="cards">
+    {% for slug, s in sources.items() %}
+    <a class="card" href="/source/{{ slug }}">
+      <span class="type">{{ s.type }}</span>
+      <h3>{{ s.title }}</h3>
+      <p>{{ s.why }}</p>
+      <span class="go">Open &rarr;</span>
+    </a>
+    {% endfor %}
+  </div>
+  <p class="daynote">Six sources, filtered by the mediums you picked. Come back tomorrow for a fresh set.</p>
+</div></section>
+{% endblock %}

@@ -1,0 +1,55 @@
+{% extends "_base.html" %}
+{% block title %}My thread — Forage{% endblock %}
+{% block extra_css %}
+.thread{max-width:760px}
+.entry{display:flex;gap:16px;padding:20px 0;border-bottom:1px solid var(--line)}
+.mark{flex:0 0 auto;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#22301f;color:var(--lime)}
+.mark svg{width:18px;height:18px}
+.entry .body-wrap{min-width:0}
+.entry h3{font-size:17px;letter-spacing:-.3px}
+.entry .meta{font-size:12px;color:var(--muted);margin-top:4px}
+.entry .body{font-size:14px;color:#c3cbc1;margin-top:8px;line-height:1.55;font-style:italic}
+.entry .share{display:inline-block;margin-top:10px;font-size:12px;font-weight:700;color:var(--lime)}
+.ladder{display:flex;gap:10px;margin:14px 0 8px;flex-wrap:wrap}
+.rung{font-size:12px;padding:7px 13px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.rung.on{background:var(--lime);color:var(--ink);border-color:var(--lime);font-weight:700}
+{% endblock %}
+{% block content %}
+<section class="section"><div class="wrap">
+  <div class="eyebrow">My thread</div>
+  <h1 class="display" style="font-size:clamp(34px,5vw,54px);margin:14px 0">Your forages.</h1>
+  <p class="lede">The running record, and the raw material for posting. <a href="/settings" style="color:var(--lime)">Diet settings</a></p>
+  <div class="ladder" aria-label="Tier">
+    <span class="rung on">Tier 1 · one-off try</span>
+    <span class="rung">Tier 2 · new hobby</span>
+    <span class="rung">Tier 3 · identity spike</span>
+  </div>
+  <div class="thread">
+    <article class="entry">
+      <span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 12.5 9.5 18 20 6"/></svg></span>
+      <div class="body-wrap">
+        <h3>Salsa night at La Peña</h3>
+        <div class="meta">Event · went · last week</div>
+        <a class="share" href="#">Share this &rarr;</a>
+      </div>
+    </article>
+    <article class="entry">
+      <span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h14l-4 7 4 7H5l4-7Z"/></svg></span>
+      <div class="body-wrap">
+        <h3>Tiny Book Club</h3>
+        <div class="body">"The crowd was the point, not the books. Go with someone who knows the regulars."</div>
+        <div class="meta">Event · note · 2 weeks ago</div>
+        <a class="share" href="#">Share this &rarr;</a>
+      </div>
+    </article>
+    <article class="entry">
+      <span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 12.5 9.5 18 20 6"/></svg></span>
+      <div class="body-wrap">
+        <h3>A new Ethiopian spot</h3>
+        <div class="meta">Place · went · 3 weeks ago</div>
+        <a class="share" href="#">Share this &rarr;</a>
+      </div>
+    </article>
+  </div>
+</div></section>
+{% endblock %}

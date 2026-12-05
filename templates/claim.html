@@ -1,0 +1,23 @@
+{% extends "_base.html" %}
+{% block title %}Claim a source — Forage{% endblock %}
+{% block extra_css %}
+.steps{max-width:680px;margin-top:24px;display:flex;flex-direction:column;gap:14px}
+.step{background:var(--ink2);border:1px solid var(--line);border-radius:12px;padding:20px;display:flex;gap:16px}
+.num{flex:0 0 auto;width:28px;height:28px;border-radius:50%;background:var(--lime);color:var(--ink);display:grid;place-items:center;font-weight:700;font-size:14px}
+.step h3{font-size:17px;margin:0 0 6px}
+.step p{font-size:14px;color:var(--muted);line-height:1.55;margin:0}
+{% endblock %}
+{% block content %}
+<section class="section"><div class="wrap">
+  <a class="back" href="/owners">&larr; Back</a>
+  <div class="eyebrow">Site owners</div>
+  <h1 class="display" style="font-size:clamp(32px,5vw,50px);margin:14px 0">Claim your site.</h1>
+  <p class="lede">Find the source, prove you run it, then fill in what people see.</p>
+  <div class="steps">
+    <div class="step"><span class="num">1</span><div><h3>Find the source</h3><p>Search for your event, restaurant, or page. If it is missing, create it.</p></div></div>
+    <div class="step"><span class="num">2</span><div><h3>Prove you run it</h3><p>Match an email domain, a social handle, or ask for manual review.</p></div></div>
+    <div class="step"><span class="num">3</span><div><h3>Fill it in</h3><p>Name, description, links, images — the things the public source page shows.</p></div></div>
+  </div>
+  <div class="actions"><a class="button" href="/owners">Continue to dashboard</a></div>
+</div></section>
+{% endblock %}

@@ -1,0 +1,47 @@
+{% extends "_base.html" %}
+{% block title %}Record a forage — Forage{% endblock %}
+{% block extra_css %}
+.levels{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:24px 0;max-width:760px}
+.level{background:var(--ink2);border:1.5px solid var(--line);border-radius:12px;padding:20px;text-align:left;color:var(--paper)}
+.level:hover{border-color:#4a5748}
+.level[aria-pressed="true"]{border-color:var(--lime);background:#22301f}
+.level h3{font-size:18px;margin-bottom:6px}
+.level p{font-size:13px;color:var(--muted);line-height:1.5}
+.editor{max-width:640px}
+.editor textarea{width:100%;min-height:120px;padding:14px;border:1px solid #4a5748;border-radius:10px;background:var(--ink2);color:var(--paper);font:inherit;font-size:15px;resize:vertical}
+.editor .row{display:flex;gap:14px;align-items:center;margin-top:14px;flex-wrap:wrap}
+{% endblock %}
+{% block content %}
+<section class="section"><div class="wrap">
+  <a class="back" href="/feed">&larr; Back</a>
+  <div class="eyebrow">Record</div>
+  <h1 class="display" style="font-size:clamp(34px,5vw,54px);margin:14px 0">What happened?</h1>
+  <p class="lede">The friction is the product, so the smallest version has to be one tap.</p>
+  <div class="levels" role="group" aria-label="How much to record">
+    <button class="level" type="button" data-level="tick" aria-pressed="true"><h3>Tick</h3><p>I went / I did it. One tap.</p></button>
+    <button class="level" type="button" data-level="note" aria-pressed="false"><h3>Note</h3><p>A tweet-length reaction.</p></button>
+    <button class="level" type="button" data-level="long" aria-pressed="false"><h3>Writeup</h3><p>A longer writeup or a video.</p></button>
+  </div>
+  <div class="editor">
+    <textarea id="body" placeholder="Optional — what was it like? (used for a note or a writeup)"></textarea>
+    <div class="row">
+      <button class="button" id="save" type="button">Save to my thread</button>
+      <span class="subtle" id="status"></span>
+    </div>
+  </div>
+</div></section>
+{% endblock %}
+{% block script %}
+<script>
+const levels = Array.from(document.querySelectorAll('.level'));
+levels.forEach(b => b.addEventListener('click', () => {
+  levels.forEach(x => x.setAttribute('aria-pressed', 'false'));
+  b.setAttribute('aria-pressed', 'true');
+}));
+document.getElementById('save').addEventListener('click', () => {
+  const lvl = document.querySelector('.level[aria-pressed="true"]').dataset.level;
+  document.getElementById('status').textContent =
+    lvl === 'tick' ? 'Saved. A tick on your thread.' : 'Saved to your thread.';
+});
+</script>
+{% endblock %}

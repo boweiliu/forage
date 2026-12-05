@@ -1,0 +1,24 @@
+{% extends "_base.html" %}
+{% block title %}Interested people — Forage{% endblock %}
+{% block extra_css %}
+.people{max-width:720px;margin-top:22px;display:flex;flex-direction:column;gap:10px}
+.person{background:var(--ink2);border:1px solid var(--line);border-radius:10px;padding:16px 18px;display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap}
+.person .who b{font-size:15px}
+.person .who span{display:block;font-size:12px;color:var(--muted);margin-top:3px}
+.person .opts{display:flex;gap:8px}
+.person .opts .button{min-height:36px;padding:7px 14px;font-size:13px}
+{% endblock %}
+{% block content %}
+<section class="section"><div class="wrap">
+  <a class="back" href="/owners">&larr; Back</a>
+  <div class="eyebrow">Site owners</div>
+  <h1 class="display" style="font-size:clamp(32px,5vw,50px);margin:14px 0">Interested people.</h1>
+  <p class="lede">The named people who said interested — never who bounced. A contact path only where the person opted in.</p>
+  <div class="people">
+    <div class="person"><div class="who"><b>Jordan R.</b><span>Said interested in Salsa Night · 2 days ago</span></div><div class="opts"><button class="button" type="button">Invite</button></div></div>
+    <div class="person"><div class="who"><b>Priya M.</b><span>Said interested in Salsa Night · 4 days ago</span></div><div class="opts"><button class="button" type="button">Invite</button></div></div>
+    <div class="person"><div class="who"><b>Sam T.</b><span>Said interested in Tiny Book Club · 1 week ago</span></div><div class="opts"><button class="button" type="button">Invite</button></div></div>
+  </div>
+  <p class="footnote">Sample list. We hand you the list; we do not message people on your behalf.</p>
+</div></section>
+{% endblock %}

@@ -41,6 +41,14 @@ h1.display em{font-style:normal;color:var(--lime)}
 .section{padding:44px 0 64px}
 .hero{padding:72px 0 40px}
 .footnote{margin-top:26px;font-size:13px;color:var(--muted)}
+.back{font-size:13px;color:var(--muted);display:inline-block;margin-bottom:16px}
+.back:hover{color:var(--paper)}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 26px}
+.chip{border:1px solid var(--line);background:var(--ink2);color:#c7cfc5;border-radius:999px;padding:8px 14px;font-size:13px;font-weight:600;text-decoration:none;display:inline-block}
+.chip:hover{border-color:#4a5748}
+.chip[aria-pressed="true"]{background:var(--lime);color:var(--ink);border-color:var(--lime)}
+.type{font-size:11px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--lime)}
 .block-title{font-size:22px;letter-spacing:-.4px}
 .subtle{font-size:13px;color:var(--muted)}
 @media(max-width:720px){.wrap{padding:0 20px}h1.display{font-size:44px;letter-spacing:-2px}}
@@ -51,8 +59,11 @@ h1.display em{font-style:normal;color:var(--lime)}
 <header class="topbar"><div class="wrap">
   <a class="brand" href="/">{% include "_logo.html" %}forage</a>
   <nav class="topnav" aria-label="Entry points">
+    <a href="/" {% if not screen %}aria-current="page"{% endif %}>Home</a>
     <a href="/start" {% if screen == 'start' %}aria-current="page"{% endif %}>New here</a>
     <a href="/home" {% if screen == 'home' %}aria-current="page"{% endif %}>Returning</a>
+    <a href="/feed" {% if screen == 'feed' %}aria-current="page"{% endif %}>Feed</a>
+    <a href="/thread" {% if screen == 'thread' %}aria-current="page"{% endif %}>Thread</a>
     <a href="/owners" {% if screen == 'owners' %}aria-current="page"{% endif %}>Site owners</a>
   </nav>
 </div></header>
