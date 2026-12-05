@@ -15,8 +15,8 @@ CREATE TABLE IF NOT EXISTS sources (
   slug          TEXT NOT NULL UNIQUE,
   kind          TEXT NOT NULL,            -- event | video | newsletter | book | review | sample
   title         TEXT NOT NULL,            -- the thing itself, as its maker named it
-  field         TEXT NOT NULL,            -- the field of ideas it opens onto
-  medium        TEXT NOT NULL,            -- how you enter it: "Talk + discussion", "YouTube channel"
+  field         TEXT NOT NULL DEFAULT '', -- the field of ideas it opens onto
+  medium        TEXT NOT NULL DEFAULT '', -- how you enter it: "Talk + discussion", "YouTube channel"
   idea          TEXT NOT NULL DEFAULT '', -- the idea at stake, one line
   why           TEXT NOT NULL DEFAULT '',
   adventure     TEXT NOT NULL DEFAULT '', -- the way in

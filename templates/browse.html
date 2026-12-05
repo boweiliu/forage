@@ -19,7 +19,7 @@
   </form>
   <div class="chips" aria-label="Kind">
     <a class="chip" href="/browse{% if query %}?q={{ query|urlencode }}{% endif %}" aria-pressed="{{ 'true' if not kind else 'false' }}">Everything</a>
-    {% for k, label in [('event','Events'),('video','Watch'),('newsletter','Read'),('book','Books'),('review','Reviews')] %}
+    {% for k, label in [('event','Events'),('video','Watch'),('audio','Listen'),('newsletter','Read'),('book','Books'),('review','Reviews')] %}
     <a class="chip" href="/browse?kind={{ k }}{% if query %}&q={{ query|urlencode }}{% endif %}" aria-pressed="{{ 'true' if kind == k else 'false' }}">{{ label }} ({{ counts[k] }})</a>
     {% endfor %}
   </div>

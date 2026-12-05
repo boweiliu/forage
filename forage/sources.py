@@ -12,10 +12,13 @@ import sqlite3
 from datetime import UTC, datetime
 from typing import Any
 
+from forage import luma
+
 # kind -> (what the user picks on /start, how a card labels it)
 KINDS: dict[str, tuple[str, str]] = {
     "event": ("events", "Event"),
     "video": ("sources", "Watch"),
+    "audio": ("sources", "Listen"),
     "newsletter": ("sources", "Read"),
     "book": ("sources", "Book"),
     "review": ("sources", "Review"),
@@ -50,9 +53,17 @@ def decode(row: sqlite3.Row | None) -> dict[str, Any] | None:
     for name in JSON_FIELDS:
         out[name] = json.loads(out[name] or "[]")
     out["raw"] = json.loads(out["raw"] or "{}")
+    out["original_html"] = _original_html(out)
     out["group"] = group_of(out["kind"])
     out["kind_label"] = KINDS.get(out["kind"], ("", out["kind"].title()))[1]
     return out
+
+
+def _original_html(source: dict[str, Any]) -> str:
+    """The source's own description, rendered as it was written (events only; catalog entries link out)."""
+    if source["origin"] != "luma":
+        return ""
+    return luma.description_html((source["raw"].get("detail") or {}).get("description_mirror"))
 
 
 def _unique_slug(conn: sqlite3.Connection, base: str) -> str:

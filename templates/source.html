@@ -26,7 +26,7 @@
   {% if source.idea %}<p class="idea-line">&ldquo;{{ source.idea }}&rdquo;</p>{% endif %}
 
   {% if source.why %}<div class="block"><h3>Why this is your adventure</h3><p>{{ source.why }}</p></div>{% endif %}
-  {% if source.learn %}<div class="block"><h3>What you could learn</h3><ul>{% for p in source.learn %}<li>{{ p }}</li>{% endfor %}</ul></div>{% endif %}
+  {% if source.learn %}<div class="block"><h3>What you would come away with</h3><ul>{% for p in source.learn %}<li>{{ p }}</li>{% endfor %}</ul></div>{% endif %}
   {% if source.insider %}<div class="block"><h3>A glimpse into their world</h3><p>{{ source.insider }}</p></div>{% endif %}
   {% if source.audience %}<div class="block"><h3>{{ "Who's in the room" if source.kind == 'event' else 'Who made it' }}</h3><p>{{ source.audience }}</p></div>{% endif %}
   {% if source.adventure %}<div class="block"><h3>A way in</h3><p>{{ source.adventure }}</p></div>{% endif %}
