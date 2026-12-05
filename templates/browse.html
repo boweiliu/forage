@@ -1,0 +1,40 @@
+{% extends "_base.html" %}
+{% from "_card.html" import card %}
+{% block title %}Browse — Forage{% endblock %}
+{% block extra_css %}{% include "_cards_css.html" %}
+.search{display:flex;gap:10px;margin:0 0 6px;flex-wrap:wrap}
+.search input{flex:1;min-width:220px;max-width:420px;padding:11px 14px;border:1px solid #4a5748;border-radius:9px;background:var(--ink2);color:var(--paper);font-size:15px}
+.pager{display:flex;gap:16px;align-items:center;margin-top:26px;font-size:14px}
+.pager a{color:var(--lime);font-weight:600}
+{% endblock %}
+{% block content %}
+<section class="section"><div class="wrap">
+  <a class="back" href="/feed">&larr; Today's set</a>
+  <div class="eyebrow">Browse</div>
+  <h1 class="display" style="font-size:clamp(34px,5vw,54px);margin:14px 0">Everything, {{ total }} doorways.</h1>
+  <form class="search" action="/browse" method="get">
+    {% if kind %}<input type="hidden" name="kind" value="{{ kind }}">{% endif %}
+    <input type="search" name="q" value="{{ query }}" placeholder="Search by field, idea, or what you could learn" aria-label="Search">
+    <button class="button outline" type="submit" style="min-height:44px">Search</button>
+  </form>
+  <div class="chips" aria-label="Kind">
+    <a class="chip" href="/browse{% if query %}?q={{ query|urlencode }}{% endif %}" aria-pressed="{{ 'true' if not kind else 'false' }}">Everything</a>
+    {% for k, label in [('event','Events'),('video','Watch'),('newsletter','Read'),('book','Books'),('review','Reviews')] %}
+    <a class="chip" href="/browse?kind={{ k }}{% if query %}&q={{ query|urlencode }}{% endif %}" aria-pressed="{{ 'true' if kind == k else 'false' }}">{{ label }} ({{ counts[k] }})</a>
+    {% endfor %}
+  </div>
+  {% if sources %}
+  <div class="cards">{% for s in sources %}{{ card(s) }}{% endfor %}</div>
+  {% if pages > 1 %}
+  <div class="pager">
+    {% set base = '/browse?' ~ (('kind=' ~ kind ~ '&') if kind else '') ~ (('q=' ~ (query|urlencode) ~ '&') if query else '') %}
+    {% if page > 1 %}<a href="{{ base }}page={{ page - 1 }}">&larr; Newer</a>{% endif %}
+    <span class="subtle">Page {{ page }} of {{ pages }}</span>
+    {% if page < pages %}<a href="{{ base }}page={{ page + 1 }}">More &rarr;</a>{% endif %}
+  </div>
+  {% endif %}
+  {% else %}
+  <p class="empty">Nothing matches that.</p>
+  {% endif %}
+</div></section>
+{% endblock %}

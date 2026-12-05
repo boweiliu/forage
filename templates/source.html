@@ -1,27 +1,49 @@
 {% extends "_base.html" %}
-{% block title %}{{ source.field }} — Forage{% endblock %}
+{% block title %}{{ source.title }} — Forage{% endblock %}
 {% block extra_css %}
 .idea-line{font-family:'Space Grotesk',sans-serif;font-size:clamp(22px,3.4vw,32px);line-height:1.2;letter-spacing:-.8px;color:var(--lime);max-width:780px;margin:8px 0}
 .block{margin:24px 0;max-width:720px}
 .block h3{font-size:12px;text-transform:uppercase;letter-spacing:1.2px;color:var(--muted);margin-bottom:8px}
 .block p{font-size:15px;color:#c6cec3;line-height:1.65}
 .block ul{margin:0;padding-left:18px;color:#c6cec3;font-size:15px;line-height:1.7}
+.when{font-size:15px;color:var(--paper);margin:4px 0 0}
+.when span{color:var(--muted)}
+.original{max-width:720px;margin-top:34px;border-top:1px solid var(--line);padding-top:16px}
+.original summary{cursor:pointer;font-size:13px;color:var(--muted)}
+.original .body{margin-top:14px;font-size:14px;color:#aeb8ac;line-height:1.65}
+.original .body p{margin:0 0 10px}
+.original .body h4{margin:16px 0 6px;font-size:14px;color:var(--paper)}
+.original .src{font-size:12px;color:var(--muted);margin-top:12px;word-break:break-all}
 {% endblock %}
 {% block content %}
 <section class="section"><div class="wrap">
   <a class="back" href="/feed">&larr; Back to the feed</a>
-  <div class="eyebrow">{{ source.medium }}</div>
-  <h1 class="display" style="font-size:clamp(32px,5vw,54px);margin:14px 0 2px">{{ source.field }}</h1>
-  <p class="idea-line">&ldquo;{{ source.idea }}&rdquo;</p>
+  <div class="eyebrow">{{ source.kind_label }} &middot; {{ source.field }}</div>
+  <h1 class="display" style="font-size:clamp(32px,5vw,54px);margin:14px 0 2px">{{ source.title }}</h1>
+  {% if source.kind == 'event' and source.starts_at %}
+  <p class="when">{{ source.starts_at|when }}{% if source.venue %} <span>&middot; {{ source.venue }}</span>{% endif %}</p>
+  {% endif %}
+  {% if source.idea %}<p class="idea-line">&ldquo;{{ source.idea }}&rdquo;</p>{% endif %}
 
-  <div class="block"><h3>Why this is your adventure</h3><p>{{ source.why }}</p></div>
-  <div class="block"><h3>A way in</h3><p>{{ source.adventure }}</p></div>
-  <div class="block"><h3>What you might take away</h3><ul>{% for p in source.ponder %}<li>{{ p }}</li>{% endfor %}</ul></div>
-  <div class="block"><h3>Threads from others</h3><p>{{ source.others }}</p></div>
+  {% if source.why %}<div class="block"><h3>Why this is your adventure</h3><p>{{ source.why }}</p></div>{% endif %}
+  {% if source.learn %}<div class="block"><h3>What you could learn</h3><ul>{% for p in source.learn %}<li>{{ p }}</li>{% endfor %}</ul></div>{% endif %}
+  {% if source.insider %}<div class="block"><h3>A glimpse into their world</h3><p>{{ source.insider }}</p></div>{% endif %}
+  {% if source.audience %}<div class="block"><h3>{{ "Who's in the room" if source.kind == 'event' else 'Who made it' }}</h3><p>{{ source.audience }}</p></div>{% endif %}
+  {% if source.adventure %}<div class="block"><h3>A way in</h3><p>{{ source.adventure }}</p></div>{% endif %}
+  {% if source.ponder %}<div class="block"><h3>What you might take away</h3><ul>{% for p in source.ponder %}<li>{{ p }}</li>{% endfor %}</ul></div>{% endif %}
 
   <div class="actions">
-    <a class="button" href="/record">Start a thread</a>
+    {% if source.url %}<a class="button" href="{{ source.url }}" target="_blank" rel="noopener">{{ 'Go to the event' if source.kind == 'event' else 'Open it' }} &nearr;</a>{% endif %}
+    <a class="button outline" href="/record">Start a thread</a>
     <button class="button outline" type="button" onclick="this.textContent='Noted. We will find you another field.'">Not my field</button>
   </div>
+
+  {% if source.original_html or source.url %}
+  <details class="original">
+    <summary>The original listing</summary>
+    {% if source.original_html %}<div class="body">{{ source.original_html|safe }}</div>{% endif %}
+    {% if source.url %}<p class="src">From <a href="{{ source.url }}" target="_blank" rel="noopener" style="color:var(--lime)">{{ source.url }}</a></p>{% endif %}
+  </details>
+  {% endif %}
 </div></section>
 {% endblock %}

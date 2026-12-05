@@ -1,0 +1,10 @@
+{% macro card(s) %}
+<a class="card" href="/source/{{ s.slug }}">
+  <span class="medium">{{ s.kind_label }}{% if s.kind == 'event' and s.starts_at %} &middot; {{ s.starts_at|when }}{% elif s.medium %} &middot; {{ s.medium }}{% endif %}</span>
+  <h3>{{ s.title }}</h3>
+  {% if s.idea %}<p class="idea">&ldquo;{{ s.idea }}&rdquo;</p>{% endif %}
+  {% if s.ponder %}<p class="ponder">Leave thinking about {{ s.ponder|join(', ') }}.</p>{% endif %}
+  <span class="field-tag">{{ s.field }}</span>
+  <span class="go">{% if s.kind == 'event' %}See what you could learn{% else %}Enter this field{% endif %} &rarr;</span>
+</a>
+{% endmacro %}

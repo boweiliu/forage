@@ -1,41 +1,27 @@
 {% extends "_base.html" %}
+{% from "_card.html" import card %}
 {% block title %}Feed — Forage{% endblock %}
-{% block extra_css %}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
-.card{background:var(--ink2);border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:10px;transition:border-color .15s,transform .15s}
-.card:hover{border-color:var(--lime);transform:translateY(-2px)}
-.medium{font-size:11px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted)}
-.card h3{font-size:22px;letter-spacing:-.6px}
-.card .idea{font-size:15px;color:var(--paper);line-height:1.5;font-style:italic}
-.card .ponder{font-size:12px;color:var(--muted);line-height:1.5}
-.card .go{margin-top:auto;font-size:13px;font-weight:700;color:var(--lime)}
-.daynote{font-size:13px;color:var(--muted);margin-top:22px}
-{% endblock %}
+{% block extra_css %}{% include "_cards_css.html" %}{% endblock %}
 {% block content %}
 <section class="hero"><div class="wrap">
   <div class="eyebrow">Feed</div>
   <h1 class="display">Fields to<br><em>wander into.</em></h1>
-  <p class="lede">Each site is a doorway into a field of ideas — an idea at stake, a way in, and something to think about after. Not a thing to consume.</p>
+  <p class="lede">Each one is a doorway into a field of ideas — an idea at stake, a way in, and something to think about after. Not a thing to consume.</p>
 </div></section>
 <section class="section"><div class="wrap">
-  <div class="chips" aria-label="Filter by medium">
-    <button class="chip" aria-pressed="true">Events</button>
-    <button class="chip" aria-pressed="true">Places</button>
-    <button class="chip" aria-pressed="false">People</button>
-    <button class="chip" aria-pressed="true">Sources</button>
+  <div class="chips" aria-label="Browse by kind">
+    <a class="chip" href="/browse?kind=event">Events ({{ counts.event }})</a>
+    <a class="chip" href="/browse?kind=video">Watch ({{ counts.video }})</a>
+    <a class="chip" href="/browse?kind=newsletter">Read ({{ counts.newsletter }})</a>
+    <a class="chip" href="/browse?kind=book">Books ({{ counts.book }})</a>
+    <a class="chip" href="/browse?kind=review">Reviews ({{ counts.review }})</a>
     <a class="chip" href="/settings">Change mediums</a>
   </div>
-  <div class="cards">
-    {% for slug, s in sources.items() %}
-    <a class="card" href="/source/{{ slug }}">
-      <span class="medium">{{ s.medium }}</span>
-      <h3>{{ s.field }}</h3>
-      <p class="idea">&ldquo;{{ s.idea }}&rdquo;</p>
-      <p class="ponder">Leave thinking about {{ s.ponder|join(', ') }}.</p>
-      <span class="go">Enter this field &rarr;</span>
-    </a>
-    {% endfor %}
-  </div>
-  <p class="daynote">Six fields, filtered by the mediums you picked. Come back tomorrow for a fresh set.</p>
+  {% if sources %}
+  <div class="cards">{% for s in sources %}{{ card(s) }}{% endfor %}</div>
+  <p class="daynote">Today's set. Come back tomorrow for a fresh one, or <a href="/browse" style="color:var(--lime);font-weight:600">browse everything</a>.</p>
+  {% else %}
+  <p class="empty">Nothing here yet.</p>
+  {% endif %}
 </div></section>
 {% endblock %}
