@@ -1,0 +1,72 @@
+{% extends "_base.html" %}
+{% block title %}Site owners — Forage{% endblock %}
+{% block extra_css %}
+.sites{display:flex;flex-direction:column;gap:26px}
+.site{background:var(--ink2);border:1px solid var(--line);border-radius:14px;padding:24px}
+.site header{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.site h2{font-size:24px;letter-spacing:-.5px}
+.button.small{min-height:40px;padding:9px 16px;font-size:13px}
+.funnel{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:20px 0}
+.stat{background:var(--ink);border:1px solid var(--line);border-radius:10px;padding:16px}
+.stat b{font-family:'Space Grotesk',sans-serif;font-size:30px;letter-spacing:-1px;display:block}
+.stat span{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+.stat.went b{color:var(--lime)}
+.stat.bounced b{color:var(--peach)}
+.why h3{font-size:14px;color:#c7cfc5;margin-bottom:10px}
+.why ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.why li{font-size:14px;color:var(--muted);line-height:1.5;font-style:italic;border-left:2px solid var(--peach);padding-left:12px}
+@media(max-width:680px){.funnel{grid-template-columns:repeat(2,1fr)}}
+{% endblock %}
+{% block content %}
+<section class="hero"><div class="wrap">
+  <div class="eyebrow">Site owners</div>
+  <h1 class="display">Your sites.</h1>
+  <p class="lede">Who's coming, who's interested, and why people stay or bounce.</p>
+</div></section>
+
+<section class="section"><div class="wrap">
+  <div class="sites">
+    <article class="site">
+      <header>
+        <h2>Salsa Night @ Berkeley</h2>
+        <button class="button small" type="button">Invite the interested</button>
+      </header>
+      <div class="funnel">
+        <div class="stat"><b>210</b><span>Introduced</span></div>
+        <div class="stat"><b>64</b><span>Interested</span></div>
+        <div class="stat went"><b>38</b><span>Went</span></div>
+        <div class="stat bounced"><b>26</b><span>Bounced</span></div>
+      </div>
+      <div class="why">
+        <h3>Why people bounced</h3>
+        <ul>
+          <li>"Loud room, couldn't hear the host."</li>
+          <li>"Too far for a weeknight."</li>
+          <li>"Didn't know anyone there."</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="site">
+      <header>
+        <h2>Tiny Book Club</h2>
+        <button class="button small" type="button">Invite the interested</button>
+      </header>
+      <div class="funnel">
+        <div class="stat"><b>140</b><span>Introduced</span></div>
+        <div class="stat"><b>51</b><span>Interested</span></div>
+        <div class="stat went"><b>29</b><span>Went</span></div>
+        <div class="stat bounced"><b>22</b><span>Bounced</span></div>
+      </div>
+      <div class="why">
+        <h3>Why people bounced</h3>
+        <ul>
+          <li>"Thought it was a bigger group."</li>
+          <li>"Didn't finish the book in time."</li>
+        </ul>
+      </div>
+    </article>
+  </div>
+  <p class="footnote">Numbers are sample data for the moment — this is the shape, not real traffic.</p>
+</div></section>
+{% endblock %}

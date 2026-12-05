@@ -1,0 +1,94 @@
+{% extends "_base.html" %}
+{% block title %}Start — Forage{% endblock %}
+{% block extra_css %}
+.choices{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px;margin-top:8px}
+.choice{background:var(--ink2);border:1.5px solid var(--line);border-radius:12px;padding:20px 18px;display:flex;flex-direction:column;gap:12px;text-align:left;color:var(--paper);transition:border-color .12s,background .12s}
+.choice:hover{border-color:#4a5748}
+.choice .choice-ico{width:36px;height:36px;border-radius:9px;background:#2b372b;display:grid;place-items:center;color:var(--lime)}
+.choice .choice-ico svg{width:20px;height:20px}
+.choice-name{font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:600;letter-spacing:-.4px}
+.choice-desc{font-size:13px;line-height:1.5;color:var(--muted)}
+.choice[aria-pressed="true"]{border-color:var(--lime);background:#22301f}
+.choice[aria-pressed="true"] .choice-ico{background:var(--lime);color:var(--ink)}
+.freeform{margin-top:16px;max-width:460px}
+.freeform label{font-size:13px;display:block;margin-bottom:8px;color:#c7cfc5}
+.freeform input{width:100%;padding:13px;border:1px solid #4a5748;border-radius:8px;background:var(--ink2);color:var(--paper);font-size:15px}
+.start-actions{display:flex;align-items:center;gap:16px;margin-top:26px;flex-wrap:wrap}
+{% endblock %}
+{% block content %}
+<section class="hero"><div class="wrap">
+  <div class="eyebrow">New here</div>
+  <h1 class="display">What kind of<br><em>new stuff</em> do you want?</h1>
+  <p class="lede">Pick any that fit. This is the medium we introduce you to first — you can change it anytime.</p>
+</div></section>
+
+<section class="section"><div class="wrap">
+  <div class="choices" role="group" aria-label="Choose your mediums">
+    <button class="choice" data-medium="events" type="button" aria-pressed="false">
+      <span class="choice-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>
+      <span class="choice-name">New events</span>
+      <span class="choice-desc">Things to go to — a show, a talk, a meetup, a game.</span>
+    </button>
+    <button class="choice" data-medium="places" type="button" aria-pressed="false">
+      <span class="choice-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+      <span class="choice-name">New places</span>
+      <span class="choice-desc">Somewhere you've never been — a restaurant, a shop, a park.</span>
+    </button>
+    <button class="choice" data-medium="people" type="button" aria-pressed="false">
+      <span class="choice-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1.5-4 4-5.5 7-5.5s5.5 1.5 7 5.5"/></svg></span>
+      <span class="choice-name">New people</span>
+      <span class="choice-desc">Someone worth meeting, following, or listening to.</span>
+    </button>
+    <button class="choice" data-medium="sources" type="button" aria-pressed="false">
+      <span class="choice-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 3h7l5 5v13H7Z"/><path d="M14 3v5h5M10 13h5M10 17h5"/></svg></span>
+      <span class="choice-name">New sources</span>
+      <span class="choice-desc">Things to read, watch, or listen to.</span>
+    </button>
+    <button class="choice" data-medium="other" type="button" aria-pressed="false">
+      <span class="choice-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 5v14M5 12h14"/></svg></span>
+      <span class="choice-name">Something else</span>
+      <span class="choice-desc">You name it.</span>
+    </button>
+  </div>
+
+  <div class="freeform" id="freeform" hidden>
+    <label for="other">What else are you after?</label>
+    <input id="other" type="text" placeholder="e.g. new hobbies, new music, new ideas">
+  </div>
+
+  <div class="start-actions">
+    <button class="button" id="continue" type="button" disabled>Set up my first introductions</button>
+    <span class="subtle" id="picked">Nothing picked yet.</span>
+  </div>
+</div></section>
+{% endblock %}
+{% block script %}
+<script>
+const choices = Array.from(document.querySelectorAll('.choice'));
+const freeform = document.getElementById('freeform');
+const other = document.getElementById('other');
+const cont = document.getElementById('continue');
+const picked = document.getElementById('picked');
+const selected = new Set();
+const labels = {events:'events', places:'places', people:'people', sources:'sources', other:'something custom'};
+
+choices.forEach(c => c.addEventListener('click', () => {
+  const m = c.dataset.medium;
+  if (selected.has(m)) { selected.delete(m); c.setAttribute('aria-pressed', 'false'); }
+  else { selected.add(m); c.setAttribute('aria-pressed', 'true'); }
+  if (m === 'other') { freeform.hidden = !selected.has('other'); if (!freeform.hidden) other.focus(); }
+  update();
+}));
+
+function update() {
+  cont.disabled = selected.size === 0;
+  picked.textContent = selected.size === 0
+    ? 'Nothing picked yet.'
+    : 'Starting with: ' + Array.from(selected).map(m => labels[m]).join(', ') + '.';
+}
+
+cont.addEventListener('click', () => {
+  cont.textContent = "Great — we'll line up your first few.";
+});
+</script>
+{% endblock %}

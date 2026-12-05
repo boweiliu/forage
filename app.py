@@ -13,6 +13,26 @@ def index():
     return render_template("index.html")
 
 
+@app.get("/start")
+def start():
+    return render_template("start.html", screen="start")
+
+
+@app.get("/home")
+def home():
+    return render_template("home.html", screen="home")
+
+
+@app.get("/owners")
+def owners():
+    return render_template("owners.html", screen="owners")
+
+
+@app.get("/marketing")
+def marketing():
+    return render_template("marketing.html")
+
+
 @app.get("/alternatives/<direction>")
 def alternative(direction):
     """Compare a variety-first or discovery-first marketing direction."""

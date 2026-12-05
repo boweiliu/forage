@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Forage{% endblock %}</title>
+<meta name="description" content="Forage — a more varied information diet.">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+:root{
+  --ink:#171c19; --ink2:#202820; --paper:#f4f6ed; --lime:#c6ef6b;
+  --muted:#9aa79a; --line:#2b362b; --peach:#f5baa2; --blue:#b2c9f3;
+  font-family:'DM Sans',sans-serif; color:var(--paper); background:var(--ink);
+}
+*{box-sizing:border-box}
+body{margin:0}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+h1,h2,h3{font-family:'Space Grotesk',sans-serif;margin:0;letter-spacing:-.5px}
+p{margin:0}
+.wrap{max-width:1080px;margin:0 auto;padding:0 32px}
+.topbar{height:70px;border-bottom:1px solid var(--line)}
+.topbar .wrap{height:100%;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{font-family:'Space Grotesk',sans-serif;font-size:23px;font-weight:700;letter-spacing:-1px;display:flex;align-items:center;gap:9px}
+.brand svg{width:20px;height:24px}
+.topnav{display:flex;gap:6px;flex-wrap:wrap}
+.topnav a{font-size:13px;font-weight:600;padding:8px 13px;border-radius:999px;color:#c7cfc5;border:1px solid transparent;white-space:nowrap}
+.topnav a:hover{background:var(--ink2)}
+.topnav a[aria-current="page"]{background:var(--lime);color:var(--ink)}
+main{min-height:calc(100vh - 70px)}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:1.8px;text-transform:uppercase;color:var(--lime);display:flex;align-items:center;gap:10px}
+.eyebrow:before{content:'';height:1px;width:24px;background:currentColor}
+h1.display{font-size:clamp(40px,6vw,72px);line-height:1.02;letter-spacing:-3px;margin:22px 0}
+h1.display em{font-style:normal;color:var(--lime)}
+.lede{font-size:18px;line-height:1.6;color:#c3cbc1;max-width:560px}
+.button{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:13px 22px;border-radius:9px;background:var(--lime);color:var(--ink);font-weight:700;border:1px solid transparent;font-size:15px;transition:transform .15s}
+.button:hover{transform:translateY(-2px)}
+.button.outline{background:transparent;color:var(--paper);border-color:#4a5748}
+.button.outline:hover{background:var(--ink2)}
+.button[disabled]{opacity:.35;cursor:not-allowed;transform:none}
+.section{padding:44px 0 64px}
+.hero{padding:72px 0 40px}
+.footnote{margin-top:26px;font-size:13px;color:var(--muted)}
+.block-title{font-size:22px;letter-spacing:-.4px}
+.subtle{font-size:13px;color:var(--muted)}
+@media(max-width:720px){.wrap{padding:0 20px}h1.display{font-size:44px;letter-spacing:-2px}}
+{% block extra_css %}{% endblock %}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="wrap">
+  <a class="brand" href="/">{% include "_logo.html" %}forage</a>
+  <nav class="topnav" aria-label="Entry points">
+    <a href="/start" {% if screen == 'start' %}aria-current="page"{% endif %}>New here</a>
+    <a href="/home" {% if screen == 'home' %}aria-current="page"{% endif %}>Returning</a>
+    <a href="/owners" {% if screen == 'owners' %}aria-current="page"{% endif %}>Site owners</a>
+  </nav>
+</div></header>
+<main>
+{% block content %}{% endblock %}
+</main>
+{% block script %}{% endblock %}
+</body>
+</html>
