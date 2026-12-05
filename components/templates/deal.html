@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}The deck · Forage{% endblock %}
+{% block content %}
+<div class="column">
+  <p class="kicker">New topics · three ways to browse</p>
+  <h1>Deal me something I would never search for.</h1>
+  <p class="intro">No ranking, no personalisation, no relation to anything you have done. One card at a time, and you keep it or you turn it down. Turning something down is a real answer, so the deck remembers it and never deals it again.</p>
+
+  <div class="switch">
+    <span class="label">Version</span>
+    <a href="/next">One hop</a>
+    <a href="/deal" aria-current="true">The deck</a>
+    <a href="/friction">By kind</a>
+  </div>
+
+  {% if kept %}<p class="verdict-line">Kept. It is yours now — it turns up under "one hop" as something you hold.</p>{% endif %}
+  {% if passed %}<p class="verdict-line">Passed. It will not come back.</p>{% endif %}
+
+  {% if view.card %}
+  <div class="card">
+    <h2>{{ view.card.name }}</h2>
+    <p class="gist">{{ view.card.gist }}</p>
+    <p class="chips">
+      {% for k in view.card.kinds %}<span class="chip">{{ k.label }}</span>{% endfor %}
+    </p>
+    <div class="doors">
+      {% for d in view.card.doors %}
+      {% if d.place_record %}
+      <a class="door" href="/site?place={{ d.place_record.id }}">{{ d.name }} <span>{{ d.kind }} · the report</span></a>
+      {% else %}
+      <span class="door">{{ d.name }} <span>{{ d.kind }}</span></span>
+      {% endif %}
+      {% endfor %}
+    </div>
+
+    <div class="dist">
+      <span class="label">How far this is from you</span>
+      <p>{{ view.distance_line }}</p>
+      <p class="field">{{ view.kind_line }}</p>
+    </div>
+
+    <div class="rows">
+      <form method="post" action="/deck/verdict">
+        <input type="hidden" name="topic_id" value="{{ view.card.id }}">
+        <button type="submit" name="verdict" value="keep">Keep this one</button>
+      </form>
+      <form method="post" action="/deck/verdict">
+        <input type="hidden" name="topic_id" value="{{ view.card.id }}">
+        <button type="submit" name="verdict" value="pass" class="secondary">Not for me</button>
+      </form>
+      <a class="skip" href="/deal">Deal another without deciding</a>
+    </div>
+  </div>
+  {% else %}
+  <p class="empty">You have been through the whole deck — {{ view.state.dealt }} cards taken, {{ view.state.kept|length }} kept, {{ view.state.passed|length }} turned down. Nothing left to deal.</p>
+  {% endif %}
+
+  <div class="tally">
+    <span><b>{{ view.state.dealt }}</b> dealt</span>
+    <span><b>{{ view.state.kept|length }}</b> kept</span>
+    <span><b>{{ view.state.passed|length }}</b> turned down</span>
+  </div>
+
+  <p class="note-line">Randomness is not distance: {{ view.near_count }} of the {{ view.deck_size }} cards in the deck sit one hop from something you already hold. That is the honest case against a pure random page, and it is why the card reports its own distance instead of pretending to be exotic.</p>
+</div>
+{% endblock %}

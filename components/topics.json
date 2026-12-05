@@ -1,0 +1,404 @@
+{
+  "kinds": [
+    {"id": "hands", "label": "Something in your hands", "gloss": "You make or mend a physical thing."},
+    {"id": "slow", "label": "Slow, and the clock is not yours", "gloss": "Weeks between coats; a season before you see it."},
+    {"id": "outside", "label": "Outside, on your feet", "gloss": "Weather, and a place you have to go to."},
+    {"id": "people", "label": "With strangers in a room", "gloss": "The room is part of the thing, not an audience for it."},
+    {"id": "fiddly", "label": "Fiddly and exact", "gloss": "Detail you can get wrong, and know you got wrong."},
+    {"id": "digging", "label": "Digging through the record", "gloss": "Mostly reading, asking, and finding out who measured it."}
+  ],
+  "topics": [
+    {
+      "id": "visible-repair",
+      "name": "Visible repair",
+      "gist": "The mend left showing: the repair as the finished surface rather than a scar you tolerate.",
+      "friction": ["hands"],
+      "held": {"from": "kintsugi night", "depth": "went back twice"},
+      "hops": [
+        {"to": "sashiko", "relation": "same move, softer material"},
+        {"to": "urushi", "relation": "the material that made the waiting"},
+        {"to": "who-a-repair-is-for", "relation": "who the mend is actually for"}
+      ],
+      "doors": [
+        {"name": "Kintsugi night", "kind": "Craft workshop", "place": "kintsugi"},
+        {"name": "Furniture restorers' bench", "kind": "Volunteer bench, Wednesdays"}
+      ]
+    },
+    {
+      "id": "read-a-wall",
+      "name": "Reading a wall",
+      "gist": "A wall is a habitat with a century of weather recorded on it, in things smaller than you expected.",
+      "friction": ["outside", "fiddly"],
+      "held": {"from": "lichen walk, Tilden Park", "depth": "went back once"},
+      "hops": [
+        {"to": "biomonitoring", "relation": "the data the walk was standing on"},
+        {"to": "slime-mould", "relation": "the same question, weirder"},
+        {"to": "dry-stone", "relation": "the wall itself, as a craft"}
+      ],
+      "doors": [
+        {"name": "Lichen walk, Tilden Park", "kind": "Field walk", "place": "lichen"},
+        {"name": "Stone wall survey", "kind": "Volunteer morning, third Sunday"}
+      ]
+    },
+    {
+      "id": "repair-as-social",
+      "name": "Repair as a social act",
+      "gist": "The bench, the advice and the tea are one product. Nobody comes for the appliance.",
+      "friction": ["people", "hands"],
+      "held": {"from": "repair café", "depth": "still going"},
+      "hops": [
+        {"to": "right-to-repair", "relation": "the politics under the bench"},
+        {"to": "fault-finding", "relation": "the skill you actually practise there"},
+        {"to": "who-a-repair-is-for", "relation": "the question nobody asks out loud"}
+      ],
+      "doors": [
+        {"name": "Repair café", "kind": "Drop-in, first Saturday", "place": "repaircafe"},
+        {"name": "Bike kitchen", "kind": "Open workshop, Tuesday nights"}
+      ]
+    },
+    {
+      "id": "sashiko",
+      "name": "Sashiko",
+      "gist": "Mending cloth so the stitches are the record of the mend, in a grid you can read years later.",
+      "friction": ["hands", "slow"],
+      "hops": [
+        {"to": "visible-repair", "relation": "where the idea came from"},
+        {"to": "indigo-dye", "relation": "what the cloth was before the mend"},
+        {"to": "who-a-repair-is-for", "relation": "who wore it out"}
+      ],
+      "doors": [
+        {"name": "Sashiko circle", "kind": "First Thursday, a church hall"},
+        {"name": "Mending table", "kind": "Drop-in at the library"}
+      ]
+    },
+    {
+      "id": "urushi",
+      "name": "Urushi, the waiting material",
+      "gist": "A lacquer that cures only in damp dark, one thin coat a week, and it will not be hurried.",
+      "friction": ["hands", "slow"],
+      "hops": [
+        {"to": "visible-repair", "relation": "what the lacquer is for"},
+        {"to": "grafting", "relation": "the same patience, a living material"}
+      ],
+      "doors": [
+        {"name": "Lacquer studio open day", "kind": "Once a year, spring"}
+      ]
+    },
+    {
+      "id": "who-a-repair-is-for",
+      "name": "Who a repair is for",
+      "gist": "Every mend has a beneficiary, and it is rarely the object. Mostly it is the person who could afford to care.",
+      "friction": ["digging"],
+      "hops": [
+        {"to": "repair-as-social", "relation": "where the question gets practical"},
+        {"to": "visible-repair", "relation": "the version that shows its work"}
+      ],
+      "doors": [
+        {"name": "Conservation ethics reading group", "kind": "Monthly, a museum back room"}
+      ]
+    },
+    {
+      "id": "right-to-repair",
+      "name": "Right to repair",
+      "gist": "The repair bench is downstream of a policy fight about parts, manuals and who is allowed to open the case.",
+      "friction": ["digging", "people"],
+      "hops": [
+        {"to": "repair-as-social", "relation": "where it becomes practical"},
+        {"to": "fault-finding", "relation": "what the law assumes you can do"}
+      ],
+      "doors": [
+        {"name": "Right-to-repair meetup", "kind": "Monthly, above a pub"},
+        {"name": "Repair café", "kind": "Drop-in, first Saturday", "place": "repaircafe"}
+      ]
+    },
+    {
+      "id": "fault-finding",
+      "name": "Fault-finding",
+      "gist": "Diagnosis as a craft of its own: the fault is rarely where the symptom is, and the symptom is rarely honest.",
+      "friction": ["fiddly", "hands"],
+      "hops": [
+        {"to": "repair-as-social", "relation": "the room it is taught in"},
+        {"to": "reading-instruments", "relation": "reading a machine's own record of itself"}
+      ],
+      "doors": [
+        {"name": "Electronics bench", "kind": "Sunday afternoons"},
+        {"name": "Repair café", "kind": "Drop-in, first Saturday", "place": "repaircafe"}
+      ]
+    },
+    {
+      "id": "reading-instruments",
+      "name": "Instruments that keep a record",
+      "gist": "Some machines write down what they measured. Learning to read that record is a different skill from operating them.",
+      "friction": ["fiddly", "digging"],
+      "hops": [
+        {"to": "fault-finding", "relation": "what you do with the record"},
+        {"to": "by-hand-datasets", "relation": "the same evidence, written by a person"}
+      ],
+      "doors": [
+        {"name": "Machine log reading workshop", "kind": "Two evenings, a makerspace"}
+      ]
+    },
+    {
+      "id": "mycorrhiza",
+      "name": "Mycorrhiza",
+      "gist": "The tree's real organ is underground, shared with other trees, and older than the forest above it.",
+      "friction": ["digging", "outside"],
+      "hops": [
+        {"to": "soil-food-web", "relation": "what the network lives in"},
+        {"to": "read-a-wall", "relation": "the same symbiosis, on a surface"},
+        {"to": "by-hand-datasets", "relation": "how anyone knows any of this"}
+      ],
+      "doors": [
+        {"name": "Fungal foray", "kind": "October, a wet wood"},
+        {"name": "Soil spade workshop", "kind": "Half a day, an allotment"}
+      ]
+    },
+    {
+      "id": "soil-food-web",
+      "name": "The soil food web",
+      "gist": "Soil is a food web under pressure, not a medium you pour things into and hope.",
+      "friction": ["outside", "slow"],
+      "hops": [
+        {"to": "mycorrhiza", "relation": "the network inside it"},
+        {"to": "fermentation", "relation": "the same argument, in a jar in your kitchen"},
+        {"to": "seed-saving", "relation": "the thing it is holding up"}
+      ],
+      "doors": [
+        {"name": "Allotment soil clinic", "kind": "Bring a jar of your own soil"}
+      ]
+    },
+    {
+      "id": "biomonitoring",
+      "name": "Biomonitoring",
+      "gist": "What a lichen measures for free, and the volunteers who have been writing it down since 1970.",
+      "friction": ["digging", "outside"],
+      "hops": [
+        {"to": "read-a-wall", "relation": "the looking it depends on"},
+        {"to": "by-hand-datasets", "relation": "the method it belongs to"}
+      ],
+      "doors": [
+        {"name": "Air quality survey", "kind": "Saturday, a park boundary"},
+        {"name": "Lichen walk, Tilden Park", "kind": "Field walk", "place": "lichen"}
+      ]
+    },
+    {
+      "id": "by-hand-datasets",
+      "name": "Data nobody could have bought",
+      "gist": "Numbers that exist only because somebody did the same boring thing in the same place for decades.",
+      "friction": ["digging", "slow"],
+      "hops": [
+        {"to": "biomonitoring", "relation": "the cheapest example"},
+        {"to": "field-notebooks", "relation": "where the numbers get written first"},
+        {"to": "moth-counting", "relation": "the same method, at night"}
+      ],
+      "doors": [
+        {"name": "Bird banding at the point", "kind": "Field science, six in the morning", "place": "banding"},
+        {"name": "Transect walk", "kind": "Weekly, same route since 1994"}
+      ]
+    },
+    {
+      "id": "field-notebooks",
+      "name": "The field notebook",
+      "gist": "The notebook is the instrument. The pen, the date, the weather line: that is the calibration.",
+      "friction": ["fiddly", "digging"],
+      "hops": [
+        {"to": "by-hand-datasets", "relation": "what it eventually becomes"},
+        {"to": "type-setting", "relation": "the page it turned into"}
+      ],
+      "doors": [
+        {"name": "Field notes workshop", "kind": "An afternoon, a nature reserve"}
+      ]
+    },
+    {
+      "id": "moth-counting",
+      "name": "Moth counting",
+      "gist": "One trap, one white sheet, and the patience to sit with a light until three in the morning.",
+      "friction": ["outside", "slow", "fiddly"],
+      "hops": [
+        {"to": "by-hand-datasets", "relation": "the record it feeds"},
+        {"to": "pinhole", "relation": "the same patient looking, with light"}
+      ],
+      "doors": [
+        {"name": "Moth trap morning", "kind": "July, a garden gate"},
+        {"name": "Light trap at the reservoir", "kind": "Overnight, with a recorder"}
+      ]
+    },
+    {
+      "id": "pinhole",
+      "name": "Pinhole photography",
+      "gist": "A camera with no lens, a shutter you time with your hand, and a picture that is mostly waiting.",
+      "friction": ["hands", "fiddly"],
+      "hops": [
+        {"to": "moth-counting", "relation": "the same long attention, pointed elsewhere"},
+        {"to": "indigo-dye", "relation": "the same chemistry doing the work"}
+      ],
+      "doors": [
+        {"name": "Pinhole walk", "kind": "Solstice, all day"}
+      ]
+    },
+    {
+      "id": "indigo-dye",
+      "name": "Indigo",
+      "gist": "Colour that is green in the vat and keeps changing for a week after it leaves it.",
+      "friction": ["hands", "slow"],
+      "hops": [
+        {"to": "sashiko", "relation": "what the cloth was, before the mend"},
+        {"to": "fermentation", "relation": "the vat is alive and you are keeping it"},
+        {"to": "paper-marbling", "relation": "the same colour, on water"}
+      ],
+      "doors": [
+        {"name": "Indigo vat day", "kind": "September, a dye garden"}
+      ]
+    },
+    {
+      "id": "fermentation",
+      "name": "Fermentation",
+      "gist": "Keeping a colony alive is the whole skill. The recipe is a maintenance schedule.",
+      "friction": ["hands", "slow"],
+      "hops": [
+        {"to": "indigo-dye", "relation": "the same life, in a dye vat"},
+        {"to": "soil-food-web", "relation": "the same argument, at a different scale"},
+        {"to": "salt-making", "relation": "the same patience, a mineral"}
+      ],
+      "doors": [
+        {"name": "Kraut night", "kind": "Monthly, a shared kitchen"},
+        {"name": "Koji workshop", "kind": "Two days, a brewery"}
+      ]
+    },
+    {
+      "id": "salt-making",
+      "name": "Salt making",
+      "gist": "Salt from seawater, boiled or sun-dried on the tide's clock rather than yours.",
+      "friction": ["outside", "slow", "hands"],
+      "hops": [
+        {"to": "fermentation", "relation": "what the salt is for"},
+        {"to": "tidepools", "relation": "the same two hours of low water"}
+      ],
+      "doors": [
+        {"name": "Salt pans open day", "kind": "Coastal, low tide"},
+        {"name": "Foreshore forage", "kind": "Guided, needs boots"}
+      ]
+    },
+    {
+      "id": "tidepools",
+      "name": "Tidepools",
+      "gist": "Two hours of intertidal life, and then the sea takes the whole exhibit back.",
+      "friction": ["outside", "fiddly"],
+      "hops": [
+        {"to": "salt-making", "relation": "the same clock, a different use for it"},
+        {"to": "read-a-wall", "relation": "the same close looking, wetter"}
+      ],
+      "doors": [
+        {"name": "Low tide walk", "kind": "Next spring tide, 6am"}
+      ]
+    },
+    {
+      "id": "dry-stone",
+      "name": "Dry stone walling",
+      "gist": "Walls held by fit alone. No mortar, no repair, and one wall takes a person a season.",
+      "friction": ["outside", "hands", "slow"],
+      "hops": [
+        {"to": "read-a-wall", "relation": "what takes up residence afterwards"},
+        {"to": "scaling-a-craft", "relation": "the argument underneath the wall"}
+      ],
+      "doors": [
+        {"name": "Dry stone walling course", "kind": "Two days, a hillside"}
+      ]
+    },
+    {
+      "id": "scaling-a-craft",
+      "name": "A craft that cannot get bigger",
+      "gist": "What changes when the only way to scale is more people doing it properly, and there is no machine for that.",
+      "friction": ["digging"],
+      "hops": [
+        {"to": "dry-stone", "relation": "the clearest case"},
+        {"to": "bell-founding", "relation": "and the one that refuses it outright"},
+        {"to": "grafting", "relation": "the version with a living clock"}
+      ],
+      "doors": [
+        {"name": "A morning with a nurseryman", "kind": "Craft workshop, twice a month", "place": "bonsai"}
+      ]
+    },
+    {
+      "id": "bell-founding",
+      "name": "Bell founding",
+      "gist": "A bell is cast once. There is no second attempt on the same metal, and no undoing what the mould holds.",
+      "friction": ["hands", "people"],
+      "hops": [
+        {"to": "scaling-a-craft", "relation": "what it says no to"},
+        {"to": "type-setting", "relation": "the same one-shot craft, in type"}
+      ],
+      "doors": [
+        {"name": "Foundry open day", "kind": "One Saturday a year"}
+      ]
+    },
+    {
+      "id": "type-setting",
+      "name": "Setting type",
+      "gist": "You cannot centre a line. You can only choose a size, and live with the line it makes.",
+      "friction": ["fiddly", "hands"],
+      "hops": [
+        {"to": "field-notebooks", "relation": "where the words were before this"},
+        {"to": "paper-marbling", "relation": "the page, decorated by accident"},
+        {"to": "bell-founding", "relation": "the same irreversible setting"}
+      ],
+      "doors": [
+        {"name": "Letterpress workshop", "kind": "Craft workshop, Saturdays", "place": "letterpress"}
+      ]
+    },
+    {
+      "id": "slime-mould",
+      "name": "Slime moulds",
+      "gist": "An organism with no brain, no nerves and no plan solves a maze overnight, then dries into something you can keep.",
+      "friction": ["digging", "fiddly"],
+      "hops": [
+        {"to": "read-a-wall", "relation": "the same thing nobody is in charge of"},
+        {"to": "mycorrhiza", "relation": "the same network, much faster"}
+      ],
+      "doors": [
+        {"name": "Slime mould lab evening", "kind": "A university basement, Thursdays"}
+      ]
+    },
+    {
+      "id": "grafting",
+      "name": "Grafting",
+      "gist": "Two trees made into one, and a seam that has to hold for thirty years to prove it worked.",
+      "friction": ["hands", "slow"],
+      "hops": [
+        {"to": "urushi", "relation": "the same patience, one material over"},
+        {"to": "seed-saving", "relation": "the same long bet, from a seed"},
+        {"to": "scaling-a-craft", "relation": "why the old varieties are still here"}
+      ],
+      "doors": [
+        {"name": "Orchard grafting day", "kind": "March, a community orchard"},
+        {"name": "A morning with a nurseryman", "kind": "Craft workshop, twice a month", "place": "bonsai"}
+      ]
+    },
+    {
+      "id": "seed-saving",
+      "name": "Seed saving",
+      "gist": "A variety survives because somebody, in a specific garden, kept it going for another year.",
+      "friction": ["slow", "digging"],
+      "hops": [
+        {"to": "grafting", "relation": "the same bet, made with a knife"},
+        {"to": "by-hand-datasets", "relation": "the record a seed actually is"}
+      ],
+      "doors": [
+        {"name": "Seed swap", "kind": "February, a village hall"}
+      ]
+    },
+    {
+      "id": "paper-marbling",
+      "name": "Paper marbling",
+      "gist": "Pattern made by surface tension, unrepeatable by design, so the skill is in reading the bath before you touch it.",
+      "friction": ["hands", "fiddly"],
+      "hops": [
+        {"to": "type-setting", "relation": "the same page, decorated"},
+        {"to": "indigo-dye", "relation": "the same colour, floating instead"}
+      ],
+      "doors": [
+        {"name": "Marbling evening class", "kind": "One evening, a bindery"}
+      ]
+    }
+  ]
+}

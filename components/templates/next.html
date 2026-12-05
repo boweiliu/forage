@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}One hop out · Forage{% endblock %}
+{% block content %}
+<div class="column">
+  <p class="kicker">New topics · three ways to browse</p>
+  <h1>One hop out from something you hold.</h1>
+  <p class="intro">You already hold {{ view.held|length }} things. This takes one of them and walks exactly one hop out, naming the reason for the hop. A list of related topics is a search result; the reason is the part you can judge before you spend an evening.</p>
+
+  <div class="switch">
+    <span class="label">Version</span>
+    <a href="/next" aria-current="true">One hop</a>
+    <a href="/deal">The deck</a>
+    <a href="/friction">By kind</a>
+  </div>
+
+  <div class="switch">
+    <span class="label">From</span>
+    {% for t in view.held %}
+    <a href="/next?from={{ t.id }}" {% if t.id == view.chosen.id %}aria-current="true"{% endif %}>{{ t.name }}</a>
+    {% endfor %}
+  </div>
+
+  <section class="block holding">
+    <span class="label">You hold this</span>
+    <h2>{{ view.chosen.name }}</h2>
+    <p class="gist">{{ view.chosen.gist }}</p>
+    <p class="whereline">{{ view.chosen.held.from }} · {{ view.chosen.held.depth }}</p>
+  </section>
+
+  <section class="block">
+    <h2 class="section-title">One hop out</h2>
+    {% for step in view.steps %}
+    <div class="hop">
+      <p class="rel">{{ step.relation }}</p>
+      <h3>{{ step.topic.name }}</h3>
+      <p class="gist">{{ step.topic.gist }}</p>
+      <p class="chips">
+        {% for k in step.topic.kinds %}<span class="chip">{{ k.label }}</span>{% endfor %}
+      </p>
+      <div class="doors">
+        {% for d in step.topic.doors %}
+        {% if d.place_record %}
+        <a class="door" href="/site?place={{ d.place_record.id }}">{{ d.name }} <span>{{ d.kind }} · the report</span></a>
+        {% else %}
+        <span class="door">{{ d.name }} <span>{{ d.kind }}</span></span>
+        {% endif %}
+        {% endfor %}
+      </div>
+    </div>
+    {% else %}
+    <p class="empty">Nothing one hop from here. That is a gap in the graph, not a gap in the world.</p>
+    {% endfor %}
+  </section>
+
+  {% if view.further %}
+  <section class="block">
+    <h2 class="section-title">And another hop, if one of those takes</h2>
+    <p class="further">
+      {% for f in view.further %}
+      {{ f.topic.name }} <span class="field">via {{ f.via }}</span>{% if not loop.last %} · {% endif %}
+      {% endfor %}
+    </p>
+  </section>
+  {% endif %}
+
+  <p class="note-line">Every hop names its reason. When a reason reads as a stretch, the graph is wrong, not you — that is the thing to look for here.</p>
+</div>
+{% endblock %}

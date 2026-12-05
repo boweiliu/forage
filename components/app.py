@@ -1,4 +1,4 @@
-"""Forage social components: four views of one set of records.
+"""Forage social components: four views of one set of records, and three ways into new ones.
 
 Everybody in the sample cast tries things, and after each one leaves behind what they
 understood. That single table is cut four ways:
@@ -7,6 +7,12 @@ understood. That single table is cut four ways:
     /site     one experience through many eyes: what it reliably does to people
     /concept  one idea, and the fields of everyone who met it somewhere else
     /map      which experiences feed which ideas, and which ideas nothing feeds
+
+and then, one step earlier, where an interest exists and nothing has happened yet:
+
+    /next     one hop out from a topic you hold, with the reason for the hop named
+    /deal     one topic at random, reported with its real distance from your trail
+    /friction the topics sorted by the shape of the evening rather than its subject
 
 Run it with `uv sync --locked` then `uv run --no-sync python app.py`, and open
 http://127.0.0.1:8125/. Set FORAGE_COMPONENTS_PORT to use another port.
@@ -21,11 +27,16 @@ from data import (
     add_note,
     concept_view,
     concepts,
+    count_deal,
+    deck_view,
     flow_view,
+    friction_view,
+    next_view,
     people,
     person_view,
     place,
     places,
+    record_verdict,
     site_view,
 )
 
@@ -81,6 +92,48 @@ def concept() -> str:
 def flow() -> str:
     """The flow: which experiences feed which ideas, and which ideas nothing feeds yet."""
     return render_template("map.html", section="map", g=flow_view())
+
+
+@app.get("/next")
+def one_hop() -> str:
+    """New topics: one hop out from something you hold, with the reason for the hop named."""
+    view = next_view(request.args.get("from"))
+    if view is None:
+        abort(404)
+    return render_template("next.html", section="next", view=view)
+
+
+@app.get("/deal")
+def deal() -> str:
+    """New topics: one card at random, reported with how far it actually sits from your trail."""
+    already_dealt = request.args.get("card")
+    if already_dealt is None:
+        count_deal()
+    view = deck_view(already_dealt)
+    return render_template(
+        "deal.html",
+        section="deal",
+        view=view,
+        kept=request.args.get("kept") == "1",
+        passed=request.args.get("passed") == "1",
+    )
+
+
+@app.post("/deck/verdict")
+def deck_verdict():
+    """Keep a dealt topic or turn it down, then deal the next one."""
+    verdict = record_verdict(request.form.get("topic_id", ""), request.form.get("verdict", ""))
+    if verdict is None:
+        abort(400)
+    if verdict == "keep":
+        return redirect(url_for("deal", kept="1"))
+    return redirect(url_for("deal", passed="1"))
+
+
+@app.get("/friction")
+def friction() -> str:
+    """New topics: browsed by what you would be signing up for, not by subject."""
+    return render_template("friction.html", section="friction", view=friction_view(request.args.get("kind")))
 
 
 @app.post("/notes")

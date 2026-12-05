@@ -17,11 +17,12 @@
     <a href="/site" {% if section == 'site' %}aria-current="page"{% endif %}>By experience</a>
     <a href="/concept" {% if section == 'concept' %}aria-current="page"{% endif %}>By idea</a>
     <a href="/map" {% if section == 'map' %}aria-current="page"{% endif %}>The flow</a>
+    <a href="/next" {% if section in ['next', 'deal', 'friction'] %}aria-current="page"{% endif %}>New topics</a>
   </nav>
 </div></header>
 <main>
 {% block content %}{% endblock %}
 </main>
-<footer class="site"><div class="{% block footwidth %}column{% endblock %}">Four views of one set of records. The people, experiences and notes here are invented.</div></footer>
+<footer class="site"><div class="{% block footwidth %}column{% endblock %}">Four views of one set of records, plus a way in before any of them exist. The people, places and topics here are invented.</div></footer>
 </body>
 </html>

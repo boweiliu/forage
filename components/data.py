@@ -8,7 +8,8 @@ Everything else is a different way of cutting that same table:
     by concept  what does this idea mean to different people in different fields
     by flow     which experiences feed which ideas, and where nothing does
 
-The bundled seed file is the sample data; the only thing written here is notes you add.
+The bundled seed file is the sample data; the only things written here are notes you add, and the
+records of what the topic deck dealt you.
 """
 
 import collections
@@ -20,7 +21,12 @@ from typing import Any
 
 ASSETS_DIR = Path(__file__).resolve().parent
 DATA_DIR = Path(os.environ.get("FORAGE_COMPONENTS_DATA", Path(__file__).resolve().parent / "data"))
+TOPICS_FILE = "topics.json"
+DECK_FILE = "deck.json"
 NOTES_FILE = "notes.json"
+# How many topics one shape shows before it points at the rest: enough to read as a shelf, few enough
+# that six shelves still fit on a page.
+SHELF_SIZE = 4
 TOPICS_FILE = "topics.json"
 DECK_FILE = "deck.json"
 # How many topics one shape shows before it points at the rest: enough to read as a shelf, few enough
@@ -252,6 +258,238 @@ def flow_view() -> dict[str, Any]:
         "unfed": [c for c in concepts() if str(c["id"]) not in fed],
         "places": places(),
         "concepts": concepts(),
+    }
+
+
+# ---- topics: browsing somewhere you have not been -------------------------------------------------
+
+
+def _topic_file() -> dict[str, list[dict[str, Any]]]:
+    return _read_json(ASSETS_DIR / TOPICS_FILE, {"kinds": [], "topics": []})
+
+
+def friction_kinds() -> list[dict[str, Any]]:
+    """The shapes an experience can take -- hands, waiting, weather, strangers -- not its subject."""
+    return _topic_file()["kinds"]
+
+
+def friction_kind(kind_id: str) -> dict[str, Any] | None:
+    return next((k for k in friction_kinds() if k["id"] == kind_id), None)
+
+
+def deck_state() -> dict[str, Any]:
+    """What you have been dealt, kept and turned down. The only other thing this app writes."""
+    state = _read_json(DATA_DIR / DECK_FILE, {"dealt": 0, "kept": [], "passed": []})
+    state.setdefault("dealt", 0)
+    state.setdefault("kept", [])
+    state.setdefault("passed", [])
+    return state
+
+
+def _save_deck_state(state: dict[str, Any]) -> None:
+    DATA_DIR.mkdir(parents=True, exist_ok=True)
+    (DATA_DIR / DECK_FILE).write_text(json.dumps(state, indent=2))
+
+
+def topics() -> list[dict[str, Any]]:
+    """Every topic, with its friction kinds resolved to the kind records."""
+    kinds = {k["id"]: k for k in friction_kinds()}
+    out: list[dict[str, Any]] = []
+    for row in _topic_file()["topics"]:
+        entry = dict(row)
+        entry["kinds"] = [kinds[k] for k in row.get("friction") or [] if k in kinds]
+        entry["doors"] = [
+            {**door, "place_record": place(str(door["place"]))} if door.get("place") else dict(door)
+            for door in row.get("doors") or []
+        ]
+        out.append(entry)
+    return out
+
+
+def topic(topic_id: str) -> dict[str, Any] | None:
+    return next((t for t in topics() if t["id"] == topic_id), None)
+
+
+def _kept() -> list[dict[str, Any]]:
+    """Topics you kept from the deck, presented as ones you hold now -- that is the whole point of keeping one."""
+    state = deck_state()
+    out: list[dict[str, Any]] = []
+    for topic_id in state["kept"]:
+        found = topic(str(topic_id))
+        if found is not None:
+            out.append({**found, "held": {"from": "kept from the deck", "depth": "yours now"}})
+    return out
+
+
+def held_topics() -> list[dict[str, Any]]:
+    """The topics you already hold: the ones your own records put there, plus anything you kept."""
+    return [t for t in topics() if t.get("held")] + _kept()
+
+
+def _adjacency() -> dict[str, set[str]]:
+    graph: dict[str, set[str]] = collections.defaultdict(set)
+    for row in topics():
+        for hop in row.get("hops") or []:
+            graph[row["id"]].add(str(hop["to"]))
+            graph[str(hop["to"])].add(row["id"])
+    return graph
+
+
+def hops_from_held() -> dict[str, int]:
+    """How many hops each topic sits from the nearest thing you hold. The measure the deck reports."""
+    graph = _adjacency()
+    start = [str(t["id"]) for t in held_topics()]
+    distance = {topic_id: 0 for topic_id in start}
+    queue = collections.deque(start)
+    while queue:
+        current = queue.popleft()
+        for neighbour in graph.get(current, set()):
+            if neighbour not in distance:
+                distance[neighbour] = distance[current] + 1
+                queue.append(neighbour)
+    return distance
+
+
+def _kinds_of(topic_row: dict[str, Any]) -> set[str]:
+    return {str(k["id"]) for k in topic_row.get("kinds") or []}
+
+
+def my_kinds() -> set[str]:
+    """The shapes of evening you have already chosen, taken from what you hold."""
+    out: set[str] = set()
+    for row in held_topics():
+        out |= _kinds_of(row)
+    return out
+
+
+def next_view(topic_id: str | None) -> dict[str, Any] | None:
+    """One hop out from a topic you hold: each neighbour, and the reason it is one hop and not a random one.
+
+    The reason is the whole design. A list of related topics is a search result; a named hop is a
+    claim you can agree or disagree with before you spend an evening on it.
+    """
+    held = held_topics()
+    if not held:
+        return None
+    chosen = next((t for t in held if t["id"] == topic_id), held[0])
+    by_id = {str(t["id"]): t for t in topics()}
+    steps: list[dict[str, Any]] = [
+        {"topic": by_id[str(hop["to"])], "relation": str(hop["relation"])}
+        for hop in chosen.get("hops") or []
+        if str(hop["to"]) in by_id
+    ]
+    # Where a second hop would go, so the walk reads as a direction rather than three doors.
+    further: list[dict[str, Any]] = []
+    seen = {str(chosen["id"])} | {str(s["topic"]["id"]) for s in steps}
+    for step in steps:
+        for hop in step["topic"].get("hops") or []:
+            target = by_id.get(str(hop["to"]))
+            if target is not None and str(target["id"]) not in seen:
+                seen.add(str(target["id"]))
+                further.append({"topic": target, "via": step["topic"]["name"]})
+    return {"chosen": chosen, "held": held, "steps": steps, "further": further, "my_kinds": my_kinds()}
+
+
+def deck_view(topic_id: str | None) -> dict[str, Any]:
+    """One card, dealt at random from everything you do not hold or have not turned down.
+
+    Random is reported as it actually behaves: a third of this deck sits one hop from something you
+    already hold, because randomness and distance are not the same thing.
+    """
+    state = deck_state()
+    settled = {str(t) for t in state["kept"]} | {str(t) for t in state["passed"]}
+    everyone = topics()
+    candidates = [t for t in everyone if not t.get("held") and str(t["id"]) not in settled]
+    distance = hops_from_held()
+    mine = my_kinds()
+    # `topic_id` is honoured when it is still a live candidate, so a deal survives a refresh.
+    live = [t for t in candidates if str(t["id"]) == topic_id]
+    card = live[0] if live else (random.choice(candidates) if candidates else None)
+    near = [t for t in candidates if distance.get(str(t["id"]), 99) <= 1]
+    card_distance = distance.get(str(card["id"]), 99) if card else None
+    shared = sorted(_kinds_of(card) & mine) if card else []
+    kind_labels: list[str] = []
+    for kind_id in shared:
+        found = friction_kind(kind_id)
+        if found is not None:
+            kind_labels.append(str(found["label"]).lower())
+    return {
+        "card": card,
+        "distance": card_distance,
+        "distance_line": _distance_line(card_distance),
+        "shared_kinds": shared,
+        "kind_line": (
+            "You have chosen this shape before: " + ", ".join(kind_labels) + "."
+            if kind_labels
+            else "No shared shape either. You have never chosen an evening like this one."
+        ),
+        "state": state,
+        "left": len(candidates),
+        "near_count": len(near),
+        "deck_size": len(candidates) + len(settled),
+        "kinds": friction_kinds(),
+    }
+
+
+def _distance_line(distance: int | None) -> str:
+    """How far the dealt card sits from your trail, in words rather than a score."""
+    if distance == 1:
+        return "One hop from something you hold. A card this close is a neighbour, not a surprise."
+    if distance == 2:
+        return "Two hops out. It shares a neighbour with your trail and nothing else."
+    if distance == 3:
+        return "Three hops out. Nothing you hold is adjacent to it."
+    return "Four or more hops out. Nothing you hold touches it at all."
+
+
+def record_verdict(topic_id: str, verdict: str) -> str | None:
+    """Keep a dealt topic or turn it down, and remember it so the deck never repeats itself."""
+    if verdict not in ("keep", "pass") or topic(topic_id) is None:
+        return None
+    state = deck_state()
+    listing = state["kept"] if verdict == "keep" else state["passed"]
+    if topic_id not in listing and all(str(d["id"]) != topic_id for d in held_topics()):
+        listing.append(topic_id)
+    _save_deck_state(state)
+    return verdict
+
+
+def count_deal() -> None:
+    state = deck_state()
+    state["dealt"] = int(state.get("dealt", 0)) + 1
+    _save_deck_state(state)
+
+
+def friction_view(kind_id: str | None) -> dict[str, Any]:
+    """Browsing by the shape of the commitment instead of by subject.
+
+    Subject taxonomies all end up looking like Wikipedia. This sorts by what you would be signing up
+    for -- hands, waiting, weather, strangers -- because that is the thing that decides whether you go.
+    Unfiltered, each shape shows a short shelf rather than its whole contents: a topic belongs to two
+    or three shapes, and printing all of them at once turns the page into a list you scroll past.
+    """
+    everyone = topics()
+    distance = hops_from_held()
+    for row in everyone:
+        row["distance"] = distance.get(str(row["id"]), 99)
+    groups: list[dict[str, Any]] = []
+    for kind in friction_kinds():
+        if kind_id and kind["id"] != kind_id:
+            continue
+        rows = sorted(
+            (t for t in everyone if kind["id"] in _kinds_of(t)),
+            key=lambda t: (int(t["distance"]), str(t["name"])),
+        )
+        if not rows:
+            continue
+        shelf = rows if kind_id else rows[:SHELF_SIZE]
+        groups.append({"kind": kind, "topics": shelf, "more": len(rows) - len(shelf), "total": len(rows)})
+    return {
+        "groups": groups,
+        "kinds": friction_kinds(),
+        "chosen": friction_kind(kind_id) if kind_id else None,
+        "held_count": len(held_topics()),
+        "total": len(everyone),
     }
 
 

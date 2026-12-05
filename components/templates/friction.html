@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}By kind · Forage{% endblock %}
+{% block content %}
+<div class="column">
+  <p class="kicker">New topics · three ways to browse</p>
+  <h1>Pick the shape of the evening, not the subject.</h1>
+  <p class="intro">A subject list is a reference work: it tells you what exists. What actually decides whether you go is the shape — in your hands, waiting weeks, outdoors in the cold, in a room with strangers. So this sorts by that instead, and the subject stops being the thing you choose.</p>
+
+  <div class="switch">
+    <span class="label">Version</span>
+    <a href="/next">One hop</a>
+    <a href="/deal">The deck</a>
+    <a href="/friction" aria-current="true">By kind</a>
+  </div>
+
+  <div class="switch filters">
+    <span class="label">Shape</span>
+    <a href="/friction" {% if not view.chosen %}aria-current="true"{% endif %}>Everything</a>
+    {% for k in view.kinds %}
+    <a href="/friction?kind={{ k.id }}" {% if view.chosen and view.chosen.id == k.id %}aria-current="true"{% endif %}>{{ k.label }}</a>
+    {% endfor %}
+  </div>
+
+  {% for group in view.groups %}
+  <section class="block">
+    <h2 class="section-title">{{ group.kind.label }}</h2>
+    {% if not view.chosen %}<p class="kind-gloss">{{ group.kind.gloss }}</p>{% endif %}
+    {% for t in group.topics %}
+    <div class="rowse">
+      <h3>{{ t.name }}{% if t.distance == 0 %} <span class="near">you hold this</span>{% elif t.distance == 1 %} <span class="near">one hop from what you hold</span>{% endif %}</h3>
+      <p class="gist">{{ t.gist }}</p>
+      <p class="doors-inline">
+        {% for d in t.doors %}
+        {% if d.place_record %}<a href="/site?place={{ d.place_record.id }}">{{ d.name }}</a>{% else %}{{ d.name }}{% endif %}{% if not loop.last %} · {% endif %}
+        {% endfor %}
+      </p>
+    </div>
+    {% endfor %}
+    {% if group.more %}
+    <p class="more"><a href="/friction?kind={{ group.kind.id }}">{{ group.more }} more with this shape</a> <span class="field">of {{ group.total }}</span></p>
+    {% endif %}
+  </section>
+  {% else %}
+  <p class="empty">Nothing in this shape yet. Which is itself a finding: the graph is thin on that end of the evening.</p>
+  {% endfor %}
+
+  <p class="note-line">{{ view.held_count }} of these {{ view.total }} you hold already. The interesting question is whether the rest sorts into evenings you would defend on a Wednesday night.</p>
+</div>
+{% endblock %}
