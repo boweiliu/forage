@@ -1,0 +1,679 @@
+{
+  "concepts": [
+    {
+      "id": "attention",
+      "name": "Attention",
+      "gloss": "What it takes to actually look at something, and what pays for it."
+    },
+    {
+      "id": "repair",
+      "name": "Repair",
+      "gloss": "Whether a thing shows its mend, and who the mend is for."
+    },
+    {
+      "id": "constraint",
+      "name": "Constraint",
+      "gloss": "Limits as material rather than obstruction."
+    },
+    {
+      "id": "scale",
+      "name": "Scale",
+      "gloss": "What changes when a thing cannot simply get bigger."
+    },
+    {
+      "id": "pattern",
+      "name": "Pattern",
+      "gloss": "Expertise as recognition, and where recognition fails."
+    },
+    {
+      "id": "time",
+      "name": "Time",
+      "gloss": "Crafts and datasets that only work at the speed they run."
+    },
+    {
+      "id": "chance",
+      "name": "Chance",
+      "gloss": "How much of what happened was decided before you arrived."
+    }
+  ],
+  "places": [
+    {
+      "id": "lichen",
+      "name": "Lichen walk, Tilden Park",
+      "short": "Lichen walk",
+      "kind": "Field walk",
+      "domain": "field biology",
+      "where": "Three hours, hand lenses, a lichenologist",
+      "line": "A wall is not a surface. It is a habitat with a history."
+    },
+    {
+      "id": "kintsugi",
+      "name": "Kintsugi night",
+      "short": "Kintsugi night",
+      "kind": "Craft workshop",
+      "domain": "ceramics",
+      "where": "The repair café, Thursday evenings",
+      "line": "The repair is the part of the object you are meant to see."
+    },
+    {
+      "id": "banding",
+      "name": "Bird banding at the point",
+      "short": "Bird banding",
+      "kind": "Field science",
+      "domain": "ornithology",
+      "where": "Six in the morning, nets, forty volunteers",
+      "line": "Someone has been measuring this same meadow by hand since 1963."
+    },
+    {
+      "id": "bonsai",
+      "name": "A morning with a nurseryman",
+      "short": "Bonsai nursery",
+      "kind": "Craft workshop",
+      "domain": "horticulture",
+      "where": "Bonsai nursery, twice a month",
+      "line": "The tree supplies the material. The person supplies the decision."
+    },
+    {
+      "id": "repaircafe",
+      "name": "Repair café",
+      "short": "Repair café",
+      "kind": "Drop-in",
+      "domain": "electrical repair",
+      "where": "Church hall, first Saturday",
+      "line": "Nothing here is thrown away for one broken part."
+    },
+    {
+      "id": "letterpress",
+      "name": "Letterpress workshop",
+      "short": "Letterpress",
+      "kind": "Craft workshop",
+      "domain": "printing",
+      "where": "A basement of type cases, Saturdays",
+      "line": "You cannot centre a line. You can only choose a size."
+    }
+  ],
+  "people": [
+    {
+      "id": "maya",
+      "name": "Maya Chen",
+      "field": "structural engineer",
+      "relation": "know",
+      "throughline": "Keeps finding that the thing carrying the load is a relationship, not a part."
+    },
+    {
+      "id": "theo",
+      "name": "Theo Lindqvist",
+      "field": "teaches chemistry",
+      "relation": "know",
+      "throughline": "Started with attention as a virtue and keeps discovering it is a tool."
+    },
+    {
+      "id": "wei",
+      "name": "Wei Zhang",
+      "field": "radiologist",
+      "relation": "know",
+      "throughline": "Is slowly reclassifying what he calls judgement as pattern he learned and never named."
+    },
+    {
+      "id": "priya",
+      "name": "Priya Raman",
+      "field": "runs a small team",
+      "relation": "know",
+      "throughline": "Wants to stop hiding the rework, and is working out what that would cost."
+    },
+    {
+      "id": "ruth",
+      "name": "Ruth Berman",
+      "field": "conservator",
+      "relation": "follow",
+      "throughline": "Finds the same lesson in every material: the constraint is the design."
+    },
+    {
+      "id": "sam",
+      "name": "Sam Ito",
+      "field": "back-end engineer",
+      "relation": "similar",
+      "throughline": "Came for craft, stayed for the part where the fault is never where the symptom is."
+    },
+    {
+      "id": "nina",
+      "name": "Nina Kovač",
+      "field": "data journalist",
+      "relation": "know",
+      "throughline": "Keeps meeting data that only exists because someone did it by hand for decades."
+    },
+    {
+      "id": "luis",
+      "name": "Luis Ortega",
+      "field": "urban planner",
+      "relation": "follow",
+      "throughline": "Is rethinking planning as a claim you will not be around to check."
+    },
+    {
+      "id": "amara",
+      "name": "Amara Okafor",
+      "field": "product designer",
+      "relation": "similar",
+      "throughline": "Wants to know which decisions she could defend if she had to wait two years."
+    },
+    {
+      "id": "dev",
+      "name": "Dev Patel",
+      "field": "runs a clinic rota",
+      "relation": "know",
+      "throughline": "Honest about the mornings that did not land, which is most of what makes the cast useful."
+    },
+    {
+      "id": "sofia",
+      "name": "Sofia Alvarez",
+      "field": "translator",
+      "relation": "know",
+      "throughline": "Reads every craft through the seam it leaves showing."
+    },
+    {
+      "id": "jonah",
+      "name": "Jonah Reed",
+      "field": "writes about attention",
+      "relation": "follow",
+      "throughline": "Wrote a book about attention and keeps finding he had it backwards."
+    }
+  ],
+  "reports": [
+    {
+      "person_id": "maya",
+      "place_id": "lichen",
+      "depth": 2,
+      "took": true,
+      "when": "three weeks ago",
+      "note": "Everything I had been calling a texture turned out to be a community. Three hours with a lens recalibrated what looking closely costs.",
+      "idea": "A lichen is two organisms holding a shape neither of them could hold alone.",
+      "connection": "I keep reading it as a structural lesson: the load-bearing thing is the relationship, not either part.",
+      "question": "What else am I looking at where the unit is the pair, and I have been counting the parts?",
+      "concepts": [
+        "attention",
+        "pattern"
+      ]
+    },
+    {
+      "person_id": "theo",
+      "place_id": "lichen",
+      "depth": 2,
+      "took": true,
+      "when": "three weeks ago",
+      "note": "I have been treating attention as a virtue to preach at students. It is a skill, and it comes with a tool.",
+      "idea": "The wall I have walked past for six years holds about forty species.",
+      "connection": "The lens did most of the teaching. I have been telling people to concentrate when what they needed was a better instrument.",
+      "question": "Which of the things I call discipline are actually just badly equipped?",
+      "concepts": [
+        "attention"
+      ]
+    },
+    {
+      "person_id": "wei",
+      "place_id": "lichen",
+      "depth": 3,
+      "took": true,
+      "when": "six weeks ago",
+      "note": "The lichenologist reads a wall the way I read a scan: pattern first, then the exceptions to the pattern. I had been calling that instinct clinical.",
+      "idea": "Expertise there is pattern recognition with slow consequences.",
+      "connection": "It is the same move I make on a scan, minus the stakes, which made it visible to me for the first time.",
+      "question": "How much of what I call judgement is a habit I learned and never named?",
+      "concepts": [
+        "pattern"
+      ]
+    },
+    {
+      "person_id": "amara",
+      "place_id": "lichen",
+      "depth": 1,
+      "took": false,
+      "when": "two months ago",
+      "note": "I came wanting taxonomy and got slowness. A beautiful way to spend a morning, and not the thing I was after.",
+      "idea": "Most of the walk is standing still.",
+      "connection": null,
+      "question": null,
+      "concepts": [
+        "attention"
+      ]
+    },
+    {
+      "person_id": "priya",
+      "place_id": "kintsugi",
+      "depth": 2,
+      "took": true,
+      "when": "two weeks ago",
+      "note": "I broke a bowl on purpose so I could repair it. The seam is not a scar you tolerate, it is the part of the object with a story.",
+      "idea": "The repair is made visible by design. The seam is where the care is recorded.",
+      "connection": "I run a team, and we hide our rework. Here the rework is the most honest surface on the thing.",
+      "question": "What would leaving the seam visible look like in my own work?",
+      "concepts": [
+        "repair"
+      ]
+    },
+    {
+      "person_id": "ruth",
+      "place_id": "kintsugi",
+      "depth": 3,
+      "took": true,
+      "when": "one month ago",
+      "note": "Urushi needs weeks between coats. The constraint is not skill, it is patience with a clock you do not control.",
+      "idea": "The craft is mostly waiting, and the waiting is not downtime.",
+      "connection": "As a conservator I already knew this and still learned it again from a different material.",
+      "question": "Which of my deadlines are actually somebody's impatience wearing a costume?",
+      "concepts": [
+        "repair",
+        "time"
+      ]
+    },
+    {
+      "person_id": "sam",
+      "place_id": "kintsugi",
+      "depth": 1,
+      "took": false,
+      "when": "five weeks ago",
+      "note": "I broke a bowl I liked and paid to have it mended. It is beautiful. I am not sure I learned anything I will use.",
+      "idea": "Good repair costs more than replacement.",
+      "connection": null,
+      "question": null,
+      "concepts": [
+        "repair"
+      ]
+    },
+    {
+      "person_id": "sofia",
+      "place_id": "kintsugi",
+      "depth": 1,
+      "took": true,
+      "when": "two weeks ago",
+      "note": "In translation the seam is usually the thing you are paid to hide. Here it is the finished surface.",
+      "idea": "A visible mend is an argument that the object has been somewhere.",
+      "connection": "Every translation is a mend. I have spent fifteen years making mine invisible and calling that skill.",
+      "question": "Who decided that the best repair is the one you cannot see?",
+      "concepts": [
+        "repair"
+      ]
+    },
+    {
+      "person_id": "nina",
+      "place_id": "banding",
+      "depth": 2,
+      "took": true,
+      "when": "last week",
+      "note": "Every bird is measured by hand. Sixty years of the same meadow, by people who will never be named on the paper.",
+      "idea": "There is a dataset here that could not have been bought, only done.",
+      "connection": "I have spent my career buying, cleaning and distrusting data. This was made by forty volunteers with rulers.",
+      "question": "What in my own field is only possible because somebody is willing to do it by hand?",
+      "concepts": [
+        "pattern",
+        "time"
+      ]
+    },
+    {
+      "person_id": "jonah",
+      "place_id": "banding",
+      "depth": 2,
+      "took": true,
+      "when": "two weeks ago",
+      "note": "You hold the bird. That is the argument for the work, and it is not a rational one.",
+      "idea": "The knowledge is a by-product of the handling, not the other way round.",
+      "connection": "I write about attention for a living and I had it backwards. The hand learns first.",
+      "question": "Which of my own ideas would survive a morning of doing the thing instead of reading about it?",
+      "concepts": [
+        "attention"
+      ]
+    },
+    {
+      "person_id": "dev",
+      "place_id": "banding",
+      "depth": 1,
+      "took": false,
+      "when": "one month ago",
+      "note": "Six in the morning, mostly waiting, and I was cold. The science is real, my curiosity was not awake.",
+      "idea": "Fieldwork is long stretches of nothing with ten minutes that matter.",
+      "connection": null,
+      "question": null,
+      "concepts": [
+        "time"
+      ]
+    },
+    {
+      "person_id": "luis",
+      "place_id": "banding",
+      "depth": 3,
+      "took": true,
+      "when": "three weeks ago",
+      "note": "They explained the meadow the way I explain a street: as a system that only reveals itself over time.",
+      "idea": "A place is a record of every season anyone bothered to write down.",
+      "connection": "It changed what I think a plan is. A plan is a claim about a future I will not be around to check.",
+      "question": "What am I measuring now that somebody in forty years will be grateful for?",
+      "concepts": [
+        "time",
+        "scale"
+      ]
+    },
+    {
+      "person_id": "ruth",
+      "place_id": "bonsai",
+      "depth": 3,
+      "took": true,
+      "when": "five weeks ago",
+      "note": "He kept saying the tree was doing the easy part. The person supplies the decision and the tree supplies the material.",
+      "idea": "Pruning is the design, and the tree is never a small tree. It is a large tree, kept.",
+      "connection": "I have been thinking of it as an argument against scale. Nothing here is bigger, only more deliberate.",
+      "question": "What would I make if I could not make it bigger, only better decided?",
+      "concepts": [
+        "scale",
+        "constraint"
+      ]
+    },
+    {
+      "person_id": "amara",
+      "place_id": "bonsai",
+      "depth": 2,
+      "took": true,
+      "when": "three weeks ago",
+      "note": "Half the room had never held clippers. Nobody there was experienced either, which made asking easy.",
+      "idea": "A craft looks like taste from the outside and looks like decisions from the inside.",
+      "connection": "It is the same thing I do in a design review, exposed to weather and time.",
+      "question": "Which of my decisions would look different if I had to wait two years to see them?",
+      "concepts": [
+        "constraint"
+      ]
+    },
+    {
+      "person_id": "wei",
+      "place_id": "bonsai",
+      "depth": 1,
+      "took": true,
+      "when": "two months ago",
+      "note": "He described a tree the way I describe a scan: what you would see if you took the same picture every year for a decade.",
+      "idea": "A slow object is a time series you can hold.",
+      "connection": "I diagnose from one image and call it the truth. He diagnoses from ten years of one tree.",
+      "question": "What would I see if I looked at the same thing every year instead of once?",
+      "concepts": [
+        "scale",
+        "time"
+      ]
+    },
+    {
+      "person_id": "nina",
+      "place_id": "bonsai",
+      "depth": 2,
+      "took": true,
+      "when": "four weeks ago",
+      "note": "Nothing in the room was a hobby. Everyone had been coming for years and could tell you what died and why.",
+      "idea": "The knowledge is kept in failures that were not thrown away.",
+      "connection": "I delete my drafts. He keeps every dead tree as evidence.",
+      "question": "What am I throwing away that is the actual record?",
+      "concepts": [
+        "time",
+        "scale"
+      ]
+    },
+    {
+      "person_id": "maya",
+      "place_id": "repaircafe",
+      "depth": 2,
+      "took": true,
+      "when": "last month",
+      "note": "A volunteer opened a toaster with one screwdriver and said the housing was designed to be opened. Most are not.",
+      "idea": "Whether a thing can be repaired is decided at the drawing board, not at the landfill.",
+      "connection": "I design connections that cannot be undone because it keeps the numbers clean. This is that decision, ten years later, on a table.",
+      "question": "What am I making unrepairable right now for a reason that will look petty in a decade?",
+      "concepts": [
+        "repair",
+        "constraint"
+      ]
+    },
+    {
+      "person_id": "sam",
+      "place_id": "repaircafe",
+      "depth": 3,
+      "took": true,
+      "when": "two weeks ago",
+      "note": "The fault is almost never where the symptom is. I know that professionally and still started at the switch.",
+      "idea": "Debugging a kettle and debugging a service are the same discipline with different voltages.",
+      "connection": "It is the only place I have watched someone else do my job with their hands, and I learned more in an hour than in the last conference.",
+      "question": "What else do I know in one medium that I have never tested in another?",
+      "concepts": [
+        "repair",
+        "pattern"
+      ]
+    },
+    {
+      "person_id": "dev",
+      "place_id": "repaircafe",
+      "depth": 2,
+      "took": true,
+      "when": "three weeks ago",
+      "note": "An old man brought a radio he had already been told to bin. Someone spent forty minutes on it and it worked.",
+      "idea": "The repair is often worth more to the owner than the object is.",
+      "connection": "In a clinic you learn quickly which things people will not let go of. It is never the expensive ones.",
+      "question": "What am I asking people to replace that they are actually grieving?",
+      "concepts": [
+        "repair"
+      ]
+    },
+    {
+      "person_id": "ruth",
+      "place_id": "repaircafe",
+      "depth": 2,
+      "took": true,
+      "when": "six weeks ago",
+      "note": "Nobody there is a professional and every one of them has a specialism. It is a room full of partial experts.",
+      "idea": "Competence is distributed, and the room knows more than any person in it.",
+      "connection": "My lab works the same way and I had never seen it outside a lab.",
+      "question": "Who in my own building knows the thing I keep asking a specialist about?",
+      "concepts": [
+        "repair",
+        "pattern"
+      ]
+    },
+    {
+      "person_id": "jonah",
+      "place_id": "repaircafe",
+      "depth": 2,
+      "took": true,
+      "when": "one week ago",
+      "note": "Forty people in a hall, all looking down at broken objects. I have not seen a room that quiet in years.",
+      "idea": "Attention is easier to give to a thing that is asking you a specific question.",
+      "connection": "My whole book is about phone-shaped distraction. A broken kettle defeats it by having an edge.",
+      "question": "What is the smallest thing I could break to get an hour of that back?",
+      "concepts": [
+        "attention",
+        "repair"
+      ]
+    },
+    {
+      "person_id": "priya",
+      "place_id": "letterpress",
+      "depth": 2,
+      "took": true,
+      "when": "three weeks ago",
+      "note": "You cannot centre a line. You pick a size that fits the measure and the line either works or it does not.",
+      "idea": "The press does not negotiate. It makes the decision visible before you print it.",
+      "connection": "My team's design reviews happen after the work. Here the constraint argues with you before you commit.",
+      "question": "What would change if my constraints could talk back before I spent the week?",
+      "concepts": [
+        "constraint"
+      ]
+    },
+    {
+      "person_id": "theo",
+      "place_id": "letterpress",
+      "depth": 2,
+      "took": true,
+      "when": "five weeks ago",
+      "note": "The type case is a memory palace forty years old. The compositor reaches without looking, the way I reach for a bottle on a shelf.",
+      "idea": "Skill is a map of a physical room that never gets redrawn.",
+      "connection": "My lab is arranged by habit and I have never once thought of it as knowledge.",
+      "question": "What does my bench know that I could not write down?",
+      "concepts": [
+        "pattern",
+        "constraint"
+      ]
+    },
+    {
+      "person_id": "nina",
+      "place_id": "letterpress",
+      "depth": 1,
+      "took": true,
+      "when": "two weeks ago",
+      "note": "No undo. You set the whole page, and if the spelling is wrong you take it apart again and re-set it.",
+      "idea": "A medium with no revision history produces a different kind of care.",
+      "connection": "I write in a document that saves every keystroke. I have never once felt the weight of a sentence.",
+      "question": "Would my work be better if I could not take it back?",
+      "concepts": [
+        "constraint"
+      ]
+    },
+    {
+      "person_id": "luis",
+      "place_id": "letterpress",
+      "depth": 2,
+      "took": true,
+      "when": "one month ago",
+      "note": "The compositor spent an hour on the margin before setting a word. He said the page is decided before it is written.",
+      "idea": "A page is a container with convictions, and you either accept them or you are fighting the form.",
+      "connection": "Zoning is a container with convictions. We keep writing into forms whose opinions nobody has read.",
+      "question": "Which of my rules is a conviction I would defend, and which is just a form I inherited?",
+      "concepts": [
+        "constraint",
+        "scale"
+      ]
+    },
+    {
+      "person_id": "sofia",
+      "place_id": "letterpress",
+      "depth": 3,
+      "took": true,
+      "when": "four weeks ago",
+      "note": "You commit the whole page before you see it. Translation is that every day and I had forgotten it was a choice.",
+      "idea": "Printing is a craft of committing before you can check.",
+      "connection": "A bad translation is a bad plate: you can fix it, and the fix costs the whole run.",
+      "question": "Why do I check my work only after it is expensive to change?",
+      "concepts": [
+        "constraint",
+        "repair"
+      ]
+    },
+    {
+      "person_id": "maya",
+      "place_id": "bonsai",
+      "depth": 3,
+      "took": true,
+      "when": "two months ago",
+      "note": "He said the tree is doing the easy part. I had been assuming the difficulty was always in the material.",
+      "idea": "Every branch is a load path somebody chose.",
+      "connection": "I have been treating structural decisions as constraints to work around. He treats them as the work itself.",
+      "question": "What am I calling a constraint that is actually the interesting part?",
+      "concepts": [
+        "constraint",
+        "scale"
+      ]
+    },
+    {
+      "person_id": "maya",
+      "place_id": "letterpress",
+      "depth": 1,
+      "took": true,
+      "when": "last month",
+      "note": "The compositor explained the measure like a tolerance. I recognised the whole trade in about ten minutes.",
+      "idea": "A page is a jig: the form decides what is possible before you begin.",
+      "connection": "Same as a detail drawing, except nobody audits the drawing.",
+      "question": null,
+      "concepts": [
+        "constraint"
+      ]
+    },
+    {
+      "person_id": "theo",
+      "place_id": "repaircafe",
+      "depth": 2,
+      "took": true,
+      "when": "one month ago",
+      "note": "A volunteer explained a failed capacitor as a story about heat, and five people understood it.",
+      "idea": "Failure has a mechanism, and the mechanism can be told as a story.",
+      "connection": "I teach the mechanism and skip the story. That is why they remember his version and not mine.",
+      "question": "What am I explaining correctly that nobody is learning?",
+      "concepts": [
+        "repair",
+        "pattern"
+      ]
+    },
+    {
+      "person_id": "ruth",
+      "place_id": "letterpress",
+      "depth": 2,
+      "took": true,
+      "when": "three weeks ago",
+      "note": "Everything in the room is a decision you cannot undo. Paper people live like this.",
+      "idea": "Irreversibility is a craft condition, not a hazard.",
+      "connection": "Conservation is the same discipline: make the smallest permanent move you can.",
+      "question": "Which of my permanent decisions did I make for convenience?",
+      "concepts": [
+        "time",
+        "constraint"
+      ]
+    },
+    {
+      "person_id": "nina",
+      "place_id": "kintsugi",
+      "depth": 2,
+      "took": true,
+      "when": "one week ago",
+      "note": "They keep a repair log for every object. The thing carries its own history of interventions.",
+      "idea": "A repaired object is a small dataset with a provenance.",
+      "connection": "I spend weeks reconstructing provenance for documents that could have carried it themselves.",
+      "question": "What would it take for my own work to leave its own record?",
+      "concepts": [
+        "repair"
+      ]
+    },
+    {
+      "person_id": "jonah",
+      "place_id": "letterpress",
+      "depth": 2,
+      "took": true,
+      "when": "two weeks ago",
+      "note": "You set the whole page, print it, find the mistake, and set it again. Nothing about that is efficient.",
+      "idea": "A medium with no undo makes every sentence cost something.",
+      "connection": "My drafts are free and I write like it.",
+      "question": "What would I keep if nothing were free?",
+      "concepts": [
+        "constraint",
+        "attention"
+      ]
+    },
+    {
+      "person_id": "amara",
+      "place_id": "letterpress",
+      "depth": 2,
+      "took": true,
+      "when": "six weeks ago",
+      "note": "The compositor spent an hour on margins before a single word. In my work the margins are decided by whoever ships first.",
+      "idea": "Whoever sets the container has already made most of the design decisions.",
+      "connection": "I have been arguing about content inside forms that settled the answer months ago.",
+      "question": "Which decisions am I arguing about that were made before I arrived?",
+      "concepts": [
+        "constraint",
+        "scale"
+      ]
+    },
+    {
+      "person_id": "dev",
+      "place_id": "kintsugi",
+      "depth": 1,
+      "took": true,
+      "when": "one month ago",
+      "note": "The gold does not hide the break. In a clinic we hide every seam and call it professionalism.",
+      "idea": "Showing the mend is a claim that the object has a history worth keeping.",
+      "connection": "Patients bring me histories they have been taught to hide. The object here does the opposite.",
+      "question": "What am I asking people to hide that they would rather show?",
+      "concepts": [
+        "repair",
+        "time"
+      ]
+    }
+  ]
+}

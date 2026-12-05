@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Forage components{% endblock %}
+{% block content %}
+<div class="column">
+  <p class="kicker">One set of records, four views</p>
+  <h1>Four ways to look at the same thing.</h1>
+  <p class="intro">Everyone in this cast tries things, and after each one they leave behind what they understood. That is the only table underneath these four screens.</p>
+  <p class="intro">Each view cuts it differently, which means each one has a different shape and answers a different question. They are not four skins on one list.</p>
+
+  <section class="block">
+    <a class="entry-link" href="/person?who=maya">
+      <span class="shape">Shape: a rail, depth down the side</span>
+      <h2>By person</h2>
+      <p>One person's trail, ordered by how far each experience went — tried it once, went back, or it is still part of how they work. Reads as a portrait: who is this person becoming?</p>
+      <span class="arrow">Open</span>
+    </a>
+    <a class="entry-link" href="/site?place=repaircafe">
+      <span class="shape">Shape: convergence first, evidence folded away</span>
+      <h2>By experience</h2>
+      <p>One place through many eyes. Leads with what it reliably does to people — the ideas more than one of them came away with — then where people came off it. Answers: what does this thing actually do?</p>
+      <span class="arrow">Open</span>
+    </a>
+    <a class="entry-link" href="/concept?idea=repair">
+      <span class="shape">Shape: a table of interpreters</span>
+      <h2>By idea</h2>
+      <p>One idea, and everyone who met it somewhere else. A translator, a back-end engineer and a team lead all reading repair. Answers: what does this idea mean to someone who is not me?</p>
+      <span class="arrow">Open</span>
+    </a>
+    <a class="entry-link" href="/map">
+      <span class="shape">Shape: a flow diagram</span>
+      <h2>The flow</h2>
+      <p>Which experiences feed which ideas, the width of a line being how many people made the crossing. Includes the ideas nothing here feeds. Answers: where does this lead, and what is missing?</p>
+      <span class="arrow">Open</span>
+    </a>
+  </section>
+</div>
+{% endblock %}

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Forage components{% endblock %}</title>
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.gstatic.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400&family=Space+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body class="{% block bodyclass %}{% endblock %}">
+<header class="site"><div class="{% block width %}column{% endblock %}">
+  <a class="wordmark" href="/">Forage · components</a>
+  <nav aria-label="Views">
+    <a href="/person" {% if section == 'person' %}aria-current="page"{% endif %}>By person</a>
+    <a href="/site" {% if section == 'site' %}aria-current="page"{% endif %}>By experience</a>
+    <a href="/concept" {% if section == 'concept' %}aria-current="page"{% endif %}>By idea</a>
+    <a href="/map" {% if section == 'map' %}aria-current="page"{% endif %}>The flow</a>
+  </nav>
+</div></header>
+<main>
+{% block content %}{% endblock %}
+</main>
+<footer class="site"><div class="{% block footwidth %}column{% endblock %}">Four views of one set of records. The people, experiences and notes here are invented.</div></footer>
+</body>
+</html>

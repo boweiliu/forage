@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}{{ who.name }} · Forage{% endblock %}
+{% block content %}
+<div class="column">
+  <p class="kicker">By person</p>
+  <h1>{{ who.name }} <span class="h1-note">{{ who.field }}</span></h1>
+  <p class="portrait">{{ who.throughline }}</p>
+
+  <div class="facts">
+    <span>{{ view.places }} {{ 'experience' if view.places == 1 else 'experiences' }}</span>
+    {% if view.still_at_it %}<span>{{ view.still_at_it|length }} still going</span>{% endif %}
+    <span>{% if view.concepts %}thinking about {{ view.concepts|map(attribute='name')|join(', ')|lower }}{% endif %}</span>
+  </div>
+
+  <div class="switch">
+    <span class="label">Someone else</span>
+    {% for p in everyone %}
+    <a href="/person?who={{ p.id }}" {% if p.id == who.id %}aria-current="true"{% endif %}>{{ p.name.split(' ')[0] }}</a>
+    {% endfor %}
+  </div>
+
+  <p class="intro" style="margin-top:34px">Everything they have tried, deepest first. The rail is how far each one got: tried it once, went back, or it is still part of how they work.</p>
+
+  <div class="spine">
+    {% for r in view.entries %}
+    <article class="stop">
+      <div class="rail"><span class="dot d{{ r.depth }}"></span></div>
+      <div class="stop-body">
+        <p class="stop-place">
+          <a href="/site?place={{ r.place.id }}">{{ r.place.name }}</a>
+          <span class="where">{{ r.place.domain }} · {{ r.when }}</span>
+          <span class="depth">{{ r.depth_word }}</span>
+        </p>
+        <p class="note">{{ r.note }}</p>
+        {% if r.idea %}<p class="idea">{{ r.idea }}</p>{% endif %}
+        <p class="tags">{% for t in r.tags %}<a href="/concept?idea={{ t.id }}">{{ t.name|lower }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</p>
+      </div>
+    </article>
+    {% else %}
+    <p class="empty">Nothing yet.</p>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

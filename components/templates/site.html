@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block title %}{{ where.name }} · Forage{% endblock %}
+{% block content %}
+<div class="column">
+  <p class="kicker">By experience</p>
+  <h1>{{ where.name }}</h1>
+  <p class="whereline">{{ where.kind }} · {{ where.domain }} · {{ where.where }}</p>
+  <p class="portrait">{{ where.line }}</p>
+
+  <div class="switch">
+    <span class="label">Another</span>
+    {% for p in all_places %}
+    <a href="/site?place={{ p.id }}" {% if p.id == where.id %}aria-current="true"{% endif %}>{{ p.short or p.name }}</a>
+    {% endfor %}
+  </div>
+
+  <section class="block">
+    <h2 class="section-title">What it reliably does</h2>
+    {% for group in view.converging %}
+    <div class="converge">
+      <h3><a href="/concept?idea={{ group.concept.id }}">{{ group.concept.name|lower }}</a> <span class="count">{{ group.entries|length }} people</span></h3>
+      {% for r in group.entries %}
+      <p class="line-item"><b>{{ r.person.name }}</b> <span class="field">{{ r.person.field }}</span> — {{ r.idea }}</p>
+      {% endfor %}
+    </div>
+    {% else %}
+    <p class="empty">Nothing here has landed with more than one person yet. That is itself the finding.</p>
+    {% endfor %}
+
+    {% if view.single %}
+    <div class="converge">
+      <h3>Only one person each</h3>
+      {% for group in view.single %}
+      {% for r in group.entries %}
+      <p class="line-item"><b>{{ r.person.name }}</b> <span class="field">{{ r.person.field }}</span> — {{ r.idea }} <span class="field">({{ group.concept.name|lower }})</span></p>
+      {% endfor %}
+      {% endfor %}
+    </div>
+    {% endif %}
+  </section>
+
+  {% if view.shrugged %}
+  <section class="block">
+    <h2 class="section-title">Where people came off it</h2>
+    {% for r in view.shrugged %}
+    <div class="shrug">
+      <p class="line-item"><b>{{ r.person.name }}</b> <span class="field">{{ r.person.field }} · {{ r.when }}</span></p>
+      <p class="note" style="font-size:18px">{{ r.note }}</p>
+    </div>
+    {% endfor %}
+  </section>
+  {% endif %}
+
+  <section class="block">
+    <h2 class="section-title">Every reading</h2>
+    {% for r in view.took %}
+    <details class="reading">
+      <summary>
+        <b>{{ r.person.name }}</b>
+        <span class="field">{{ r.person.field }}</span>
+        <span class="depth">{{ r.depth_word }}</span>
+      </summary>
+      <p class="note">{{ r.note }}</p>
+      {% if r.idea %}<div class="part"><span class="label">The idea</span><p>{{ r.idea }}</p></div>{% endif %}
+      {% if r.connection %}<div class="part"><span class="label">What it connected to</span><p>{{ r.connection }}</p></div>{% endif %}
+      {% if r.question %}<div class="part q"><span class="label">The question it left</span><p>{{ r.question }}</p></div>{% endif %}
+      <p class="tags">{% for t in r.tags %}<a href="/concept?idea={{ t.id }}">{{ t.name|lower }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</p>
+    </details>
+    {% endfor %}
+  </section>
+
+  <div class="write">
+    <h3>Add what you took from it</h3>
+    <form method="post" action="/notes">
+      <input type="hidden" name="place_id" value="{{ where.id }}">
+      <textarea name="text" placeholder="What did you come away understanding?" required></textarea>
+      <div class="row">
+        <button type="submit">Save</button>
+        {% if saved %}<span class="saved">Saved.</span>{% endif %}
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,9 @@
+[project]
+name = "forage-components"
+version = "0.1.0"
+description = "Forage social components: four views of one set of records"
+requires-python = ">=3.11"
+dependencies = ["flask>=3.1,<4"]
+
+[tool.uv]
+exclude-newer = "14 days"

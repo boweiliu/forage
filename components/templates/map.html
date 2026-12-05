@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block bodyclass %}mapview{% endblock %}
+{% block width %}column wide{% endblock %}
+{% block footwidth %}column wide{% endblock %}
+{% block title %}The flow · Forage{% endblock %}
+{% block content %}
+<div class="column wide">
+  <p class="kicker">The flow</p>
+  <h1>Which experiences feed which ideas</h1>
+  <p class="portrait" style="max-width:620px">Not what anything contains — what leads where. Left is what someone went and did. Right is the idea they came back holding. The width of a line is how many people made that crossing.</p>
+
+  <figure class="flow">
+    <figcaption class="flow-head">
+      <span>Experiences</span><span>Ideas</span>
+    </figcaption>
+    <svg viewBox="0 0 {{ g.layout.width }} {{ g.layout.height }}" role="img" aria-label="Experiences feeding ideas">
+      {% for e in g.edges %}
+      <path class="edge" d="{{ e.path }}" stroke-width="{{ e.width }}" />
+      {% endfor %}
+      {% for p in g.places %}
+      <g class="node">
+        <circle class="dot-place" cx="{{ g.layout.left_x }}" cy="{{ g.layout.place_y[p.id] }}" r="4" />
+        <a href="/site?place={{ p.id }}">
+          <text class="label-left" x="{{ g.layout.left_x - 14 }}" y="{{ g.layout.place_y[p.id] + 4 }}" text-anchor="end">{{ p.short or p.name }}</text>
+        </a>
+      </g>
+      {% endfor %}
+      {% for c in g.concepts %}
+      <g class="node">
+        <circle class="dot-concept" cx="{{ g.layout.right_x }}" cy="{{ g.layout.concept_y[c.id] }}" r="4" />
+        <a href="/concept?idea={{ c.id }}">
+          <text class="label-right" x="{{ g.layout.right_x + 14 }}" y="{{ g.layout.concept_y[c.id] + 4 }}">{{ c.name|lower }}</text>
+        </a>
+      </g>
+      {% endfor %}
+    </svg>
+  </figure>
+
+  <section class="block">
+    <h2 class="section-title">Held by more than one person</h2>
+    {% for e in g.strong %}
+    <p class="line-item">
+      <a href="/site?place={{ e.place.id }}">{{ e.place.short or e.place.name }}</a> feeds
+      <a href="/concept?idea={{ e.concept.id }}">{{ e.concept.name|lower }}</a>
+      <span class="field">— {{ e.count }} people</span>
+    </p>
+    {% else %}
+    <p class="empty">Nothing yet.</p>
+    {% endfor %}
+  </section>
+
+  <section class="block">
+    <h2 class="section-title">Carried by one person only</h2>
+    {% for e in g.thin %}
+    <p class="line-item">
+      <a href="/site?place={{ e.place.id }}">{{ e.place.short or e.place.name }}</a> feeds
+      <a href="/concept?idea={{ e.concept.id }}">{{ e.concept.name|lower }}</a>
+      <span class="field">— only {{ e.entries[0].person.name }}</span>
+    </p>
+    {% else %}
+    <p class="empty">Every idea here is held by more than one person.</p>
+    {% endfor %}
+  </section>
+
+  {% if g.unfed %}
+  <section class="block">
+    <h2 class="section-title">Ideas nothing here feeds</h2>
+    {% for c in g.unfed %}
+    <p class="line-item"><a href="/concept?idea={{ c.id }}">{{ c.name|lower }}</a> <span class="field">— {{ c.gloss }}</span></p>
+    {% endfor %}
+    <p class="empty" style="margin-top:14px">These exist as ideas in the cast's vocabulary and nobody has connected an experience to them. That is the gap this view is for.</p>
+  </section>
+  {% endif %}
+</div>
+{% endblock %}

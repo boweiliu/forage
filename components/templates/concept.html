@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}{{ idea.name }} · Forage{% endblock %}
+{% block content %}
+<div class="column wide">
+  <p class="kicker">By idea</p>
+  <h1>{{ idea.name }}</h1>
+  <p class="portrait">{{ idea.gloss }}</p>
+
+  <div class="facts">
+    <span>{{ view.people }} {{ 'person has' if view.people == 1 else 'people have' }} written about it</span>
+    <span>across {{ view.by_place|length }} {{ 'experience' if view.by_place|length == 1 else 'experiences' }}</span>
+    <span>{{ view.fields|length }} different fields</span>
+  </div>
+
+  <div class="switch">
+    <span class="label">Another idea</span>
+    {% for c in all_concepts %}
+    <a href="/concept?idea={{ c.id }}" {% if c.id == idea.id %}aria-current="true"{% endif %}>{{ c.name|lower }}</a>
+    {% endfor %}
+  </div>
+
+  <section class="block">
+    <h2 class="section-title">Who reads it, and what they bring</h2>
+    <table class="interpreters">
+      <thead>
+        <tr><th>Person</th><th>Their field</th><th>Met it at</th><th>Their reading</th></tr>
+      </thead>
+      <tbody>
+        {% for r in view.entries %}
+        <tr>
+          <td class="who"><a href="/person?who={{ r.person.id }}">{{ r.person.name }}</a></td>
+          <td class="field">{{ r.person.field }}</td>
+          <td class="from"><a href="/site?place={{ r.place.id }}">{{ r.place.short or r.place.name }}</a></td>
+          <td class="reading">{{ r.idea }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="4" class="empty">Nobody has written about this idea yet. It exists in the cast's vocabulary and nobody has connected an experience to it.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </section>
+
+  {% if view.deep %}
+  <section class="block">
+    <h2 class="section-title">Taken furthest</h2>
+    {% for r in view.deep %}
+    <div class="deep">
+      <p class="byline"><b><a href="/person?who={{ r.person.id }}">{{ r.person.name }}</a></b> <span class="field">{{ r.person.field }} · still at it · {{ r.place.short or r.place.name }}</span></p>
+      <p class="note" style="font-size:19px">{{ r.connection }}</p>
+      {% if r.question %}<p class="pullq">{{ r.question }}</p>{% endif %}
+    </div>
+    {% endfor %}
+  </section>
+  {% endif %}
+
+  {% if view.against %}
+  <section class="block">
+    <h2 class="section-title">Where the idea ran out</h2>
+    {% for r in view.against %}
+    <div class="shrug">
+      <p class="byline"><b>{{ r.person.name }}</b> <span class="field">{{ r.person.field }} · {{ r.place.short or r.place.name }}</span></p>
+      <p class="note" style="font-size:18px">{{ r.note }}</p>
+    </div>
+    {% endfor %}
+  </section>
+  {% endif %}
+</div>
+{% endblock %}

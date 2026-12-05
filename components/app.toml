@@ -1,0 +1,7 @@
+name = "forage-social"
+display_name = "Forage social components"
+description = "Four views of the same Forage records: by person, by experience, by idea, and a flow diagram of which experiences feed which ideas."
+icon = "static/icon.svg"
+priority = "user"
+program = "forage-social"
+stop_when_no_windows = true
