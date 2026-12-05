@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Forage</title>
+    <style>
+      :root { color-scheme: light dark; font-family: system-ui, sans-serif; }
+      body { margin: 0; min-height: 100dvh; display: grid; place-items: center; }
+      main { padding: 2rem; text-align: center; }
+      h1 { margin: 0; font-size: clamp(2.5rem, 10vw, 4rem); letter-spacing: -.05em; }
+      p { margin: .5rem 0 0; color: GrayText; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Forage</h1>
+      <p>App placeholder</p>
+    </main>
+    {% if config.SHELL_ENABLED %}
+    <script type="module">
+      import { connectToShell } from "/_static/app_contract.js";
+      import { installElementContextMenu } from "/_static/context_menu.js";
+      let handshake = null;
+      const connection = connectToShell({
+        onHandshake(received) {
+          handshake = received;
+          connection.location(location.pathname + location.search, document.title);
+        },
+      });
+      installElementContextMenu({ connection, handshake: () => handshake });
+    </script>
+    {% endif %}
+  </body>
+</html>
