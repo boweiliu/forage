@@ -1,32 +1,27 @@
 {% extends "_base.html" %}
-{% block title %}{{ source.title }} — Forage{% endblock %}
+{% block title %}{{ source.field }} — Forage{% endblock %}
 {% block extra_css %}
-.source-head{max-width:680px}
-.facts{display:flex;gap:28px;flex-wrap:wrap;margin:24px 0;padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.fact b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-bottom:5px}
-.fact span{font-size:15px}
-.why-box{background:var(--ink2);border:1px solid var(--line);border-radius:12px;padding:20px;margin:22px 0;max-width:680px}
-.why-box h3{font-size:12px;color:var(--lime);margin-bottom:8px;text-transform:uppercase;letter-spacing:1.2px}
-.why-box p{font-size:15px;color:#c6cec3;line-height:1.6}
+.idea-line{font-family:'Space Grotesk',sans-serif;font-size:clamp(22px,3.4vw,32px);line-height:1.2;letter-spacing:-.8px;color:var(--lime);max-width:780px;margin:8px 0}
+.block{margin:24px 0;max-width:720px}
+.block h3{font-size:12px;text-transform:uppercase;letter-spacing:1.2px;color:var(--muted);margin-bottom:8px}
+.block p{font-size:15px;color:#c6cec3;line-height:1.65}
+.block ul{margin:0;padding-left:18px;color:#c6cec3;font-size:15px;line-height:1.7}
 {% endblock %}
 {% block content %}
 <section class="section"><div class="wrap">
-  <a class="back" href="/feed">&larr; Back to feed</a>
-  <div class="source-head">
-    <div class="eyebrow">{{ source.type }}</div>
-    <h1 class="display" style="font-size:clamp(34px,5vw,54px);margin:14px 0">{{ source.title }}</h1>
-  </div>
-  <div class="facts">
-    {% for k, v in source.facts %}<div class="fact"><b>{{ k }}</b><span>{{ v }}</span></div>{% endfor %}
-    <div class="fact"><b>Others</b><span>{{ source.others }}</span></div>
-  </div>
-  <div class="why-box">
-    <h3>Why this was picked for you</h3>
-    <p>{{ source.why }}</p>
-  </div>
+  <a class="back" href="/feed">&larr; Back to the feed</a>
+  <div class="eyebrow">{{ source.medium }}</div>
+  <h1 class="display" style="font-size:clamp(32px,5vw,54px);margin:14px 0 2px">{{ source.field }}</h1>
+  <p class="idea-line">&ldquo;{{ source.idea }}&rdquo;</p>
+
+  <div class="block"><h3>Why this is your adventure</h3><p>{{ source.why }}</p></div>
+  <div class="block"><h3>A way in</h3><p>{{ source.adventure }}</p></div>
+  <div class="block"><h3>What you might take away</h3><ul>{% for p in source.ponder %}<li>{{ p }}</li>{% endfor %}</ul></div>
+  <div class="block"><h3>Threads from others</h3><p>{{ source.others }}</p></div>
+
   <div class="actions">
-    <a class="button" href="/record">Record a forage</a>
-    <button class="button outline" type="button" onclick="this.textContent='Noted — we will pick differently.'">Not for me</button>
+    <a class="button" href="/record">Start a thread</a>
+    <button class="button outline" type="button" onclick="this.textContent='Noted. We will find you another field.'">Not my field</button>
   </div>
 </div></section>
 {% endblock %}
