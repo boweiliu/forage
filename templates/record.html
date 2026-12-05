@@ -38,10 +38,6 @@ levels.forEach(b => b.addEventListener('click', () => {
   levels.forEach(x => x.setAttribute('aria-pressed', 'false'));
   b.setAttribute('aria-pressed', 'true');
 }));
-document.getElementById('save').addEventListener('click', () => {
-  const lvl = document.querySelector('.level[aria-pressed="true"]').dataset.level;
-  document.getElementById('status').textContent =
-    lvl === 'tick' ? 'Saved. A tick on your thread.' : 'Saved to your thread.';
-});
+document.getElementById('save').addEventListener('click', () => { window.location.href = '/thread'; });
 </script>
 {% endblock %}

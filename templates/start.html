@@ -87,8 +87,6 @@ function update() {
     : 'Starting with: ' + Array.from(selected).map(m => labels[m]).join(', ') + '.';
 }
 
-cont.addEventListener('click', () => {
-  cont.textContent = "Great — we'll line up your first few.";
-});
+cont.addEventListener('click', () => { window.location.href = '/feed'; });
 </script>
 {% endblock %}

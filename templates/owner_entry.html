@@ -1,0 +1,28 @@
+{% extends "_base.html" %}
+{% block title %}Site owners — Forage{% endblock %}
+{% block extra_css %}
+.small-dash{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:24px 0;max-width:760px}
+.stat{background:var(--ink2);border:1px solid var(--line);border-radius:10px;padding:16px}
+.stat b{font-family:'Space Grotesk',sans-serif;font-size:30px;letter-spacing:-1px;display:block}
+.stat span{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+.stat.went b{color:var(--lime)}
+.stat.bounced b{color:var(--peach)}
+@media(max-width:680px){.small-dash{grid-template-columns:repeat(2,1fr)}}
+{% endblock %}
+{% block content %}
+<section class="hero"><div class="wrap">
+  <div class="eyebrow">Site owners</div>
+  <h1 class="display">Your people<br>are already here.</h1>
+  <p class="lede">Reach a new audience, and the one thing an ad platform never tells you: why people bounced.</p>
+</div></section>
+<section class="section"><div class="wrap">
+  <div class="small-dash">
+    <div class="stat"><b>210</b><span>Introduced</span></div>
+    <div class="stat"><b>64</b><span>Interested</span></div>
+    <div class="stat went"><b>38</b><span>Went</span></div>
+    <div class="stat bounced"><b>26</b><span>Bounced</span></div>
+  </div>
+  <p class="subtle">A taste of the dashboard, before you claim.</p>
+  <div class="actions"><a class="button" href="/claim">Claim your site</a></div>
+</div></section>
+{% endblock %}

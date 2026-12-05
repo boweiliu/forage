@@ -69,6 +69,11 @@ def home():
     return render_template("home.html", screen="home")
 
 
+@app.get("/owner")
+def owner():
+    return render_template("owner_entry.html", screen="owners")
+
+
 @app.get("/owners")
 def owners():
     return render_template("owners.html", screen="owners")
