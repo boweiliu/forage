@@ -1,0 +1,14 @@
+    {% if config.SHELL_ENABLED %}
+    <script type="module">
+      import { connectToShell } from "/_static/app_contract.js";
+      import { installElementContextMenu } from "/_static/context_menu.js";
+      let handshake = null;
+      const connection = connectToShell({
+        onHandshake(received) {
+          handshake = received;
+          connection.location(location.pathname + location.search, document.title);
+        },
+      });
+      installElementContextMenu({ connection, handshake: () => handshake });
+    </script>
+    {% endif %}
