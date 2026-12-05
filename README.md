@@ -1,7 +1,26 @@
 # Forage
 
-Forage is a placeholder for future development. The Flask app in `app.py` serves the page in `templates/index.html` at `/` and a health check at `/health`. It stores no data.
+Forage is an early prototype for helping students meet outside their usual circles. The idea is to bring a small group together for one new experience each week.
 
-Run `uv sync --locked` in this directory, then run `.venv/bin/python app.py` and visit `http://127.0.0.1:8123/`. Set `FORAGE_PORT` to use a different port if Studio is already running Forage.
+The prototype includes a landing page and two alternate designs. The signup form is a demo and doesn't send or store email addresses.
 
-In Studio, the workspace's `system/supervisord.conf.d/forage.conf` runs this app from `.external_worktrees/forage/`. Keep app code in this project and use the workspace configuration only to wire it into Studio.
+## Run locally
+
+Use Python 3.11 or newer and [uv](https://docs.astral.sh/uv/). From this repository's root, run:
+
+```sh
+uv sync --locked
+uv run --no-sync python app.py
+```
+
+Open [localhost:8123](http://127.0.0.1:8123/). To use another port, set `FORAGE_PORT` before starting the app.
+
+## Project layout
+
+- `app.py` defines the Flask routes, including the health check at `/health`.
+- `templates/` contains the landing page and its alternate designs.
+- `app.toml` describes the app to Imbue Studio. You can run Forage locally without Studio.
+
+## License
+
+Forage is distributed under the [MIT License](LICENSE).
