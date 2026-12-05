@@ -1,0 +1,14 @@
+{% extends "_base.html" %}
+{% block title %}Stop messages — Forage{% endblock %}
+{% block content %}
+<section class="hero"><div class="wrap">
+  <div class="eyebrow">Messages</div>
+  {% if done %}
+  <h1 class="display">Done.<br><em>No more.</em></h1>
+  <p class="lede">You will not get any more {{ 'texts' if channel == 'sms' else 'emails' }} from Forage. Your account and your thread are untouched.</p>
+  {% else %}
+  <h1 class="display">Stop the<br><em>{{ 'texts' if channel == 'sms' else 'emails' }}?</em></h1>
+  <form action="/unsubscribe/{{ token }}" method="post" style="margin-top:26px"><button class="button" type="submit">Yes, stop them</button></form>
+  {% endif %}
+</div></section>
+{% endblock %}

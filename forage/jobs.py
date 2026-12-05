@@ -14,7 +14,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import UTC, datetime
 from typing import Any
 
-from forage import catalog, db, extract, luma, sources
+from forage import catalog, config, db, drip, extract, luma, sources
 
 WORTH_IT_MIN = 0.35  # below this an event is stored but kept out of the feed
 
@@ -131,6 +131,13 @@ def cmd_catalog_load(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_drip_run(args: argparse.Namespace) -> int:
+    conn = db.connect()
+    tally = drip.send_due(conn, config.session_key())
+    print(", ".join(f"{count} {outcome}" for outcome, count in tally.items()))
+    return 1 if tally["failed"] else 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="forage.jobs")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -144,6 +151,8 @@ def main(argv: list[str] | None = None) -> int:
     catalog_cmd = sub.add_parser("catalog-load", help="load the hand-written catalog of books, channels and newsletters")
     catalog_cmd.add_argument("--check-urls", action="store_true", help="only check that every link still answers")
     catalog_cmd.set_defaults(func=cmd_catalog_load)
+    drip_cmd = sub.add_parser("drip-run", help="send the welcome emails and texts that have come due")
+    drip_cmd.set_defaults(func=cmd_drip_run)
     args = parser.parse_args(argv)
     return args.func(args)
 

@@ -51,6 +51,11 @@ h1.display em{font-style:normal;color:var(--lime)}
 .type{font-size:11px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--lime)}
 .block-title{font-size:22px;letter-spacing:-.4px}
 .subtle{font-size:13px;color:var(--muted)}
+.field-input{width:100%;padding:15px 16px;border:1px solid #4a5748;border-radius:10px;background:var(--ink2);color:var(--paper);font:inherit;font-size:17px}
+.field-input:focus{outline:2px solid var(--lime);outline-offset:1px}
+.error{color:var(--peach);font-size:14px;margin:10px 0 0}
+.notice{background:#22301f;border:1px solid #3a4d36;border-radius:10px;padding:12px 14px;font-size:14px;color:#d6e3cf;line-height:1.5}
+form.inline{display:inline}
 @media(max-width:720px){.wrap{padding:0 20px}h1.display{font-size:44px;letter-spacing:-2px}}
 {% block extra_css %}{% endblock %}
 </style>
@@ -58,12 +63,15 @@ h1.display em{font-style:normal;color:var(--lime)}
 <body>
 <header class="topbar"><div class="wrap">
   <a class="brand" href="/">{% include "_logo.html" %}forage</a>
-  <nav class="topnav" aria-label="Entry points">
+  <nav class="topnav" aria-label="Main">
     <a href="/" {% if not screen %}aria-current="page"{% endif %}>Home</a>
-    <a href="/start" {% if screen == 'start' %}aria-current="page"{% endif %}>New here</a>
-    <a href="/home" {% if screen == 'home' %}aria-current="page"{% endif %}>Returning</a>
     <a href="/feed" {% if screen == 'feed' %}aria-current="page"{% endif %}>Feed</a>
-    <a href="/thread" {% if screen == 'thread' %}aria-current="page"{% endif %}>Thread</a>
+    {% if user %}
+    <a href="/thread" {% if screen == 'thread' %}aria-current="page"{% endif %}>My thread</a>
+    <a href="/settings">{{ user.first_name or 'Settings' }}</a>
+    {% else %}
+    <a href="/join" {% if screen == 'join' %}aria-current="page"{% endif %}>Join</a>
+    {% endif %}
     <a href="/owner" {% if screen == 'owners' %}aria-current="page"{% endif %}>Site owners</a>
   </nav>
 </div></header>

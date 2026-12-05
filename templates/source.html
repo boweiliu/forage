@@ -34,8 +34,15 @@
 
   <div class="actions">
     {% if source.url %}<a class="button" href="{{ source.url }}" target="_blank" rel="noopener">{{ 'Go to the event' if source.kind == 'event' else 'Open it' }} &nearr;</a>{% endif %}
-    <a class="button outline" href="/record">Start a thread</a>
-    <button class="button outline" type="button" onclick="this.textContent='Noted. We will find you another field.'">Not my field</button>
+    <a class="button outline" href="/record?source={{ source.slug }}">Leave a line about it</a>
+    <form class="inline" action="/source/{{ slug }}/mark" method="post">
+      <input type="hidden" name="mark" value="{{ '' if mark == 'saved' else 'saved' }}">
+      <button class="button outline" type="submit">{{ 'Saved. Remove' if mark == 'saved' else 'Save for later' }}</button>
+    </form>
+    <form class="inline" action="/source/{{ slug }}/mark" method="post">
+      <input type="hidden" name="mark" value="skipped">
+      <button class="button outline" type="submit">Not for me</button>
+    </form>
   </div>
 
   {% if source.original_html or source.url %}

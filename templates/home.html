@@ -1,72 +1,40 @@
 {% extends "_base.html" %}
-{% block title %}Returning — Forage{% endblock %}
-{% block extra_css %}
-.two-col{display:grid;grid-template-columns:1.05fr 1fr;gap:44px;align-items:start}
+{% from "_card.html" import card %}
+{% block title %}Welcome back — Forage{% endblock %}
+{% block extra_css %}{% include "_cards_css.html" %}
+.two-col{display:grid;grid-template-columns:1fr 1.4fr;gap:44px;align-items:start}
 .threads{display:flex;flex-direction:column;gap:14px;margin-top:18px}
 .entry{background:var(--ink2);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
 .entry .field{font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--lime)}
-.entry h3{font-size:16px;margin:6px 0 4px}
-.entry .thought{font-size:14px;color:#c3cbc1;line-height:1.5;font-style:italic}
-.suggests{display:flex;flex-direction:column;gap:14px;margin-top:18px}
-.suggest{background:var(--ink2);border:1px solid var(--line);border-radius:12px;padding:18px}
-.suggest .medium{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--muted)}
-.suggest h3{font-size:19px;margin:8px 0 6px;letter-spacing:-.3px}
-.suggest .idea{font-size:13px;color:var(--muted);line-height:1.5;font-style:italic}
-.suggest .button{margin-top:12px;min-height:40px;padding:8px 16px;font-size:13px}
+.entry .thought{font-size:15px;color:#c3cbc1;line-height:1.5;margin-top:6px}
 @media(max-width:820px){.two-col{grid-template-columns:1fr}}
 {% endblock %}
 {% block content %}
 <section class="hero"><div class="wrap">
   <div class="eyebrow">Returning</div>
-  <h1 class="display">Welcome back.</h1>
-  <p class="lede">Pick up a thread, or wander into a new field. <a href="/feed" style="color:var(--lime);font-weight:600">Fields for today</a> &middot; <a href="/thread" style="color:var(--lime);font-weight:600">Your threads</a></p>
+  <h1 class="display">Welcome back{% if user.first_name %},<br><em>{{ user.first_name }}.</em>{% else %}.{% endif %}</h1>
+  <p class="lede">Pick up where you left off, or wander into something new.</p>
 </div></section>
 
 <section class="section"><div class="wrap">
   <div class="two-col">
     <div>
-      <h2 class="block-title">Your threads</h2>
+      <h2 class="block-title">Your thread</h2>
       <div class="threads">
+        {% for e in recent %}
         <article class="entry">
-          <div class="field">Latin social dance</div>
-          <h3>Trust is choreographed.</h3>
-          <div class="thought">&ldquo;You learn the steps in ten minutes; the rest is learning to read a stranger.&rdquo;</div>
+          <div class="field">{{ e.source_title or 'A thought' }}</div>
+          <div class="thought">{{ e.body }}</div>
         </article>
-        <article class="entry">
-          <div class="field">Behavioral economics</div>
-          <h3>Defaults are arguments nobody has to make.</h3>
-          <div class="thought">&ldquo;Started noticing every form I fill out.&rdquo;</div>
-        </article>
-        <article class="entry">
-          <div class="field">Marine biology</div>
-          <h3>A tide pool is a tiny civilization.</h3>
-          <div class="thought">&ldquo;Went back at dawn. Same pool, entirely different soap opera.&rdquo;</div>
-        </article>
+        {% else %}
+        <p class="subtle">Nothing here yet. Try something from today's picks, then <a href="/record" style="color:var(--lime);font-weight:600">leave one line</a> about what you noticed.</p>
+        {% endfor %}
       </div>
+      <p style="margin-top:16px"><a href="/thread" style="color:var(--lime);font-weight:600">All of your thread</a></p>
     </div>
-
     <div>
-      <h2 class="block-title">Fields for today</h2>
-      <div class="suggests">
-        <article class="suggest">
-          <div class="medium">Talk + discussion</div>
-          <h3>Complex systems</h3>
-          <p class="idea">&ldquo;A traffic jam has no cause. The jam is the cause.&rdquo;</p>
-          <a class="button outline" href="/source/complex-systems">Enter this field</a>
-        </article>
-        <article class="suggest">
-          <div class="medium">Drop-in class</div>
-          <h3>Improv</h3>
-          <p class="idea">&ldquo;Saying yes is a discipline for thinking under uncertainty.&rdquo;</p>
-          <a class="button outline" href="/source/improv">Enter this field</a>
-        </article>
-        <article class="suggest">
-          <div class="medium">Studio visit</div>
-          <h3>Typography</h3>
-          <p class="idea">&ldquo;Every letterform is an argument about legibility.&rdquo;</p>
-          <a class="button outline" href="/source/typography">Enter this field</a>
-        </article>
-      </div>
+      <h2 class="block-title">Today for you</h2>
+      <div class="cards" style="margin-top:18px">{% for s in picks %}{{ card(s) }}{% endfor %}</div>
     </div>
   </div>
 </div></section>

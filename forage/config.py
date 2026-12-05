@@ -5,6 +5,7 @@ Everything is read from the environment at call time so a throwaway instance
 """
 
 import os
+import secrets
 from pathlib import Path
 
 
@@ -20,3 +21,12 @@ def db_path() -> Path:
 
 def timezone_name() -> str:
     return os.environ.get("FORAGE_TIMEZONE", "America/Los_Angeles")
+
+
+def session_key() -> str:
+    """A signing key made once and kept beside the data, so sessions and unsubscribe links survive restarts."""
+    path = data_dir() / "session.key"
+    if not path.exists():
+        path.write_text(secrets.token_hex(32))
+        path.chmod(0o600)
+    return path.read_text().strip()

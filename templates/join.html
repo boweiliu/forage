@@ -1,0 +1,12 @@
+{% extends "_base.html" %}
+{% block title %}Join — Forage{% endblock %}
+{% block extra_css %}.joinrow{display:flex;gap:12px;flex-wrap:wrap}.joinrow .field-input{flex:1;min-width:240px}.joinbox{max-width:640px;margin-top:26px}{% endblock %}
+{% block content %}
+<section class="hero"><div class="wrap">
+  <div class="eyebrow">Join or come back</div>
+  <h1 class="display">One box.<br><em>That's it.</em></h1>
+  <p class="lede">Type your email or phone number. New here, you are in at once. Coming back from another device, we send you a link.</p>
+  {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+  {% include "_join_form.html" %}
+</div></section>
+{% endblock %}

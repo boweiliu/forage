@@ -1,0 +1,15 @@
+{% extends "_base.html" %}
+{% block title %}Check your {{ 'email' if channel == 'email' else 'texts' }} — Forage{% endblock %}
+{% block content %}
+<section class="hero"><div class="wrap">
+  <div class="eyebrow">Almost there</div>
+  <h1 class="display">Check your<br><em>{{ 'email' if channel == 'email' else 'texts' }}.</em></h1>
+  <p class="lede">We sent a link to {{ address }}. It works once and lasts 30 minutes.</p>
+  {% if demo_link %}
+  <div class="notice" style="max-width:560px;margin-top:22px">
+    Sending is not connected yet, so nothing was delivered. Use the link here instead:
+    <div style="margin-top:12px"><a class="button" href="{{ demo_link }}">Sign me in</a></div>
+  </div>
+  {% endif %}
+</div></section>
+{% endblock %}

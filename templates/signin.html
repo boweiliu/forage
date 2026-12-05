@@ -1,0 +1,10 @@
+{% extends "_base.html" %}
+{% block title %}Sign in — Forage{% endblock %}
+{% block content %}
+<section class="hero"><div class="wrap">
+  <div class="eyebrow">Welcome back</div>
+  <h1 class="display">Ready when<br><em>you are.</em></h1>
+  <form action="/signin/{{ token }}" method="post" style="margin-top:28px"><button class="button" type="submit">Sign me in on this device</button></form>
+  <p class="subtle" style="margin-top:14px">This signs you out on your other devices.</p>
+</div></section>
+{% endblock %}

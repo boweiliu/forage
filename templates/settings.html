@@ -1,54 +1,60 @@
 {% extends "_base.html" %}
-{% block title %}Diet settings — Forage{% endblock %}
+{% block title %}Settings — Forage{% endblock %}
 {% block extra_css %}
-.group{max-width:720px;margin:26px 0}
+.group{max-width:720px;margin:28px 0}
 .group h3{font-size:12px;text-transform:uppercase;letter-spacing:1.2px;color:var(--lime);margin-bottom:12px}
 .reach{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.card-opt{background:var(--ink2);border:1.5px solid var(--line);border-radius:12px;padding:18px;text-align:left;color:var(--paper)}
-.card-opt[aria-pressed="true"]{border-color:var(--lime);background:#22301f}
+.card-opt{background:var(--ink2);border:1.5px solid var(--line);border-radius:12px;padding:18px;text-align:left;color:var(--paper);cursor:pointer;display:block}
+.card-opt:has(input:checked){border-color:var(--lime);background:#22301f}
 .card-opt h4{font-size:16px;margin:0 0 6px}
 .card-opt p{font-size:13px;color:var(--muted);line-height:1.5;margin:0}
+.chip:has(input:checked){background:var(--lime);color:var(--ink);border-color:var(--lime)}
+.chip{cursor:pointer}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pair label.l{font-size:13px;color:#c7cfc5;display:block;margin-bottom:6px}
+.check{display:flex;gap:10px;align-items:center;margin-top:12px;font-size:14px;color:#c7cfc5}
+@media(max-width:640px){.reach,.pair{grid-template-columns:1fr}}
 {% endblock %}
 {% block content %}
 <section class="section"><div class="wrap">
-  <a class="back" href="/feed">&larr; Back to feed</a>
-  <div class="eyebrow">Diet settings</div>
-  <h1 class="display" style="font-size:clamp(32px,5vw,50px);margin:14px 0">Change your diet.</h1>
-  <p class="lede">What keeps the setup answer revisable instead of a one-time trap.</p>
-
-  <div class="group">
-    <h3>The mediums</h3>
-    <div class="chips" aria-label="Mediums">
-      <button class="chip" aria-pressed="true">New events</button>
-      <button class="chip" aria-pressed="true">New places</button>
-      <button class="chip" aria-pressed="false">New people</button>
-      <button class="chip" aria-pressed="true">New sources</button>
+  <div class="eyebrow">Settings</div>
+  <h1 class="display" style="font-size:clamp(32px,5vw,50px);margin:14px 0">Make it yours.</h1>
+  {% if saved %}<p class="notice" style="max-width:720px" role="status">Saved.</p>{% endif %}
+  {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+  <form action="/settings" method="post">
+    <div class="group">
+      <h3>You</h3>
+      <div class="pair">
+        <div><label class="l" for="name">What should we call you?</label><input class="field-input" id="name" name="name" value="{{ user.name }}" maxlength="80"></div>
+      </div>
     </div>
-  </div>
-
-  <div class="group">
-    <h3>How far outside the usual</h3>
-    <div class="reach">
-      <button class="card-opt" type="button" aria-pressed="false"><h4>A nudge</h4><p>Close to what you already like.</p></button>
-      <button class="card-opt" type="button" aria-pressed="true"><h4>My areas</h4><p>New things inside fields you know.</p></button>
-      <button class="card-opt" type="button" aria-pressed="false"><h4>Somewhere new</h4><p>Whatever you would never pick yourself.</p></button>
+    <div class="group">
+      <h3>What to lean toward</h3>
+      <div class="chips" aria-label="Mediums">
+        {% for value, label in [('events','Events'),('sources','Read, watch, listen'),('places','Places'),('people','People')] %}
+        <label class="chip"><input type="checkbox" name="medium" value="{{ value }}" {% if value in user.mediums %}checked{% endif %} hidden>{{ label }}</label>
+        {% endfor %}
+      </div>
     </div>
-  </div>
-
-  <div class="actions"><button class="button" type="button" id="save">Save settings</button><span class="subtle" id="status"></span></div>
+    <div class="group">
+      <h3>How far outside the usual</h3>
+      <div class="reach">
+        {% for value, title, text in [('nudge','A nudge','Close to what you already like.'),('my-areas','My areas','New things inside fields you know.'),('somewhere-new','Somewhere new','Whatever you would never pick yourself.')] %}
+        <label class="card-opt"><input type="radio" name="reach" value="{{ value }}" {% if user.reach == value %}checked{% endif %} hidden><h4>{{ title }}</h4><p>{{ text }}</p></label>
+        {% endfor %}
+      </div>
+    </div>
+    <div class="group">
+      <h3>Messages</h3>
+      <div class="pair">
+        <div><label class="l" for="email">Email</label><input class="field-input" id="email" name="email" type="email" value="{{ user.email or '' }}" placeholder="you@example.com"></div>
+        <div><label class="l" for="phone">Phone, for texts</label><input class="field-input" id="phone" name="phone" type="tel" value="{{ user.phone or '' }}" placeholder="415 555 0123"></div>
+      </div>
+      <label class="check"><input type="checkbox" name="email_ok" {% if user.email_ok %}checked{% endif %}> Send me emails</label>
+      <label class="check"><input type="checkbox" name="sms_ok" {% if user.sms_ok %}checked{% endif %}> Send me texts. By adding a number you agree to get texts from Forage; reply STOP to opt out.</label>
+    </div>
+    <div class="actions"><button class="button" type="submit">Save</button></div>
+  </form>
+  <form action="/signout" method="post" style="margin-top:40px"><button class="button outline" type="submit">Sign out of this device</button></form>
 </div></section>
-{% endblock %}
-{% block script %}
-<script>
-document.querySelectorAll('.reach .card-opt').forEach(b => b.addEventListener('click', () => {
-  document.querySelectorAll('.reach .card-opt').forEach(x => x.setAttribute('aria-pressed', 'false'));
-  b.setAttribute('aria-pressed', 'true');
-}));
-document.querySelectorAll('.chips .chip').forEach(c => c.addEventListener('click', () => {
-  c.setAttribute('aria-pressed', c.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
-}));
-document.getElementById('save').addEventListener('click', () => {
-  document.getElementById('status').textContent = 'Saved.';
-});
-</script>
 {% endblock %}

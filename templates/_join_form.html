@@ -1,0 +1,9 @@
+<form class="joinbox" action="/join" method="post">
+  <input type="hidden" name="next" value="{{ next or '/feed' }}">
+  <label for="contact" class="subtle" style="display:block;margin-bottom:8px">Your email or phone number</label>
+  <div class="joinrow">
+    <input class="field-input" id="contact" name="contact" type="text" inputmode="email" autocomplete="email tel" placeholder="you@example.com or 415 555 0123" required autofocus>
+    <button class="button" type="submit">Get this week's picks</button>
+  </div>
+  <p class="subtle" style="margin-top:10px;line-height:1.5">No password, no quiz. You are in the moment you tap. We send a few short nudges to help you try things, and you can stop them any time. By giving a number you agree to get texts from Forage; reply STOP to opt out.</p>
+</form>

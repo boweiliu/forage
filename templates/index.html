@@ -1,43 +1,29 @@
 {% extends "_base.html" %}
-{% block title %}Forage — a more varied information diet{% endblock %}
-{% block extra_css %}
-.doors{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.door{background:var(--ink2);border:1px solid var(--line);border-radius:14px;padding:26px;display:flex;flex-direction:column;gap:14px;min-height:230px;transition:border-color .15s,transform .15s}
-.door:hover{border-color:var(--lime);transform:translateY(-3px)}
-.door-tag{font-size:11px;font-weight:700;letter-spacing:1.5px;color:var(--lime)}
-.door h2{font-size:26px;letter-spacing:-1px}
-.door p{font-size:14px;line-height:1.6;color:var(--muted)}
-.door-go{margin-top:auto;font-weight:700;font-size:14px}
-@media(max-width:760px){.doors{grid-template-columns:1fr}}
+{% from "_card.html" import card %}
+{% block title %}Forage — new stuff, on purpose{% endblock %}
+{% block extra_css %}{% include "_cards_css.html" %}
+.joinrow{display:flex;gap:12px;flex-wrap:wrap}
+.joinrow .field-input{flex:1;min-width:240px}
+.joinbox{max-width:640px;margin-top:30px}
+.owners-line{margin-top:34px;font-size:13px;color:var(--muted)}
+.owners-line a{color:var(--lime);font-weight:600}
 {% endblock %}
 {% block content %}
 <section class="hero"><div class="wrap">
   <div class="eyebrow">Forage</div>
   <h1 class="display">New stuff,<br><em>on purpose.</em></h1>
-  <p class="lede">A more varied information diet — of ideas. Wander into fields you're not from, and keep a thread of what you're thinking.</p>
+  <p class="lede">Events, places, people, and things to read, watch or listen to, from the whole range of what people do. One new thing at a time, and a line about what you noticed.</p>
+  {% if user %}
+  <div class="actions" style="margin-top:28px"><a class="button" href="/feed">Today's doorways</a><a class="button outline" href="/thread">My thread</a></div>
+  {% else %}
+  {% with next='/feed' %}{% include "_join_form.html" %}{% endwith %}
+  {% endif %}
 </div></section>
 
-<section class="section"><div class="wrap">
-  <div class="doors">
-    <a class="door" href="/start">
-      <div class="door-tag">NEW HERE</div>
-      <h2>I want new stuff</h2>
-      <p>Pick what kind — events, places, people, sources — and we line up your first introductions.</p>
-      <span class="door-go">Start here</span>
-    </a>
-    <a class="door" href="/home">
-      <div class="door-tag">RETURNING</div>
-      <h2>I'm coming back</h2>
-      <p>Pick up your forages, see what's new for you, and go try the next thing.</p>
-      <span class="door-go">Continue</span>
-    </a>
-    <a class="door" href="/owner">
-      <div class="door-tag">SITE OWNERS</div>
-      <h2>I run a site</h2>
-      <p>See who's coming, who's interested, and why people stay or bounce.</p>
-      <span class="door-go">Open dashboard</span>
-    </a>
-  </div>
-  <p class="footnote">events · places · people · sources — one new thing at a time.</p>
+<section class="section" style="padding-top:12px"><div class="wrap">
+  <h2 class="block-title" style="margin-bottom:16px">Today, for anyone</h2>
+  <div class="cards">{% for s in picks %}{{ card(s) }}{% endfor %}</div>
+  <p class="daynote">{{ counts.event }} events coming up and {{ counts.video + counts.audio + counts.newsletter + counts.book + counts.review }} things to read, watch or listen to. <a href="/browse" style="color:var(--lime);font-weight:600">Browse all</a></p>
+  <p class="owners-line">Run a place, a group or an event? <a href="/owner">Tell us how people find you.</a></p>
 </div></section>
 {% endblock %}

@@ -11,6 +11,7 @@ import re
 import sqlite3
 from datetime import UTC, datetime
 from typing import Any
+from zoneinfo import ZoneInfo
 
 from forage import luma
 
@@ -35,6 +36,14 @@ UPDATABLE = (
 
 def now_iso() -> str:
     return datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def when(iso: str | None, tz_name: str) -> str:
+    """'Sat Dec 6, 10:00 AM' for a stored UTC time, in the given timezone."""
+    if not iso:
+        return ""
+    moment = datetime.fromisoformat(iso.replace("Z", "+00:00")).astimezone(ZoneInfo(tz_name))
+    return f"{moment:%a %b} {moment.day}, {moment.hour % 12 or 12}:{moment:%M %p}"
 
 
 def slugify(text: str) -> str:
@@ -150,17 +159,19 @@ def browse(
 
 def daily_set(
     conn: sqlite3.Connection, day: str, *, groups: set[str] | None = None, n: int = 6, salt: str = "",
+    exclude: set[str] | None = None,
 ) -> list[dict[str, Any]]:
     """The doorways for one day: a stable mix of what is coming up and what can be read or watched now.
 
     The same day and salt give the same set, so a reload does not reshuffle the feed.
     """
     wanted = groups or {"events", "sources"}
+    skip = exclude or set()
     rng = random.Random(f"{day}|{salt}")
     picked: list[dict[str, Any]] = []
 
     if "events" in wanted:
-        soon, _ = browse(conn, group="events", limit=60)
+        soon = [s for s in browse(conn, group="events", limit=120)[0] if s["slug"] not in skip]
         # prefer the near term and the ones with the most to learn
         soon = [s for s in soon if (s.get("score") or 0) >= 0.5] or soon
         rng.shuffle(soon)
@@ -168,7 +179,7 @@ def daily_set(
         picked.extend(soon[:take])
 
     if "sources" in wanted:
-        pool, _ = browse(conn, group="sources", limit=500)
+        pool = [s for s in browse(conn, group="sources", limit=500)[0] if s["slug"] not in skip]
         rng.shuffle(pool)
         seen_fields = {s["field"] for s in picked}
         for s in pool:
