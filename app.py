@@ -112,7 +112,7 @@ def _link_base(channel: str) -> str | None:
     """
     if messaging.provider_for(channel) is None:
         return request.host_url.rstrip("/")
-    return os.environ.get("FORAGE_PUBLIC_URL", "").rstrip("/") or None
+    return config.setting("FORAGE_PUBLIC_URL").rstrip("/") or None
 
 
 @app.post("/join")

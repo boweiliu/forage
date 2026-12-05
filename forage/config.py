@@ -30,3 +30,17 @@ def session_key() -> str:
         path.write_text(secrets.token_hex(32))
         path.chmod(0o600)
     return path.read_text().strip()
+
+
+def setting(name: str) -> str:
+    """A non-secret setting: the environment first, then config.env (KEY=value lines) beside the data."""
+    if os.environ.get(name):
+        return os.environ[name].strip()
+    try:
+        for line in (data_dir() / "config.env").read_text().splitlines():
+            key, _, value = line.partition("=")
+            if key.strip() == name and value.strip():
+                return value.strip().strip("'\"")
+    except OSError:
+        pass
+    return ""

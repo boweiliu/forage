@@ -6,6 +6,7 @@ Run from a routine so it works whether or not the app's window is open.
 """
 
 import argparse
+import fcntl
 import hashlib
 import json
 import sqlite3
@@ -102,6 +103,13 @@ def read_events(conn: sqlite3.Connection, slugs: list[str], model: str, workers:
 
 
 def cmd_luma_refresh(args: argparse.Namespace) -> int:
+    # one refresh at a time: a second run would read the same events again and pay for them twice
+    lock = open(config.data_dir() / "luma-refresh.lock", "w")  # noqa: SIM115 - held until the process exits
+    try:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except BlockingIOError:
+        print("another refresh is already running; skipping")
+        return 0
     conn = db.connect()
     stale = refresh_luma(conn, args.days, args.limit, args.model)
     if args.no_read:

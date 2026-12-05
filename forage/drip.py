@@ -4,7 +4,6 @@ Each nudge is queued when someone joins, and written at the moment it is sent so
 picks are current. A routine runs `python -m forage.jobs drip-run` to send what is due.
 """
 
-import os
 import sqlite3
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
@@ -19,6 +18,7 @@ from forage.sources import now_iso
 SMS_WINDOW = (9, 20)  # local hours in which a text may go out
 MIN_GAP_HOURS = 12  # at least this long between two nudges on the same channel
 WEEKLY_COUNT = 6
+RETRY_FOR = timedelta(hours=2)  # how long a failed send is retried (every 10 minutes) before it is given up on
 
 # kind -> days after joining
 STEPS = (("welcome", 0), ("first-try", 1), ("this-week", 3), ("stretch", 7))
@@ -30,7 +30,7 @@ def public_url() -> str:
     Only ever the configured address: a Host header from a request is attacker-controlled
     and must not decide where a sign-in link points.
     """
-    return os.environ.get("FORAGE_PUBLIC_URL", "http://localhost:8127").rstrip("/")
+    return (config.setting("FORAGE_PUBLIC_URL") or "http://localhost:8127").rstrip("/")
 
 
 def _serializer(secret_key: str) -> URLSafeSerializer:
@@ -216,6 +216,14 @@ def send_due(conn: sqlite3.Connection, secret_key: str, user_id: int | None = No
         try:
             delivery = messaging.deliver(message["channel"], address, draft.subject, draft.body)
         except messaging.SendError as exc:
+            created = datetime.fromisoformat(message["created_at"].replace("Z", "+00:00"))
+            if datetime.now(UTC) - created < RETRY_FOR:
+                # a hiccup at the provider should not cost someone their welcome: try again shortly
+                retry_at = (datetime.now(UTC) + timedelta(minutes=10)).strftime("%Y-%m-%dT%H:%M:%SZ")
+                conn.execute("UPDATE messages SET scheduled_for=?, error=? WHERE id=?", (retry_at, str(exc)[:300], message["id"]))
+                conn.commit()
+                tally["waiting"] += 1
+                continue
             _record(conn, message["id"], "failed", error=str(exc)[:300], to_addr=address, subject=draft.subject, body=draft.body)
             tally["failed"] += 1
             continue

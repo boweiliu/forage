@@ -19,11 +19,11 @@ button{font:inherit;cursor:pointer}
 h1,h2,h3{font-family:'Space Grotesk',sans-serif;margin:0;letter-spacing:-.5px}
 p{margin:0}
 .wrap{max-width:1080px;margin:0 auto;padding:0 32px}
-.topbar{height:70px;border-bottom:1px solid var(--line)}
-.topbar .wrap{height:100%;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.topbar{min-height:70px;border-bottom:1px solid var(--line)}
+.topbar .wrap{min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:12px 20px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
 .brand{font-family:'Space Grotesk',sans-serif;font-size:23px;font-weight:700;letter-spacing:-1px;display:flex;align-items:center;gap:9px}
 .brand svg{width:20px;height:24px}
-.topnav{display:flex;gap:6px;flex-wrap:wrap}
+.topnav{display:flex;gap:4px;flex-wrap:wrap}
 .topnav a{font-size:13px;font-weight:600;padding:8px 13px;border-radius:999px;color:#c7cfc5;border:1px solid transparent;white-space:nowrap}
 .topnav a:hover{background:var(--ink2)}
 .topnav a[aria-current="page"]{background:var(--lime);color:var(--ink)}

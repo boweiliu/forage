@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# Run one of Forage's scheduled jobs, e.g. `bin/forage-job drip-run` or `bin/forage-job luma-refresh`.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+export FORAGE_DATA_DIR="${FORAGE_DATA_DIR:-/home/user/workspace/data/.apps/forage-feature}"
+exec .venv/bin/python -u -m forage.jobs "$@"

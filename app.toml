@@ -1,7 +1,7 @@
 name = "forage"
 display_name = "Forage"
-description = "Placeholder for the Forage app."
+description = "Finds one new thing at a time: real San Francisco events and a catalog of books, channels and newsletters across human experience. One-field sign-in, saves, a thread of what you noticed, and a welcome run of emails and texts."
 icon = "icon.svg"
 priority = "user"
 program = "forage"
-stop_when_no_windows = true
+stop_when_no_windows = false
