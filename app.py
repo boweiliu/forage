@@ -13,26 +13,6 @@ def index():
     return render_template("index.html")
 
 
-@app.get("/alternatives/<direction>")
-def alternative(direction):
-    """Compare a variety-first or discovery-first marketing direction."""
-    if direction not in {"variety", "threads"}:
-        abort(404)
-    return render_template(f"{direction}.html", direction=direction)
-
-
-@app.get("/reference-notes")
-def reference_notes():
-    """Download the supplied landing page reference."""
-    return send_from_directory(Path("/home/user/workspace/data/.apps/forage/source"), "forage-landing-page.zip", as_attachment=True)
-
-
-@app.get("/project-notes")
-def project_notes():
-    """Download the original notes behind the Forage concept."""
-    return send_from_directory(Path("/home/user/workspace/data/.apps/forage/source"), "forage-hackathon-notes.zip", as_attachment=True)
-
-
 @app.get("/health")
 def health():
     return {"status": "ok"}

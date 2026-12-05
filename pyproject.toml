@@ -1,7 +1,7 @@
 [project]
 name = "forage"
 version = "0.1.0"
-description = "Placeholder for the Forage app"
+description = "Forage"
 requires-python = ">=3.11"
 dependencies = ["flask>=3.1,<4"]
 
