@@ -1,0 +1,101 @@
+{
+  "created_at": "2026-12-06T00:32:44+00:00",
+  "diversity": 23,
+  "dominant_key": "fitness_sport",
+  "dominant_label": "Fitness & sport",
+  "dominant_share": 0.625,
+  "frames": [
+    "frame-01.jpg",
+    "frame-02.jpg",
+    "frame-03.jpg",
+    "frame-04.jpg",
+    "frame-05.jpg",
+    "frame-06.jpg",
+    "frame-07.jpg",
+    "frame-08.jpg"
+  ],
+  "frames_read": 8,
+  "headline": "Three accounts, eight posts, one barbell and a link in bio",
+  "id": "d265ef1b5b",
+  "lanes": [
+    {
+      "emoji": "🏋️",
+      "frames": 5,
+      "key": "fitness_sport",
+      "label": "Fitness & sport",
+      "share": 0.625
+    },
+    {
+      "emoji": "💼",
+      "frames": 3,
+      "key": "hustle_money",
+      "label": "Hustle & money",
+      "share": 0.375
+    }
+  ],
+  "model": "claude-sonnet-4-6",
+  "nudge": "Find a local recreational sports league — basketball, ultimate, rowing — and show up once this week.",
+  "reads": [
+    {
+      "emoji": "🏋️",
+      "lane": "fitness_sport",
+      "n": 1,
+      "what": "gym mirror selfie, @liftdaily caption: 5am crew, nobody's coming to save you"
+    },
+    {
+      "emoji": "🏋️",
+      "lane": "fitness_sport",
+      "n": 2,
+      "what": "@liftdaily shaker bottle photo, caption: 60g protein, 3 ingredients, blend it"
+    },
+    {
+      "emoji": "🏋️",
+      "lane": "fitness_sport",
+      "n": 3,
+      "what": "@prfactory barbell post, caption: new PR on push day, 3 plates no spotter"
+    },
+    {
+      "emoji": "💼",
+      "lane": "hustle_money",
+      "n": 4,
+      "what": "@gainlab sponsored post, caption: gain 12 lbs in 8 weeks, my exact plan, link in bio"
+    },
+    {
+      "emoji": "💼",
+      "lane": "hustle_money",
+      "n": 5,
+      "what": "@themindsetpod podcast art, caption: the 4am mindset that changed my life"
+    },
+    {
+      "emoji": "🏋️",
+      "lane": "fitness_sport",
+      "n": 6,
+      "what": "@liftdaily supplement stack flat-lay, caption: supplement haul, this is all i take now"
+    },
+    {
+      "emoji": "🏋️",
+      "lane": "fitness_sport",
+      "n": 7,
+      "what": "@prfactory gym video still, caption: day 47 of the cut, still showing up"
+    },
+    {
+      "emoji": "💼",
+      "lane": "hustle_money",
+      "n": 8,
+      "what": "@gainlab vlog still, caption: day in my life, 5am to 9pm, no wasted hours"
+    }
+  ],
+  "source": "feed",
+  "summary": "This feed cycles tightly between gym selfies, protein counts, and sponsored transformation plans from the same small cluster of accounts. The 5am timestamp and no-wasted-hours framing appear enough times to feel less like inspiration and more like a sales funnel.",
+  "tier": "Narrow",
+  "tier_note": "A lane and a half. The same few things keep coming back around.",
+  "unit": "frames",
+  "unseen": [
+    "Travel & outdoors",
+    "News & politics",
+    "Relationships & family",
+    "Art & design",
+    "Comedy & memes"
+  ],
+  "version": 1
+}

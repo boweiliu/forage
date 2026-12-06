@@ -1,7 +1,7 @@
-name = "forage"
-display_name = "Forage"
-description = "Placeholder for the Forage app."
+name = "monothinker-demo"
+display_name = "Monothinker demo"
+description = "The Monothinker flow (record, read, score, share) replayed from one real captured reading, so it can be demoed with no wait."
 icon = "icon.svg"
 priority = "user"
-program = "forage"
+program = "monothinker-demo"
 stop_when_no_windows = true

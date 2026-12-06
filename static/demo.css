@@ -1,0 +1,23 @@
+/* Only what the demo adds to Monothinker's own styles.css. */
+.demo-note {
+  margin: 14px 0 0;
+  text-align: center;
+  font-size: 12px;
+  color: var(--muted);
+}
+.demo-note a { color: var(--lime-dim); }
+
+.screens-grid {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  margin: 18px 0 36px;
+}
+.screens-grid.phone { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+.screens-grid figure { margin: 0; }
+.screens-grid a { display: block; max-height: 320px; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--ink-raised); }
+.screens-grid.phone a { max-height: 300px; }
+.screens-grid img { display: block; width: 100%; height: auto; }
+.screens-grid figcaption { margin-top: 6px; font-size: 12px; color: var(--muted); }
+.capture-facts { color: var(--muted); font-size: 14px; line-height: 1.6; }
+.capture-facts code { color: var(--paper); }

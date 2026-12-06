@@ -1,0 +1,20 @@
+{
+  "source_app": "monothinker",
+  "source_url": "http://localhost:8084",
+  "record_id": "d265ef1b5b",
+  "record_created_at": "2026-12-06T00:32:44+00:00",
+  "reading_model": "claude-sonnet-4-6",
+  "captured_at": "2026-12-06T00:40:21+00:00",
+  "screens": [
+    "desktop/01-intro.png",
+    "desktop/02-capture-sample-frames.png",
+    "desktop/03-reading.png",
+    "desktop/04-result.png",
+    "desktop/05-share-page.png",
+    "mobile/01-intro.png",
+    "mobile/02-capture-sample-frames.png",
+    "mobile/03-reading.png",
+    "mobile/04-result.png",
+    "mobile/05-share-page.png"
+  ]
+}

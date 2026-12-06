@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>monothinker demo · captured screens</title>
+<link rel="stylesheet" href="/assets/styles.css">
+<link rel="stylesheet" href="/assets/demo.css">
+<link rel="icon" href="/assets/plate.svg" type="image/svg+xml">
+</head>
+<body>
+<div class="shell">
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Monothinker demo">monothinker demo</a>
+    <span class="spacer"></span>
+    <a class="ghost-link" href="/">Run the flow</a>
+  </header>
+
+  <main>
+    <div class="eyebrow">Captured screens</div>
+    <h2>Photographed from the real thing</h2>
+    <p class="capture-facts">
+      Taken from a running Monothinker on {{ info.captured_at }}, at <code>{{ info.source_url }}</code>,
+      replaying reading <code>{{ info.record_id }}</code> ({{ record.diversity }}/100, {{ record.tier }}),
+      read by <code>{{ info.reading_model }}</code>. Each image opens full size.
+      The reading itself: <a href="/captured/record.json">record.json</a>, its
+      <a href="/captured/frames/frame-01.jpg">frames</a>, and the page
+      <a href="/captured/config.json">config</a>.
+    </p>
+
+    <div class="section-label">Desktop</div>
+    <div class="screens-grid">
+      {% for shot in by_device.desktop %}
+      <figure>
+        <a href="/captured/screens/desktop/{{ shot.name }}"><img src="/captured/screens/desktop/{{ shot.name }}" alt="{{ shot.label }}, desktop" loading="lazy"></a>
+        <figcaption>{{ shot.label }}</figcaption>
+      </figure>
+      {% endfor %}
+    </div>
+
+    <div class="section-label">Phone</div>
+    <div class="screens-grid phone">
+      {% for shot in by_device.mobile %}
+      <figure>
+        <a href="/captured/screens/mobile/{{ shot.name }}"><img src="/captured/screens/mobile/{{ shot.name }}" alt="{{ shot.label }}, phone" loading="lazy"></a>
+        <figcaption>{{ shot.label }}</figcaption>
+      </figure>
+      {% endfor %}
+    </div>
+  </main>
+</div>
+{% include "_shell.html" %}
+</body>
+</html>

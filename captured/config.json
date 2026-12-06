@@ -1,0 +1,92 @@
+{
+  "analysis_model": "claude-sonnet-4-6",
+  "install_url": "https://forage-cl4tfohs.78922243ff0c979f0332caf7b0b4a2f5.d614ca37b19c752b08032764976c2d97.us1.personal-imbue.com/",
+  "lanes": [
+    {
+      "emoji": "📰",
+      "key": "news_politics",
+      "label": "News & politics"
+    },
+    {
+      "emoji": "📈",
+      "key": "business_markets",
+      "label": "Business & markets"
+    },
+    {
+      "emoji": "🤖",
+      "key": "tech_ai",
+      "label": "Tech & AI"
+    },
+    {
+      "emoji": "🏋️",
+      "key": "fitness_sport",
+      "label": "Fitness & sport"
+    },
+    {
+      "emoji": "😂",
+      "key": "comedy_memes",
+      "label": "Comedy & memes"
+    },
+    {
+      "emoji": "🍜",
+      "key": "food_cooking",
+      "label": "Food & cooking"
+    },
+    {
+      "emoji": "👗",
+      "key": "fashion_beauty",
+      "label": "Fashion & beauty"
+    },
+    {
+      "emoji": "🎵",
+      "key": "music",
+      "label": "Music"
+    },
+    {
+      "emoji": "🎨",
+      "key": "art_design",
+      "label": "Art & design"
+    },
+    {
+      "emoji": "🎮",
+      "key": "gaming",
+      "label": "Gaming"
+    },
+    {
+      "emoji": "🔬",
+      "key": "science_nature",
+      "label": "Science & nature"
+    },
+    {
+      "emoji": "🔨",
+      "key": "home_diy",
+      "label": "Home & DIY"
+    },
+    {
+      "emoji": "👥",
+      "key": "relationships_family",
+      "label": "Relationships & family"
+    },
+    {
+      "emoji": "🎬",
+      "key": "celebrity_entertainment",
+      "label": "Celebrity & entertainment"
+    },
+    {
+      "emoji": "🏔️",
+      "key": "travel_outdoors",
+      "label": "Travel & outdoors"
+    },
+    {
+      "emoji": "💼",
+      "key": "hustle_money",
+      "label": "Hustle & money"
+    },
+    {
+      "emoji": "📚",
+      "key": "study_academia",
+      "label": "Study & academia"
+    }
+  ],
+  "max_frames": 10
+}
