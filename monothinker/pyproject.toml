@@ -1,0 +1,16 @@
+[project]
+name = "forage-monothinker"
+version = "0.1.0"
+description = "Monothinker: record your feed, score how monoculture it is, share the post"
+requires-python = ">=3.11"
+dependencies = ["flask>=3.1,<4"]
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.uv]
+exclude-newer = "14 days"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

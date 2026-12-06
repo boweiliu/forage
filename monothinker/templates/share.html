@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ record.tier }} · monothinker {{ record.diversity }}/100</title>
+<meta name="description" content="monothinker {{ record.diversity }}/100. “{{ record.headline }}” How monothinker is your feed?">
+<meta property="og:title" content="monothinker {{ record.diversity }}/100 · {{ record.tier }}">
+<meta property="og:description" content="{{ strip }} — “{{ record.headline }}”. How monothinker is your feed?">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/static/styles.css">
+<link rel="icon" href="/static/plate.svg" type="image/svg+xml">
+</head>
+<body>
+<div class="share-wrap">
+  <header class="topbar" style="padding-top:0">
+    <a class="brand" href="/" aria-label="Monothinker">
+      <svg viewBox="0 0 32 36" fill="none" aria-hidden="true"><circle cx="16" cy="16" r="10" stroke="#c6ef6b" stroke-width="3"/><circle cx="16" cy="16" r="3.4" fill="#c6ef6b"/><path d="M22 24l6 8" stroke="#c6ef6b" stroke-width="3" stroke-linecap="round"/></svg>
+      monothinker
+    </a>
+    <span class="spacer"></span>
+    <span class="product">{{ record.created_at[:10] }}</span>
+  </header>
+
+  <article class="share-card">
+    <div class="share-top">
+      <span class="share-eyebrow">monothinker</span>
+      <span class="share-eyebrow">{{ record.frames_read }} {{ record.unit }}</span>
+    </div>
+    <div class="share-score">{{ record.diversity }}<span class="post-outof">/100</span></div>
+    <div class="share-tier">{{ record.tier }}</div>
+    <div class="strip">{{ strip }}</div>
+    <div class="post-mix">{{ mix }}</div>
+    <h1 class="share-headline">“{{ record.headline }}”</h1>
+    <p class="share-summary">{{ record.summary }}</p>
+
+    <div class="share-lanes">
+      {% for lane in record.lanes %}
+      <div class="lane{% if loop.first %} first{% endif %}">
+        <span class="lane-emoji" aria-hidden="true">{{ lane.emoji }}</span>
+        <span class="lane-name">{{ lane.label }}</span>
+        <span class="lane-share">{{ (lane.share * 100) | round | int }}%</span>
+        <div class="lane-bar"><i style="width:{{ [2, (lane.share * 100) | round | int] | max }}%"></i></div>
+      </div>
+      {% endfor %}
+    </div>
+
+    <div class="share-foot">
+      <span>Read from {{ record.frames_read }} {{ record.unit }}.</span>
+      <a href="/api/records/{{ record.id }}">The record, as data</a>
+    </div>
+
+    {% if record.frames %}
+    <details class="frames-detail">
+      <summary>Show the frames it read</summary>
+      <div class="frames">
+        {% for name in record.frames %}
+        <figure>
+          <img src="/api/records/{{ record.id }}/frames/{{ name }}" alt="Frame {{ loop.index }}" loading="lazy">
+          <figcaption>{{ record.reads[loop.index0].emoji if record.reads | length > loop.index0 else loop.index }}</figcaption>
+        </figure>
+        {% endfor %}
+      </div>
+    </details>
+    {% endif %}
+
+    <div class="share-cta">
+      <a class="btn" href="/">{% if record.unit == "conversations" %}How monothinker are your chats?{% else %}How monothinker is your feed?{% endif %}</a>
+    </div>
+  </article>
+
+  <p class="share-next">
+    <button class="btn outline" id="copy-post" type="button" data-post="{{ post }}">Copy this post</button>
+  </p>
+  <p class="share-note" id="share-note"></p>
+
+  <footer class="site-footer">
+    <span>Monothinker, a small thing from Forage. A little outside your usual.</span>
+  </footer>
+</div>
+
+<script type="module" src="/static/share.js"></script>
+</body>
+</html>

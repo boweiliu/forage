@@ -1,0 +1,7 @@
+name = "forage-monothinker"
+display_name = "Monothinker"
+description = "Record your feed, get a 0-100 monothinker score, and share the emoji post — or judge your chat history with the bundled skill."
+icon = "static/icon.svg"
+priority = "user"
+program = "forage-monothinker"
+stop_when_no_windows = true
