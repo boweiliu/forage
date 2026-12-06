@@ -1,0 +1,8 @@
+.venv
+.git
+__pycache__
+data
+*.db
+*.db-wal
+*.db-shm
+.ruff_cache

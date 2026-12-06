@@ -1,9 +1,12 @@
 import os
 import sqlite3
+import time
+from collections import defaultdict, deque
+from functools import wraps
 from urllib.parse import urlencode
 from datetime import datetime
 from pathlib import Path
-from typing import Any
+from typing import Any, Callable
 from zoneinfo import ZoneInfo
 
 from flask import Flask, abort, g, redirect, render_template, request, send_from_directory, session
@@ -16,6 +19,7 @@ app.config["TEMPLATES_AUTO_RELOAD"] = True
 app.config["SHELL_ENABLED"] = bool(os.environ.get("FORAGE_SHELL_STATIC_DIR"))
 app.config["SESSION_COOKIE_HTTPONLY"] = True
 app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
+app.config["SESSION_COOKIE_SECURE"] = config.setting("FORAGE_SECURE_COOKIES") == "1"
 app.config["PERMANENT_SESSION_LIFETIME"] = 180 * 24 * 3600
 SHELL_MODULES = frozenset({"app_contract.js", "context_menu.js"})
 DAY_FORMAT = "%Y-%m-%d"
@@ -65,7 +69,49 @@ def refuse_cross_site_posts() -> Response | None:
 
 @app.context_processor
 def inject_user() -> dict[str, Any]:
-    return {"user": current_user()}
+    return {"user": current_user(), "dev_pages": dev_pages()}
+
+
+def dev_pages() -> bool:
+    """Prototype screens (site-owner mockups, marketing variants, project downloads) show only where this is switched on."""
+    return config.setting("FORAGE_DEV_PAGES") == "1"
+
+
+def dev_only(view: Callable[..., Any]) -> Callable[..., Any]:
+    @wraps(view)
+    def wrapper(*args: Any, **kwargs: Any) -> Any:
+        if not dev_pages():
+            abort(404)
+        return view(*args, **kwargs)
+    return wrapper
+
+
+class Throttle:
+    """At most `limit` hits per `window` seconds for each key, counted in this process."""
+
+    def __init__(self, limit: int, window: float) -> None:
+        self.limit, self.window = limit, window
+        self.hits: dict[str, deque[float]] = defaultdict(deque)
+
+    def allow(self, key: str) -> bool:
+        now = time.monotonic()
+        hits = self.hits[key]
+        while hits and now - hits[0] > self.window:
+            hits.popleft()
+        if len(hits) >= self.limit:
+            return False
+        hits.append(now)
+        return True
+
+
+JOIN_PER_VISITOR = Throttle(limit=10, window=3600)
+JOIN_OVERALL = Throttle(limit=400, window=3600)
+
+
+def visitor_key() -> str:
+    """The caller's address as the router reports it, else the connection's."""
+    forwarded = request.headers.get("X-Forwarded-For", "").split(",")[0].strip()
+    return forwarded or request.remote_addr or "unknown"
 
 
 @app.template_filter("when")
@@ -107,11 +153,12 @@ def _link_base(channel: str) -> str | None:
     """The address a sign-in link should point at, or None when it must not be built.
 
     With a provider connected the link is sent to someone else, so it uses the configured
-    public address only. With none connected it is shown to the person asking, so their
-    own address is safe to use.
+    public address only. With none connected there is nowhere to send it, so it is shown to
+    the person asking, and only where FORAGE_DEMO_LINKS is on: anywhere public, showing it
+    would let anyone sign in as anyone.
     """
     if messaging.provider_for(channel) is None:
-        return request.host_url.rstrip("/")
+        return request.host_url.rstrip("/") if config.setting("FORAGE_DEMO_LINKS") == "1" else None
     return config.setting("FORAGE_PUBLIC_URL").rstrip("/") or None
 
 
@@ -123,6 +170,8 @@ def join_submit() -> Response | tuple[str, int] | str:
     if parsed is None:
         return render_template("join.html", screen="join", next=next_url, error="That does not look like an email or a phone number."), 400
     channel, address = parsed
+    if not (JOIN_PER_VISITOR.allow(visitor_key()) and JOIN_OVERALL.allow("all")):
+        return render_template("join.html", screen="join", next=next_url, error="Lots of people are joining right now. Please try again in a few minutes."), 429
     user = accounts.find(conn, channel, address)
 
     if user is None:
@@ -140,7 +189,7 @@ def join_submit() -> Response | tuple[str, int] | str:
 
     base = _link_base(channel)
     if base is None:
-        return render_template("join.html", screen="join", next=next_url, error="Sign-in links are not set up yet. Please try again later."), 503
+        return render_template("join.html", screen="join", next=next_url, error="Coming back from another device is not set up yet. This device stays signed in; please try again later."), 503
     try:
         token = accounts.issue_token(conn, user["id"])
     except accounts.RateLimited:
@@ -348,35 +397,41 @@ def settings_submit() -> Response | tuple[str, int] | str:
     return render_template("settings.html", screen="thread", error="", saved=True, sms_ready=messaging.provider_for("sms") is not None)
 
 
-# --- site owners (not built yet) ----------------------------------------------------------
+# --- prototype screens, shown only where FORAGE_DEV_PAGES is on --------------------------
 
 
 @app.get("/owner")
+@dev_only
 def owner() -> str:
     return render_template("owner_entry.html", screen="owners")
 
 
 @app.get("/owners")
+@dev_only
 def owners() -> str:
     return render_template("owners.html", screen="owners")
 
 
 @app.get("/claim")
+@dev_only
 def claim() -> str:
     return render_template("claim.html", screen="owners")
 
 
 @app.get("/interested")
+@dev_only
 def interested() -> str:
     return render_template("interested.html", screen="owners")
 
 
 @app.get("/marketing")
+@dev_only
 def marketing() -> str:
     return render_template("marketing.html")
 
 
 @app.get("/alternatives/<direction>")
+@dev_only
 def alternative(direction: str) -> str:
     """Compare a variety-first or discovery-first marketing direction."""
     if direction not in {"variety", "threads"}:
@@ -385,12 +440,14 @@ def alternative(direction: str) -> str:
 
 
 @app.get("/reference-notes")
+@dev_only
 def reference_notes() -> Response:
     """Download the supplied landing page reference."""
     return send_from_directory(Path("/home/user/workspace/data/.apps/forage/source"), "forage-landing-page.zip", as_attachment=True)
 
 
 @app.get("/project-notes")
+@dev_only
 def project_notes() -> Response:
     """Download the original notes behind the Forage concept."""
     return send_from_directory(Path("/home/user/workspace/data/.apps/forage/source"), "forage-hackathon-notes.zip", as_attachment=True)

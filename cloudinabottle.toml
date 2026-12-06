@@ -1,0 +1,35 @@
+[app]
+name = "forage"
+version = "0.2.0"
+description = "Finds one new thing at a time: real San Francisco events and a catalog of books, channels and newsletters across human experience."
+
+[runtime.container]
+image = "Dockerfile"
+port = 8080
+
+[routing]
+health_check = "/health"
+public_paths = ["/"]
+
+[resources]
+memory_mb = 384
+build_memory_mb = 1024
+cpu_cores = 0.5
+
+[data]
+app_data = true
+
+# Provider keys for the welcome emails and texts. The owner approves these on install and
+# stores the values in the Secrets app; the app reads them at run time. All are optional.
+[[services.v2.consumes]]
+service = "github.com/imbue-openhost/openhost/services/secrets"
+shortname = "secrets"
+version = ">=0.1.0"
+grants = [
+    {key = "RESEND_API_KEY"},
+    {key = "FORAGE_EMAIL_FROM"},
+    {key = "TWILIO_ACCOUNT_SID"},
+    {key = "TWILIO_AUTH_TOKEN"},
+    {key = "TWILIO_FROM"},
+    {key = "TWILIO_MESSAGING_SERVICE_SID"},
+]

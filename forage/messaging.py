@@ -4,8 +4,8 @@ With no provider connected nothing leaves the machine: the message is recorded w
 status "outbox" so everything upstream (sign-in links, the drip) can be exercised and
 inspected without sending anyone anything.
 
-Provider keys come from the environment only. In the workspace the service and the
-routine are started under the secrets wrapper, which puts the user's saved values there.
+Provider keys come from the environment (in the workspace, the service and the routine are
+started under the secrets wrapper) or, on a Cloud in a Bottle instance, from its Secrets app.
 """
 
 import base64
@@ -15,6 +15,8 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from dataclasses import dataclass
+
+from forage import secrets_service
 
 USER_AGENT = "forage/0.1"
 
@@ -31,7 +33,8 @@ class Delivery:
 
 
 def setting(name: str) -> str:
-    return os.environ.get(name, "").strip()
+    """A provider setting: the environment first, then the instance's Secrets app."""
+    return os.environ.get(name, "").strip() or secrets_service.get(name).strip()
 
 
 def provider_for(channel: str) -> str | None:

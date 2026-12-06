@@ -24,6 +24,6 @@
   <h2 class="block-title" style="margin-bottom:16px">Today, for anyone</h2>
   <div class="cards">{% for s in picks %}{{ card(s) }}{% endfor %}</div>
   <p class="daynote">{{ counts.event }} events coming up and {{ counts.video + counts.audio + counts.newsletter + counts.book + counts.review }} things to read, watch or listen to. <a href="/browse" style="color:var(--lime);font-weight:600">Browse all</a></p>
-  <p class="owners-line">Run a place, a group or an event? <a href="/owner">Tell us how people find you.</a></p>
+  {% if dev_pages %}<p class="owners-line">Run a place, a group or an event? <a href="/owner">Tell us how people find you.</a></p>{% endif %}
 </div></section>
 {% endblock %}

@@ -72,7 +72,7 @@ form.inline{display:inline}
     {% else %}
     <a href="/join" {% if screen == 'join' %}aria-current="page"{% endif %}>Join</a>
     {% endif %}
-    <a href="/owner" {% if screen == 'owners' %}aria-current="page"{% endif %}>Site owners</a>
+    {% if dev_pages %}<a href="/owner" {% if screen == 'owners' %}aria-current="page"{% endif %}>Site owners</a>{% endif %}
   </nav>
 </div></header>
 <main>

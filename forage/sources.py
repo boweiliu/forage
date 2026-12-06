@@ -82,11 +82,12 @@ def _unique_slug(conn: sqlite3.Connection, base: str) -> str:
     return slug
 
 
-def upsert(conn: sqlite3.Connection, origin: str, origin_id: str, **fields: Any) -> str:
+def upsert(conn: sqlite3.Connection, origin: str, origin_id: str, *, slug: str | None = None, **fields: Any) -> str:
     """Insert or update the source identified by (origin, origin_id); return its slug.
 
     Fields left out keep their stored values, so a refresh of the raw record never
-    wipes what was derived from it.
+    wipes what was derived from it. `slug` only matters for a new row: it fixes the
+    address the row gets (a snapshot keeps the addresses it was exported with).
     """
     for name in JSON_FIELDS:
         if name in fields and not isinstance(fields[name], str):
@@ -110,7 +111,7 @@ def upsert(conn: sqlite3.Connection, origin: str, origin_id: str, **fields: Any)
         return existing["slug"]
 
     title = fields.get("title") or origin_id
-    slug = _unique_slug(conn, slugify(title))
+    slug = _unique_slug(conn, slug or slugify(title))
     columns = ["slug", "origin", "origin_id", "created_at", "updated_at", *fields]
     values = [slug, origin, origin_id, now, now, *fields.values()]
     conn.execute(

@@ -15,7 +15,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import UTC, datetime
 from typing import Any
 
-from forage import catalog, config, db, drip, extract, luma, sources
+from forage import catalog, config, db, drip, extract, luma, snapshot, sources
 
 WORTH_IT_MIN = 0.35  # below this an event is stored but kept out of the feed
 
@@ -139,6 +139,15 @@ def cmd_catalog_load(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_snapshot(args: argparse.Namespace) -> int:
+    conn = db.connect()
+    if args.action == "export":
+        print(f"exported {snapshot.export(conn)} sources to {snapshot.DEFAULT_PATH}")
+    else:
+        print(f"loaded {snapshot.load(conn)} sources from the snapshot")
+    return 0
+
+
 def cmd_drip_run(args: argparse.Namespace) -> int:
     conn = db.connect()
     tally = drip.send_due(conn, config.session_key())
@@ -159,6 +168,9 @@ def main(argv: list[str] | None = None) -> int:
     catalog_cmd = sub.add_parser("catalog-load", help="load the hand-written catalog of books, channels and newsletters")
     catalog_cmd.add_argument("--check-urls", action="store_true", help="only check that every link still answers")
     catalog_cmd.set_defaults(func=cmd_catalog_load)
+    snap_cmd = sub.add_parser("snapshot", help="export the read events and catalog to seeds/snapshot.json.gz, or load them from it")
+    snap_cmd.add_argument("action", choices=["export", "load"])
+    snap_cmd.set_defaults(func=cmd_snapshot)
     drip_cmd = sub.add_parser("drip-run", help="send the welcome emails and texts that have come due")
     drip_cmd.set_defaults(func=cmd_drip_run)
     args = parser.parse_args(argv)
