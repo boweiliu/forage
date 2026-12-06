@@ -79,7 +79,9 @@ function packSlots() {
         const y = HEADER + r + 4 + random() * (h - HEADER - d - 10);
         let clearance = Math.hypot(x - hole.x, y - hole.y) - hole.d / 2 - r - 10;
         for (const other of placed) clearance = Math.min(clearance, Math.hypot(x - other.x, y - other.y) - r - other.d / 2 - 8);
-        if (clearance >= 0 && (!best || clearance > best.clearance)) best = { x, y, d, clearance };
+        // Spread out, but not so far that neighbours never meet while floating.
+        const score = Math.min(clearance, 26);
+        if (clearance >= 0 && (!best || score > best.score)) best = { x, y, d, clearance, score };
       }
       if (!best) { ok = false; break; }
       placed.push({ key: cat.key, ...best });
@@ -108,10 +110,7 @@ function buildBubbles() {
     bubble.className = "bubble instant";
     bubble.dataset.cat = cat.key;
     bubble.style.setProperty("--c", cat.color);
-    bubble.style.setProperty("--dur", `${5 + random() * 4}s`);
-    bubble.style.setProperty("--delay", `${-random() * 6}s`);
-    bubble.style.setProperty("--dx", `${(random() - 0.5) * 12}px`);
-    bubble.style.setProperty("--dy", `${(random() - 0.5) * 12}px`);
+    physics.bodies[cat.key] = { ox: 0, oy: 0, vx: 0, vy: 0, heading: random() * Math.PI * 2, frozenUntil: 0, el: bubble };
     bubble.setAttribute("aria-label", `${cat.label}: see all suggestions`);
     bubble.innerHTML = `<span class="label">${cat.label}</span>`;
     bubble.addEventListener("click", () => onBubble(cat.key));
@@ -136,6 +135,12 @@ function placeBubbles() {
     bubble.style.left = `${geometry.x - geometry.d / 2}px`;
     bubble.style.top = `${top}px`;
     bubble.style.width = bubble.style.height = `${geometry.d}px`;
+    const body = physics.bodies[key];
+    if (open || bubble.classList.contains("open") !== open) {
+      // Growing or shrinking: hold still while the size and place animate.
+      Object.assign(body, { ox: 0, oy: 0, vx: 0, vy: 0, frozenUntil: performance.now() + MOVE_MS + 40 });
+      bubble.style.translate = "0px 0px";
+    }
     bubble.classList.toggle("open", open);
     bubble.tabIndex = open && ui.mode !== "feed" ? -1 : 0;
     const label = bubble.querySelector(".label");
@@ -154,6 +159,150 @@ function placeBubbles() {
     bubble.classList.toggle("spent", empty && !open);
   }
 }
+
+
+// ---------- floating: each bubble wanders near its slot and bumps off the others ----------
+
+const physics = { bodies: {}, last: 0, running: false, bumps: 0, still: window.matchMedia("(prefers-reduced-motion: reduce)").matches };
+
+function stepPhysics(now) {
+  const dt = Math.min(3, (now - (physics.last || now)) / 16.7);
+  physics.last = now;
+  const { w, h } = viewport();
+  const live = [];
+  for (const [key, body] of Object.entries(physics.bodies)) {
+    const slot = ui.slots[key];
+    if (key === ui.openCat || !slot || now < body.frozenUntil) continue;
+    // A slow random wander, a soft pull home, and a little drag.
+    body.heading += (Math.random() - 0.5) * 0.25 * dt;
+    body.vx += Math.cos(body.heading) * 0.016 * dt - body.ox * 0.0005 * dt;
+    body.vy += Math.sin(body.heading) * 0.016 * dt - body.oy * 0.0005 * dt;
+    body.vx *= Math.pow(0.985, dt);
+    body.vy *= Math.pow(0.985, dt);
+    const speed = Math.hypot(body.vx, body.vy);
+    if (speed > 0.55) { body.vx *= 0.55 / speed; body.vy *= 0.55 / speed; }
+    body.ox += body.vx * dt;
+    body.oy += body.vy * dt;
+    live.push({ body, r: slot.d / 2, slot });
+  }
+  const pos = (item) => ({ x: item.slot.x + item.body.ox, y: item.slot.y + item.body.oy });
+
+  // Bubble against bubble: push apart and bounce.
+  for (let i = 0; i < live.length; i++) {
+    for (let j = i + 1; j < live.length; j++) {
+      const a = live[i], b = live[j];
+      const pa = pos(a), pb = pos(b);
+      const dx = pb.x - pa.x, dy = pb.y - pa.y;
+      const dist = Math.hypot(dx, dy) || 0.01;
+      const overlap = a.r + b.r + 3 - dist;
+      if (overlap <= 0) continue;
+      const nx = dx / dist, ny = dy / dist;
+      a.body.ox -= nx * overlap / 2; a.body.oy -= ny * overlap / 2;
+      b.body.ox += nx * overlap / 2; b.body.oy += ny * overlap / 2;
+      const closing = (b.body.vx - a.body.vx) * nx + (b.body.vy - a.body.vy) * ny;
+      if (closing < 0) {
+        if (-closing > 0.1) physics.bumps += 1;
+        const impulse = -closing * 0.9;
+        a.body.vx -= nx * impulse; a.body.vy -= ny * impulse;
+        b.body.vx += nx * impulse; b.body.vy += ny * impulse;
+        if (-closing > 0.35) sound.bump();
+      }
+    }
+  }
+
+  // Against the open circle, the header and the window edges.
+  const hole = ui.mode === "feed" && ui.openCat ? openCircle("feed") : null;
+  for (const item of live) {
+    const { body, r, slot } = item;
+    let p = pos(item);
+    if (hole) {
+      const dx = p.x - hole.x, dy = p.y - hole.y;
+      const dist = Math.hypot(dx, dy) || 0.01;
+      const overlap = hole.d / 2 + r + 6 - dist;
+      if (overlap > 0) {
+        const nx = dx / dist, ny = dy / dist;
+        body.ox += nx * overlap; body.oy += ny * overlap;
+        const into = body.vx * nx + body.vy * ny;
+        if (into < 0) { body.vx -= 1.8 * into * nx; body.vy -= 1.8 * into * ny; }
+      }
+    }
+    p = pos(item);
+    if (p.x - r < 4) { body.ox += 4 - (p.x - r); body.vx = Math.abs(body.vx); }
+    if (p.x + r > w - 4) { body.ox -= p.x + r - (w - 4); body.vx = -Math.abs(body.vx); }
+    if (p.y - r < HEADER) { body.oy += HEADER - (p.y - r); body.vy = Math.abs(body.vy); }
+    if (p.y + r > h - 4) { body.oy -= p.y + r - (h - 4); body.vy = -Math.abs(body.vy); }
+    body.el.style.translate = `${body.ox.toFixed(1)}px ${body.oy.toFixed(1)}px`;
+  }
+}
+
+function runPhysics(now) {
+  if (document.hidden || physics.still) { physics.running = false; return; }
+  stepPhysics(now);
+  requestAnimationFrame(runPhysics);
+}
+
+function startPhysics() {
+  if (physics.running || physics.still) return;
+  physics.running = true;
+  physics.last = 0;
+  requestAnimationFrame(runPhysics);
+}
+window.foragePhysics = physics;
+document.addEventListener("visibilitychange", () => { if (!document.hidden) startPhysics(); });
+
+// ---------- sounds: small synthesized blips, no files ----------
+
+const sound = (() => {
+  let context = null;
+  let on = localStorage.getItem("forage-sound") !== "off";
+  let lastBump = 0;
+  function ctx() {
+    if (!on) return null;
+    if (!context) {
+      const Context = window.AudioContext || window.webkitAudioContext;
+      if (!Context) return null;
+      context = new Context();
+    }
+    if (context.state === "suspended") context.resume();
+    return context;
+  }
+  // One note: a pitch that glides from `from` to `to` over `length` seconds.
+  function tone({ from, to = from, length = 0.12, type = "sine", volume = 0.18, delay = 0 }) {
+    const c = ctx();
+    if (!c || c.state !== "running" && c.state !== "suspended") return;
+    const start = c.currentTime + delay;
+    const osc = c.createOscillator();
+    const gain = c.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(from, start);
+    osc.frequency.exponentialRampToValueAtTime(to, start + length);
+    gain.gain.setValueAtTime(0.0001, start);
+    gain.gain.exponentialRampToValueAtTime(volume, start + 0.012);
+    gain.gain.exponentialRampToValueAtTime(0.0001, start + length);
+    osc.connect(gain).connect(c.destination);
+    osc.start(start);
+    osc.stop(start + length + 0.02);
+  }
+  return {
+    get on() { return on; },
+    set on(value) { on = value; localStorage.setItem("forage-sound", value ? "on" : "off"); },
+    unlock() { ctx(); },
+    yes() { tone({ from: 660, length: 0.11, type: "triangle", volume: 0.2 }); tone({ from: 990, length: 0.22, type: "triangle", volume: 0.2, delay: 0.09 }); },
+    no() { tone({ from: 420, to: 190, length: 0.16, volume: 0.16 }); },
+    swap() { tone({ from: 300, to: 520, length: 0.14, volume: 0.1, delay: 0.05 }); },
+    open() { tone({ from: 380, to: 760, length: 0.12, volume: 0.14 }); },
+    close() { tone({ from: 700, to: 340, length: 0.12, volume: 0.12 }); },
+    tap() { tone({ from: 900, to: 600, length: 0.05, volume: 0.08 }); },
+    bump() {
+      // Only when the person has already interacted, and rarely, so the floating stays quiet.
+      if (!context || context.state !== "running") return;
+      const now = performance.now();
+      if (now - lastBump < 350) return;
+      lastBump = now;
+      tone({ from: 240 + Math.random() * 120, to: 180, length: 0.06, volume: 0.035 });
+    },
+  };
+})();
 
 // ---------- the open suggestion ----------
 
@@ -257,6 +406,7 @@ async function decide(choice) {
   api("POST", `/api/events/${encodeURIComponent(event.id)}/${choice}`).then(applyServerState).catch(console.error);
   updateGoing();
 
+  if (choice === "signup") sound.yes(); else sound.no();
   if (choice === "signup") {
     $("stamp").classList.add("show");
     await wait(320);
@@ -276,6 +426,7 @@ async function decide(choice) {
     ui.mode = "feed";
     ui.openCat = next.category;
     placeBubbles();
+    sound.swap();
     await wait(MOVE_MS);
     present(next);
   } else {
@@ -305,6 +456,7 @@ async function openList(key) {
   ui.mode = "list";
   ui.listCat = key;
   ui.openCat = key;
+  sound.open();
   placeBubbles();
   renderList();
   $("list").hidden = false;
@@ -319,6 +471,7 @@ async function closeList() {
   if (ui.busy || ui.mode !== "list") return;
   ui.busy = true;
   $("list").classList.remove("show");
+  sound.close();
   await wait(140);
   $("list").hidden = true;
   let event = ui.current && !isDone(ui.current) ? ui.current : null;
@@ -377,6 +530,7 @@ $("list-items").addEventListener("click", async (clickEvent) => {
   }
   const bucket = act === "signup" ? "signups" : "skips";
   const undo = id in data[bucket];
+  if (undo) sound.tap(); else if (act === "signup") sound.yes(); else sound.no();
   if (undo) {
     delete data[bucket][id];
   } else {
@@ -558,6 +712,13 @@ $("no").addEventListener("click", () => decide("skip"));
 $("list-back").addEventListener("click", closeList);
 $("going-btn").addEventListener("click", showGoing);
 $("settings-btn").addEventListener("click", showSettings);
+$("sound-btn").setAttribute("aria-pressed", String(sound.on));
+$("sound-btn").addEventListener("click", () => {
+  sound.on = !sound.on;
+  $("sound-btn").setAttribute("aria-pressed", String(sound.on));
+  if (sound.on) sound.tap();
+});
+document.addEventListener("pointerdown", () => sound.unlock(), { once: true });
 $("sheet-close").addEventListener("click", () => {
   if (!data.profile.onboarded) { $("start")?.click(); return; }
   closeSheet();
@@ -594,4 +755,5 @@ window.addEventListener("resize", () => {
     return;
   }
   restart();
+  startPhysics();
 })();

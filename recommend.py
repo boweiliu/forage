@@ -5,16 +5,16 @@ import math
 from places import distance_km, place_name
 
 CATEGORIES = [
-    ("art", "Art", "#a8345f"),
-    ("music", "Music", "#5b3fb0"),
-    ("sports", "Sports", "#b2431b"),
-    ("tech", "Tech", "#1f56a3"),
-    ("food", "Food", "#8c5208"),
-    ("outdoors", "Outdoors", "#2a7040"),
-    ("wellness", "Wellness", "#16706d"),
-    ("learning", "Learning", "#6a5a12"),
-    ("community", "Community", "#8a3a9e"),
-    ("stage", "Stage", "#a53333"),
+    ("art", "Art", "#f5baa2"),
+    ("music", "Music", "#d3c2f5"),
+    ("sports", "Sports", "#f7c58f"),
+    ("tech", "Tech", "#b2c9f3"),
+    ("food", "Food", "#f3dc8a"),
+    ("outdoors", "Outdoors", "#c6ef6b"),
+    ("wellness", "Wellness", "#a8e6cf"),
+    ("learning", "Learning", "#e8d5b0"),
+    ("community", "Community", "#f4b6d2"),
+    ("stage", "Stage", "#9ad9e0"),
 ]
 CATEGORY_KEYS = [key for key, _, _ in CATEGORIES]
 # Budget slider 1-10 maps to the most a person is happy to pay for one event.
