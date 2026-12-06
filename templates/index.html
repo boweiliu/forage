@@ -1,13 +1,50 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Forage</title>
+<link rel="stylesheet" href="/assets/app.css">
 </head>
 <body>
-<main>
-<h1>Forage</h1>
-</main>
+<div id="stage">
+  <div id="bubbles"></div>
+
+  <article id="card" aria-live="polite"></article>
+  <div id="stamp" aria-hidden="true">You're in</div>
+  <button id="yes" class="round" type="button" aria-label="I'm in" title="I'm in (Y)">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+  </button>
+  <button id="no" class="round" type="button" aria-label="Not this one" title="Not this one (X)">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>
+  </button>
+
+  <p id="empty" hidden>That's every suggestion for now. Tap a category to look again.</p>
+
+  <section id="list" hidden aria-label="Events in this category">
+    <button id="list-back" class="pill" type="button" aria-label="Back to suggestions">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg>
+    </button>
+    <ol id="list-items"></ol>
+  </section>
+
+  <header id="top">
+    <button id="going-btn" class="pill" type="button">Going <b id="going-count">0</b></button>
+    <button id="settings-btn" class="pill icon" type="button" aria-label="Settings" title="Settings">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>
+    </button>
+  </header>
+
+  <div id="backdrop" hidden></div>
+  <section id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+    <div class="sheet-head">
+      <h2 id="sheet-title"></h2>
+      <button id="sheet-close" class="pill" type="button">Done</button>
+    </div>
+    <div id="sheet-body"></div>
+  </section>
+</div>
+<script src="/assets/app.js"></script>
 {% include "_shell.html" %}
 </body>
 </html>

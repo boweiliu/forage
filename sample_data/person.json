@@ -1,0 +1,15 @@
+{
+  "source": "sample",
+  "note": "A made-up person to try Forage as. Change anything in Settings; reset brings this back.",
+  "onboarded": true,
+  "name": "Priya",
+  "about": "Software engineer, moved to San Francisco last year, lives in the Mission. Most evenings go to tech meetups; wants to meet people who aren't in tech and try things she'd never pick herself.",
+  "home_area": "mission",
+  "familiar": ["ai", "meetup", "networking", "hackathon", "coffee"],
+  "preferences": {
+    "categories": {"art": 3, "music": 6, "sports": 2, "tech": 9, "food": 7, "outdoors": 5, "wellness": 4, "learning": 6, "community": 3, "stage": 4},
+    "new_experiences": 7,
+    "stay_close": 7,
+    "budget": 5
+  }
+}
