@@ -11,8 +11,8 @@ HERE = Path(__file__).parent
 SAMPLE_PERSON = HERE / "sample_data" / "person.json"
 BLANK_PREFERENCES = {
     "categories": {},
-    "new_experiences": 5,
-    "stay_close": 5,
+    "new_experiences": 9,
+    "travel": "city",
     "budget": 5,
 }
 
@@ -26,8 +26,19 @@ def events_file():
 
 
 def load_events():
-    with open(events_file()) as handle:
-        return json.load(handle)["events"]
+    """The main events file, plus any extra batches beside it (events-*.json)."""
+    main = events_file()
+    paths = [main]
+    if "FORAGE_EVENTS_FILE" not in os.environ:
+        paths += sorted(main.parent.glob("events-*.json"))
+    events, seen = [], set()
+    for path in paths:
+        with open(path) as handle:
+            for event in json.load(handle)["events"]:
+                if event["id"] not in seen:
+                    seen.add(event["id"])
+                    events.append(event)
+    return events
 
 
 def _sample_profile():
@@ -46,7 +57,7 @@ class Store:
     def _read(self):
         if self._path.exists():
             with open(self._path) as handle:
-                return json.load(handle)
+                return self._upgrade(json.load(handle))
         return {"profile": _sample_profile(), "signups": {}, "skips": {}}
 
     def _write(self, state):
@@ -59,6 +70,14 @@ class Store:
     def get(self):
         with self._lock:
             return self._read()
+
+    @staticmethod
+    def _upgrade(state):
+        prefs = state["profile"]["preferences"]
+        if "travel" not in prefs:
+            prefs["travel"] = "city"
+        prefs.pop("stay_close", None)
+        return state
 
     def update(self, change):
         """Apply change(state) under the lock and save."""

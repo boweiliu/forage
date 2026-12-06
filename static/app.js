@@ -605,7 +605,14 @@ function showSettings() {
     ${profile.about && !onboarding ? `<p class="fineprint">${escapeHtml(profile.about)}</p>` : ""}
     <div class="field"><label for="f-home">Home area</label>
       <select id="f-home">${data.places.map((place) => `<option value="${place.key}"${place.key === profile.home_area ? " selected" : ""}>${escapeHtml(place.name)}</option>`).join("")}</select></div>
-    ${slider("stay_close", "Stay close to home", prefs.stay_close, "1: happy to travel anywhere in the Bay. 10: only my neighborhood.")}
+    <fieldset class="field travel">
+      <legend>How far will you go?</legend>
+      ${data.travel.map((option) => `
+        <label class="travel-option">
+          <input type="radio" name="travel" value="${option.key}"${option.key === (prefs.travel || "city") ? " checked" : ""}>
+          <span><b>${option.label}</b><small>${escapeHtml(option.hint)}</small></span>
+        </label>`).join("")}
+    </fieldset>
     ${slider("new_experiences", "New experiences", prefs.new_experiences, "1: stick to what I already like. 10: surprise me.")}
     <div class="field">
       <label for="f-budget">Budget per event<output id="o-budget">${budgetText(prefs.budget)}</output></label>
@@ -649,6 +656,11 @@ function showSettings() {
       push();
     }));
     $("f-home").addEventListener("change", (e) => { pending.home_area = e.target.value; push(); });
+    body.querySelectorAll("input[name=travel]").forEach((input) => input.addEventListener("change", () => {
+      pending.preferences.travel = input.value;
+      sound.tap();
+      push();
+    }));
     $("f-name").addEventListener("change", (e) => { pending.name = e.target.value; push(); });
     $("reset-sample").addEventListener("click", () => reset("sample"));
     if (onboarding) {

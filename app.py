@@ -4,8 +4,8 @@ from pathlib import Path
 from flask import Flask, abort, jsonify, render_template, request, send_from_directory
 
 from places import PLACES
-from recommend import BUDGET_CAPS, CATEGORY_KEYS, rank
-from store import Store, events_file, load_events
+from recommend import BUDGET_CAPS, CATEGORY_KEYS, TRAVEL, TRAVEL_RADIUS, rank
+from store import Store, load_events
 
 app = Flask(__name__, static_folder="static", static_url_path="/assets")
 app.config["SHELL_ENABLED"] = bool(os.environ.get("FORAGE_SHELL_STATIC_DIR"))
@@ -28,6 +28,7 @@ def _payload(state):
         "skips": state["skips"],
         "places": [{"key": key, "name": name} for key, (name, _, _) in PLACES.items()],
         "budget_caps": BUDGET_CAPS,
+        "travel": [{"key": key, "label": label, "hint": hint} for key, label, hint, _ in TRAVEL],
     }
 
 
@@ -59,7 +60,9 @@ def put_profile():
         for key, value in incoming.get("categories", {}).items():
             if key in CATEGORY_KEYS:
                 prefs["categories"][key] = _clamp(value)
-        for key in ("new_experiences", "stay_close", "budget"):
+        if incoming.get("travel") in TRAVEL_RADIUS:
+            prefs["travel"] = incoming["travel"]
+        for key in ("new_experiences", "budget"):
             if key in incoming:
                 prefs[key] = _clamp(incoming[key])
         if body.get("home_area") in PLACES:
@@ -74,9 +77,8 @@ def put_profile():
 
 @app.get("/sample-events.json")
 def sample_events():
-    """The sample events file exactly as stored."""
-    path = events_file()
-    return send_from_directory(path.parent, path.name, mimetype="application/json")
+    """Every sample event exactly as stored."""
+    return jsonify({"source": "sample", "events": load_events()})
 
 
 @app.get("/api/events/<event_id>")

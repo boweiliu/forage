@@ -153,6 +153,16 @@ body[data-mode="list"] #going-btn { visibility: hidden; }
 .field .hint { color: var(--muted); font-size: 13px; }
 .field input[type=text], .field select { height: 46px; border-radius: 10px; border: 1px solid var(--edge); background: var(--ink); color: var(--paper); padding: 0 14px; font: inherit; font-size: 16px; }
 input[type=range] { width: 100%; accent-color: var(--c, var(--lime)); height: 28px; }
+.travel { border: 0; padding: 0; margin: 18px 0 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.travel legend { font-weight: 600; font-size: 15px; margin-bottom: 8px; padding: 0; }
+.travel-option { position: relative; display: block; cursor: pointer; }
+.travel-option input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.travel-option span { display: grid; gap: 3px; min-height: 64px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--edge); background: var(--ink); }
+.travel-option b { font-size: 15px; }
+.travel-option small { font-size: 12px; color: var(--muted); line-height: 1.35; }
+.travel-option input:checked + span { background: var(--lime); border-color: var(--lime); color: var(--ink); }
+.travel-option input:checked + span small { color: #3a4b20; }
+.travel-option input:focus-visible + span { outline: 3px solid var(--lime); outline-offset: 2px; }
 .cat-row { display: grid; grid-template-columns: 110px 1fr 28px; align-items: center; gap: 10px; }
 .cat-row .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--c); margin-right: 8px; }
 .cat-row output { text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; color: var(--paper); }

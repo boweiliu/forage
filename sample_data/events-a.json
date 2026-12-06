@@ -1,0 +1,1106 @@
+{
+  "source": "sample",
+  "note": "Fictional sample events written for the Forage v2 prototype. Not real listings.",
+  "events": [
+    {
+      "id": "dance-salsa-on2-intro",
+      "category": "dance",
+      "title": "Salsa on2 for total beginners",
+      "host": "Casa Candela Dance Studio",
+      "start": "2026-12-10T19:30",
+      "duration_min": 90,
+      "venue": "Casa Candela, upstairs studio",
+      "area": "mission",
+      "price_usd": 15,
+      "group_size": "about 30",
+      "first_timer_friendly": true,
+      "tags": [
+        "social",
+        "physical",
+        "music"
+      ],
+      "summary": "A friendly first lesson in salsa on the second beat, with rotating partners and no need to bring one.",
+      "details": "The teacher breaks the basic step into pieces you can count out loud, then the room rotates partners every few minutes so everyone dances with everyone. The last half hour is open social dancing to a playlist. Wear shoes you can slide a little in, and bring water. Beginners outnumber regulars at this one."
+    },
+    {
+      "id": "dance-lindy-hop-live-band",
+      "category": "dance",
+      "title": "Lindy hop lesson with a live swing band",
+      "host": "Fog City Swing Club",
+      "start": "2026-12-11T20:00",
+      "duration_min": 150,
+      "venue": "Old Fellows Hall, main ballroom",
+      "area": "hayes",
+      "price_usd": 12,
+      "group_size": "about 80",
+      "first_timer_friendly": true,
+      "tags": [
+        "social",
+        "live",
+        "physical"
+      ],
+      "summary": "Learn the basic swing-out in a short lesson, then dance to a real band until the floor is full.",
+      "details": "The first 45 minutes are a beginner lesson with two teachers who swap leads and follows constantly, so any pairing works. After that a six-piece band plays and the floor opens up. Spectators get a bench near the stage. Soft-soled shoes are best, and the regulars are generous about showing newcomers a few steps."
+    },
+    {
+      "id": "dance-contact-improv-jam",
+      "category": "dance",
+      "title": "Contact improvisation open jam",
+      "host": "Bernal Movement Collective",
+      "start": "2026-12-13T10:00",
+      "duration_min": 120,
+      "venue": "Bernal Community Hall, wood-floor room",
+      "area": "bernal",
+      "price_usd": 0,
+      "group_size": "about 18",
+      "first_timer_friendly": true,
+      "tags": [
+        "physical",
+        "quiet",
+        "creative"
+      ],
+      "summary": "Move with a partner by sharing weight and following touch, with no steps to learn and no music required.",
+      "details": "The jam opens with a short guided warm-up and a clear explanation of how to say no and how to pause. Then people drift into duets and trios, rolling and leaning and lifting only as much as feels good. Donations for the room are welcome but optional. Wear soft clothes you can move in and bring a water bottle."
+    },
+    {
+      "id": "dance-line-dancing-honky-tonk",
+      "category": "dance",
+      "title": "Line dancing night, no cowboy boots required",
+      "host": "Sunset Boot Scooters",
+      "start": "2026-12-17T19:00",
+      "duration_min": 120,
+      "venue": "The Taproom, back room, Irving Street",
+      "area": "sunset",
+      "price_usd": 5,
+      "group_size": "about 40",
+      "first_timer_friendly": true,
+      "tags": [
+        "social",
+        "physical",
+        "night"
+      ],
+      "summary": "Six or seven easy line dances taught one at a time, then danced back to back to country and pop.",
+      "details": "A caller walks through each dance twice before the music starts, so you are never lost for more than a minute. No partner is needed because everyone faces the same way. The five dollars covers the room and goes to the band that plays the first Thursday of the month. Sneakers are totally fine."
+    },
+    {
+      "id": "dance-ballroom-waltz-basics",
+      "category": "dance",
+      "title": "Ballroom basics: the waltz in ninety minutes",
+      "host": "Presidio Ballroom Society",
+      "start": "2026-12-19T14:00",
+      "duration_min": 90,
+      "venue": "Parade Ground Hall, main floor",
+      "area": "presidio",
+      "price_usd": 20,
+      "group_size": "about 24",
+      "first_timer_friendly": true,
+      "tags": [
+        "social",
+        "physical"
+      ],
+      "summary": "A calm Saturday-afternoon lesson in the waltz box step, the lean, and how to turn without getting dizzy.",
+      "details": "Two teachers walk you through the box step alone first, then in hold, then moving around the room together. Partners rotate. Between exercises there is tea, and the last ten minutes are an easy practice dance to a classic waltz. No experience, no partner, and no special shoes needed."
+    },
+    {
+      "id": "dance-silent-disco-waterfront",
+      "category": "dance",
+      "title": "Silent disco on the waterfront",
+      "host": "Embarcadero Silent Sessions",
+      "start": "2026-12-18T18:30",
+      "duration_min": 150,
+      "venue": "Pier plaza, heated tent",
+      "area": "embarcadero",
+      "price_usd": 25,
+      "group_size": "about 100",
+      "first_timer_friendly": true,
+      "tags": [
+        "social",
+        "music",
+        "night"
+      ],
+      "summary": "Everyone wears wireless headphones and picks one of three DJ channels, so the whole pier dances in near silence.",
+      "details": "You are handed headphones at the door and can switch between channels any time: funk and disco, 90s hip hop, or slow synth. Watching a crowd sing along to three different songs is half the fun. The tent is heated and there is a coat check. Ages 18 and up, and it winds down by nine."
+    },
+    {
+      "id": "dance-west-african-live-drums",
+      "category": "dance",
+      "title": "West African dance with live drummers",
+      "host": "Oakland Rhythm House",
+      "start": "2026-12-12T11:00",
+      "duration_min": 90,
+      "venue": "Rhythm House, Telegraph Avenue",
+      "area": "oakland",
+      "price_usd": 20,
+      "group_size": "about 35",
+      "first_timer_friendly": true,
+      "tags": [
+        "physical",
+        "music",
+        "live"
+      ],
+      "summary": "A joyful, sweaty class where a team of drummers plays live and the teacher builds a dance phrase with the whole room.",
+      "details": "The drummers set the pace and the teacher calls out movements, repeating them until the whole group is moving together. Nobody is watched or corrected harshly, and the instructors encourage you to find your own version. Bring water and a small towel. A few people usually stay for tea and a chat afterward."
+    },
+    {
+      "id": "dance-tango-first-steps-milonga",
+      "category": "dance",
+      "title": "Argentine tango first steps, then a casual milonga",
+      "host": "Berkeley Tango Circle",
+      "start": "2026-12-14T19:00",
+      "duration_min": 150,
+      "venue": "Hillside Club, wood floor room",
+      "area": "berkeley",
+      "price_usd": 10,
+      "group_size": "about 24",
+      "first_timer_friendly": true,
+      "tags": [
+        "social",
+        "night",
+        "quiet"
+      ],
+      "summary": "A short walking-and-listening lesson in tango followed by a relaxed practice dance where nobody is in a hurry.",
+      "details": "Tango starts with a walk, so the first half hour is just that: walking in hold with a partner and learning to follow a gentle lead. Then a practice milonga begins and you can sit, watch, or dance a song or two. Partners are not required. The room is dim and calm, and it ends by 9:30."
+    },
+    {
+      "id": "games-chess-in-the-park",
+      "category": "games",
+      "title": "Chess in the park, all levels welcome",
+      "host": "Golden Gate Park Chess Gang",
+      "start": "2026-12-13T12:00",
+      "duration_min": 180,
+      "venue": "Chess tables near the Music Concourse",
+      "area": "ggpark",
+      "price_usd": 0,
+      "group_size": "about 20",
+      "first_timer_friendly": true,
+      "tags": [
+        "outdoor",
+        "social",
+        "games"
+      ],
+      "summary": "Sunday games at the stone chess tables, with a few strong players happy to give pointers.",
+      "details": "Bring a board if you have one, though several are provided. Beginners can ask for a casual game or a quick lesson, and stronger players run a loose rating ladder you can ignore. It can be chilly, so wear layers. Someone usually brings a thermos and shares it around."
+    },
+    {
+      "id": "games-tabletop-rpg-first-quest",
+      "category": "games",
+      "title": "Tabletop role-playing one-shot for first-timers",
+      "host": "Dogpatch Dice Society",
+      "start": "2026-12-12T14:00",
+      "duration_min": 240,
+      "venue": "The Back Room, Third Street",
+      "area": "dogpatch",
+      "price_usd": 10,
+      "group_size": "about 12",
+      "first_timer_friendly": true,
+      "tags": [
+        "games",
+        "social",
+        "creative"
+      ],
+      "summary": "A single self-contained fantasy adventure with a patient game master, pre-made characters, and no rulebook homework.",
+      "details": "Tables of five or six players each get a friendly game master and a pre-made character with a sentence of personality. You will roll dice, talk in character if you like, and be done in about four hours. Snacks are included and nobody has to perform. Dice are provided, and so are character sheets."
+    },
+    {
+      "id": "games-escape-room-strangers",
+      "category": "games",
+      "title": "Escape room with strangers, teams made at the door",
+      "host": "Lock and Key SF",
+      "start": "2026-12-11T19:00",
+      "duration_min": 90,
+      "venue": "Lock and Key, second-floor lobby",
+      "area": "soma",
+      "price_usd": 40,
+      "group_size": "about 8",
+      "first_timer_friendly": true,
+      "tags": [
+        "games",
+        "social",
+        "night"
+      ],
+      "summary": "Sixty minutes to solve a themed puzzle room as a team of strangers, followed by a drink and a debrief.",
+      "details": "You are put on a team of four to six when you arrive, and a host explains the rules. The puzzles reward looking around and talking out loud more than puzzle experience. Afterward the group compares what worked over drinks. Most strangers end up trading handles, and the room resets every hour and a half."
+    },
+    {
+      "id": "games-arcade-pinball-league",
+      "category": "games",
+      "title": "Pinball league night at an arcade bar",
+      "host": "Mission Flipper Club",
+      "start": "2026-12-16T19:30",
+      "duration_min": 150,
+      "venue": "Flipper Room, Valencia Street",
+      "area": "mission",
+      "price_usd": 5,
+      "group_size": "about 25",
+      "first_timer_friendly": true,
+      "tags": [
+        "games",
+        "social",
+        "night"
+      ],
+      "summary": "A casual weekly pinball league where players on every skill level compete in friendly four-person groups.",
+      "details": "Each night is a handful of short rounds on different machines, and you are grouped with people close to your level. Scores are tracked on a chalkboard, and the winners get a very small trophy. Beginners get a quick tutorial on flippers and nudging. Machines take quarters, and the entry fee covers the first dozen plays."
+    },
+    {
+      "id": "games-librarian-trivia",
+      "category": "games",
+      "title": "Trivia night, questions written by librarians",
+      "host": "Inner Richmond Trivia Crew",
+      "start": "2026-12-15T19:00",
+      "duration_min": 120,
+      "venue": "The Corner Bar, Clement Street",
+      "area": "richmond",
+      "price_usd": 0,
+      "group_size": "about 40",
+      "first_timer_friendly": true,
+      "tags": [
+        "games",
+        "social",
+        "night"
+      ],
+      "summary": "Teams of up to six answer questions that actually reward being curious, with a lot of local history sprinkled in.",
+      "details": "Six rounds of ten questions, one of which is a mystery sound clip. Team up with strangers if you came alone, as the host will help sort tables. There is no cost to play and the bar donates part of the night to a library fund. Prizes are books, as you might have guessed."
+    },
+    {
+      "id": "games-board-game-cafe-learn",
+      "category": "games",
+      "title": "Learn a new board game at the cafe",
+      "host": "Meeples and Matcha",
+      "start": "2026-12-19T13:00",
+      "duration_min": 180,
+      "venue": "Meeples and Matcha, Post Street",
+      "area": "japantown",
+      "price_usd": 5,
+      "group_size": "about 30",
+      "first_timer_friendly": true,
+      "tags": [
+        "games",
+        "social",
+        "coffee"
+      ],
+      "summary": "A cozy Saturday afternoon with a library of three hundred games and volunteers who teach any of them.",
+      "details": "Pick a game from the shelf, or ask a volunteer to suggest something that fits your group size and mood. Most take under 45 minutes to teach and play. There are matcha drinks, snacks, and plenty of tables. The cover fee is five dollars, and kids are welcome if accompanied by an adult."
+    },
+    {
+      "id": "games-walking-puzzle-hunt",
+      "category": "games",
+      "title": "City puzzle hunt on foot, teams of four",
+      "host": "Berkeley Puzzle Hunters",
+      "start": "2026-12-17T18:30",
+      "duration_min": 150,
+      "venue": "Start at the Downtown Berkeley plaza",
+      "area": "berkeley",
+      "price_usd": 12,
+      "group_size": "about 20",
+      "first_timer_friendly": true,
+      "tags": [
+        "games",
+        "walk",
+        "social"
+      ],
+      "summary": "Teams follow clues around downtown to solve a story-based hunt, using only observation and a pencil.",
+      "details": "You get a packet at the start and a map that is deliberately incomplete. Clues are painted on signs, hidden in shop windows, and tucked into the history of the buildings you walk past. Teams of strangers are assembled at the plaza. It takes about two hours, ends at a cafe, and there is a hint line if you get properly stuck."
+    },
+    {
+      "id": "games-go-weiqi-lessons",
+      "category": "games",
+      "title": "Learn Go (weiqi) from a neighborhood club",
+      "host": "Chinatown Go Club",
+      "start": "2026-12-08T15:00",
+      "duration_min": 120,
+      "venue": "Clubhouse, Waverly Place",
+      "area": "chinatown",
+      "price_usd": 0,
+      "group_size": "about 16",
+      "first_timer_friendly": true,
+      "tags": [
+        "games",
+        "quiet",
+        "hands-on"
+      ],
+      "summary": "An unhurried introduction to the board game Go, which is a few simple rules and a lifetime of ideas.",
+      "details": "Older club members teach you the rules in about fifteen minutes using a small nine-by-nine board. Then you play your first game with a mentor who points out good moves. Tea is provided. No experience is needed, and you are welcome to just watch the long games at the back tables for a while."
+    },
+    {
+      "id": "film-noir-double-feature",
+      "category": "film",
+      "title": "Film noir double feature on a big screen",
+      "host": "Castro Revival Cinema Club",
+      "start": "2026-12-11T19:00",
+      "duration_min": 240,
+      "venue": "Revival Hall, Market Street",
+      "area": "castro",
+      "price_usd": 12,
+      "group_size": "about 100",
+      "first_timer_friendly": true,
+      "tags": [
+        "night",
+        "social",
+        "history"
+      ],
+      "summary": "Two classic crime pictures from the 1940s back to back with a short intro and an intermission.",
+      "details": "A volunteer film historian introduces each film in five minutes, with a few things to watch for. The prints are restored and the sound is good. There is a break between pictures with popcorn and tea. Come for one or both films, and be prepared to whisper theories to your neighbor."
+    },
+    {
+      "id": "film-silent-film-live-piano",
+      "category": "film",
+      "title": "Silent film with a live piano score",
+      "host": "Sunset Silent Cinema",
+      "start": "2026-12-18T19:30",
+      "duration_min": 120,
+      "venue": "Parkside Hall, Noriega Street",
+      "area": "sunset",
+      "price_usd": 15,
+      "group_size": "about 60",
+      "first_timer_friendly": true,
+      "tags": [
+        "live",
+        "music",
+        "history"
+      ],
+      "summary": "A century-old comedy with a pianist who improvises the whole score as the film plays.",
+      "details": "You will see a short comedy and a feature, both silent, with a pianist watching the screen and scoring in real time. The room is dim and the mood is like a reunion where everyone laughs at the same moment. Light snacks are sold in the lobby. Expect to leave smiling."
+    },
+    {
+      "id": "film-outdoor-cinema-hilltop",
+      "category": "film",
+      "title": "Outdoor cinema on the hill, bring a blanket",
+      "host": "Dolores Hill Movie Nights",
+      "start": "2026-12-12T18:00",
+      "duration_min": 150,
+      "venue": "Lower lawn, hillside screen",
+      "area": "mission",
+      "price_usd": 0,
+      "group_size": "about 100",
+      "first_timer_friendly": true,
+      "tags": [
+        "outdoor",
+        "social",
+        "night"
+      ],
+      "summary": "A family-friendly film projected on a giant sheet, with hot cocoa and blankets on the grass.",
+      "details": "Arrive about 30 minutes early to claim a spot and get your cocoa. The projector faces a big hung screen and the sound comes through a small speaker, so it is intimate rather than loud. Dress warmly and bring a blanket or a camp chair. If it rains, the night moves to a covered room nearby."
+    },
+    {
+      "id": "film-local-shorts-filmmakers",
+      "category": "film",
+      "title": "Local short films, with the filmmakers in the room",
+      "host": "Dogpatch Shorts",
+      "start": "2026-12-17T19:30",
+      "duration_min": 120,
+      "venue": "Warehouse theater, Illinois Street",
+      "area": "dogpatch",
+      "price_usd": 8,
+      "group_size": "about 50",
+      "first_timer_friendly": true,
+      "tags": [
+        "live",
+        "social",
+        "creative"
+      ],
+      "summary": "Eight shorts made by people who live nearby, each followed by a few minutes of questions to the makers.",
+      "details": "Shorts run from two to twelve minutes and range from a documentary about a laundromat to a stop-motion comedy. After each, the filmmaker joins a short chat with the audience. The night ends with a vote for a small audience award. Seating is first-come, so arrive a little early."
+    },
+    {
+      "id": "film-make-a-film-in-a-day",
+      "category": "film",
+      "title": "Make a film in one day, phones welcome",
+      "host": "Oakland Film Lab",
+      "start": "2026-12-19T09:30",
+      "duration_min": 420,
+      "venue": "Film Lab, Broadway",
+      "area": "oakland",
+      "price_usd": 25,
+      "group_size": "about 20",
+      "first_timer_friendly": true,
+      "tags": [
+        "hands-on",
+        "creative",
+        "workshop"
+      ],
+      "summary": "Form a small crew in the morning, shoot a three-minute story in the afternoon, and watch every film that evening.",
+      "details": "Teams of four are formed at nine-thirty and given a prompt and a prop. You write, shoot on phones, and edit with free apps on lab laptops. At six everyone watches the results together on the big screen. A lunch break is included. Beginners are common and some people only handle sound or snacks."
+    },
+    {
+      "id": "film-club-watch-and-argue",
+      "category": "film",
+      "title": "Film club: watch one film, argue about it kindly",
+      "host": "Richmond Film Club",
+      "start": "2026-12-14T19:00",
+      "duration_min": 150,
+      "venue": "Community room, Clement Street library",
+      "area": "richmond",
+      "price_usd": 0,
+      "group_size": "about 15",
+      "first_timer_friendly": true,
+      "tags": [
+        "social",
+        "night",
+        "quiet"
+      ],
+      "summary": "Watch a short feature together, then talk it over in a circle with a facilitator and tea.",
+      "details": "This month it is a quiet feature about a long train ride. The facilitator offers three questions to start and the rest wanders where it wants. Nobody needs to have seen the film before or have anything smart to say. Tea and cookies are provided, and the chairs are comfortable."
+    },
+    {
+      "id": "film-anime-matinee-subtitled",
+      "category": "film",
+      "title": "Studio-era anime matinee with subtitles",
+      "host": "Japantown Anime Matinee",
+      "start": "2026-12-13T13:00",
+      "duration_min": 150,
+      "venue": "Cinema room, Japantown Center",
+      "area": "japantown",
+      "price_usd": 10,
+      "group_size": "about 60",
+      "first_timer_friendly": true,
+      "tags": [
+        "social",
+        "family",
+        "night"
+      ],
+      "summary": "A weekend matinee of a hand-drawn animated feature from the 1980s, with English subtitles.",
+      "details": "The film is a gentle fantasy adventure, good for older kids and adults who like detailed backgrounds. A short intro explains how it was drawn by hand. There is a snack bar with tea, rice crackers, and popcorn. Come in comfortable clothes, and plan on staying for the credits."
+    },
+    {
+      "id": "film-8mm-home-movie-night",
+      "category": "film",
+      "title": "Home movie night: bring a reel, we will project it",
+      "host": "Marin Memory Lab",
+      "start": "2026-12-20T14:00",
+      "duration_min": 150,
+      "venue": "Memory Lab, Sausalito waterfront",
+      "area": "marin",
+      "price_usd": 0,
+      "group_size": "about 30",
+      "first_timer_friendly": true,
+      "tags": [
+        "history",
+        "social",
+        "hands-on"
+      ],
+      "summary": "Bring a reel of old family film and watch it projected for the first time in years, with a volunteer projectionist.",
+      "details": "Two volunteers handle the 8mm and 16mm projectors and check your film for damage before it runs. If you have nothing to bring, the lab has a small box of donated reels that nobody has seen. People often narrate their own family footage and the room does too. Coffee and cookies are provided."
+    },
+    {
+      "id": "books-poetry-night-oakland",
+      "category": "books",
+      "title": "Poetry night: read yours or just listen",
+      "host": "Oakland Poetry Porch",
+      "start": "2026-12-16T19:00",
+      "duration_min": 120,
+      "venue": "Porch Cafe, Grand Avenue",
+      "area": "oakland",
+      "price_usd": 0,
+      "group_size": "about 40",
+      "first_timer_friendly": true,
+      "tags": [
+        "live",
+        "social",
+        "creative"
+      ],
+      "summary": "A warm open mic where a few poems get read aloud and everyone gets a turn if they want one.",
+      "details": "The host reads first to set the tone, then the sign-up sheet circulates. Poems can be your own or a favorite you did not write. Readings last up to three minutes each. There is no pressure to read, and most newcomers just listen and clap. Tea and pastries are for sale."
+    },
+    {
+      "id": "books-holiday-zine-fair",
+      "category": "books",
+      "title": "Holiday zine fair: meet the makers",
+      "host": "San Francisco Zine Collective",
+      "start": "2026-12-19T11:00",
+      "duration_min": 300,
+      "venue": "Warehouse hall, Howard Street",
+      "area": "soma",
+      "price_usd": 0,
+      "group_size": "about 200",
+      "first_timer_friendly": true,
+      "tags": [
+        "creative",
+        "social",
+        "hands-on"
+      ],
+      "summary": "Sixty tables of zines, comics, and chapbooks, with the makers in person and a free trading table.",
+      "details": "Zines cost a dollar or five, and the most interesting ones tend to be about niche hobbies and personal obsessions. There is a free trading table where you can swap your own work, and a corner for folding a mini-zine in ten minutes. The fair is stroller-friendly and there is coffee on site."
+    },
+    {
+      "id": "books-book-club-unfinished",
+      "category": "books",
+      "title": "Book club for people who never finish the book",
+      "host": "Hayes Valley Bookshop Club",
+      "start": "2026-12-10T18:30",
+      "duration_min": 90,
+      "venue": "Back room, Hayes Street bookshop",
+      "area": "hayes",
+      "price_usd": 0,
+      "group_size": "about 15",
+      "first_timer_friendly": true,
+      "tags": [
+        "social",
+        "quiet",
+        "coffee"
+      ],
+      "summary": "A no-homework book club where you talk about the chapter you got to, not the one you meant to read.",
+      "details": "Each month the group picks a book, and the rule is simple: talk about the part you read, even if that is only the first chapter. People bring snacks and the conversation roams into everyone's lives. New members get a name tag and a free copy of the month's book when supplies last."
+    },
+    {
+      "id": "books-debut-author-reading",
+      "category": "books",
+      "title": "Debut novelist reading with a long Q and A",
+      "host": "Castro Corner Books",
+      "start": "2026-12-09T19:00",
+      "duration_min": 90,
+      "venue": "Castro Corner Books, event space",
+      "area": "castro",
+      "price_usd": 0,
+      "group_size": "about 40",
+      "first_timer_friendly": true,
+      "tags": [
+        "live",
+        "quiet",
+        "social"
+      ],
+      "summary": "A first-time author reads two chapters, then answers questions from the audience for as long as anyone has them.",
+      "details": "The reading runs about twenty minutes, followed by a conversation with the bookstore's events host and then open questions. Signed copies are for sale at the front. You do not need to have read the book, and people often leave having bought it anyway. Wine and water are available, and the bookshop stays open afterward."
+    },
+    {
+      "id": "books-read-aloud-novella",
+      "category": "books",
+      "title": "Read-aloud evening: a whole novella in one sitting",
+      "host": "Presidio Read-Aloud Society",
+      "start": "2026-12-18T18:00",
+      "duration_min": 180,
+      "venue": "Library room, Presidio visitor center",
+      "area": "presidio",
+      "price_usd": 0,
+      "group_size": "about 20",
+      "first_timer_friendly": true,
+      "tags": [
+        "quiet",
+        "live",
+        "social"
+      ],
+      "summary": "Volunteers take turns reading a short novel aloud, and the audience just sits back and listens.",
+      "details": "This month's novella is a ghost story about a house in the fog, with a cozy fire. Readers each take about ten minutes and you can sign up to read or only listen. Blankets and cushions are provided, and there is cocoa at the break. It is surprisingly restful."
+    },
+    {
+      "id": "books-sunset-book-swap",
+      "category": "books",
+      "title": "Book swap in the sunshine, bring one take one",
+      "host": "Sunset Book Swap",
+      "start": "2026-12-13T11:00",
+      "duration_min": 120,
+      "venue": "Lawn, Sunset Recreation Center",
+      "area": "sunset",
+      "price_usd": 0,
+      "group_size": "about 50",
+      "first_timer_friendly": true,
+      "tags": [
+        "social",
+        "outdoor",
+        "family"
+      ],
+      "summary": "Tables of free books on the lawn, with a kids corner and a table of cookbooks that never gets picked over.",
+      "details": "Bring a book or three and take whatever you want, with no counting and no pressure. Volunteers sort tables by genre and a kids corner has picture books. Bring a tote bag. Anything left over goes to a neighborhood library, and there is a coffee cart nearby."
+    },
+    {
+      "id": "books-typewriter-poem-store",
+      "category": "books",
+      "title": "The poem store: strangers write you a poem on a typewriter",
+      "host": "Berkeley Poem Store",
+      "start": "2026-12-12T12:00",
+      "duration_min": 180,
+      "venue": "Courtyard stall, Telegraph Avenue",
+      "area": "berkeley",
+      "price_usd": 5,
+      "group_size": "about 30",
+      "first_timer_friendly": true,
+      "tags": [
+        "creative",
+        "live",
+        "social"
+      ],
+      "summary": "Give a stranger a topic and a few dollars, and ten minutes later they hand you a typed poem on the spot.",
+      "details": "A small team of poets sit at old typewriters under an awning. You pick a subject, a mood, or a memory, then wander and come back to find your poem waiting. Proceeds go to a youth writing program. You can also sign up to be a poet for the afternoon."
+    },
+    {
+      "id": "books-translation-circle",
+      "category": "books",
+      "title": "Translation circle: read a poem in three languages",
+      "host": "Chinatown Translators Circle",
+      "start": "2026-12-15T18:30",
+      "duration_min": 90,
+      "venue": "Reading room, Stockton Street library",
+      "area": "chinatown",
+      "price_usd": 0,
+      "group_size": "about 12",
+      "first_timer_friendly": true,
+      "tags": [
+        "quiet",
+        "social",
+        "creative"
+      ],
+      "summary": "A small circle compares translations of the same short poem and then tries one of their own.",
+      "details": "The facilitator brings a poem with three published translations and the group reads them side by side. Then you try a stanza yourself, from any language you know, or from a literal gloss that is handed out. No bilingual skills are required. Tea is poured at the start."
+    },
+    {
+      "id": "making-spoon-carving",
+      "category": "making",
+      "title": "Carve a wooden spoon with a knife",
+      "host": "Bernal Woodshop",
+      "start": "2026-12-12T10:00",
+      "duration_min": 180,
+      "venue": "Bernal Woodshop, back yard",
+      "area": "bernal",
+      "price_usd": 35,
+      "group_size": "about 10",
+      "first_timer_friendly": true,
+      "tags": [
+        "hands-on",
+        "workshop",
+        "creative"
+      ],
+      "summary": "Start with a green log and finish with a spoon, using nothing but a hook knife and a lot of patience.",
+      "details": "The teacher shows safe knife grips first, then walks around while you rough out the bowl and handle. You will go home with a nearly finished spoon, a small jar of oil, and instructions for finishing it. Gloves and knives are provided. Pieces of wood and tea are free."
+    },
+    {
+      "id": "making-sew-a-tote",
+      "category": "making",
+      "title": "Sew a tote bag on a real sewing machine",
+      "host": "Mission Stitch Studio",
+      "start": "2026-12-17T18:30",
+      "duration_min": 150,
+      "venue": "Mission Stitch, Valencia Street",
+      "area": "mission",
+      "price_usd": 30,
+      "group_size": "about 8",
+      "first_timer_friendly": true,
+      "tags": [
+        "hands-on",
+        "workshop",
+        "night"
+      ],
+      "summary": "A first sewing class where you thread a machine, sew a straight line, and leave with a finished bag.",
+      "details": "Each person gets a machine, thread, and a choice of fabric. The teacher starts with threading and winding a bobbin, then shows each step of the bag, with plenty of one-on-one help. It is a good night for people who inherited a machine and never dared to turn it on."
+    },
+    {
+      "id": "making-bike-repair-clinic",
+      "category": "making",
+      "title": "Fix your own bike: free repair clinic",
+      "host": "Western Addition Bike Kitchen",
+      "start": "2026-12-13T10:00",
+      "duration_min": 180,
+      "venue": "Bike Kitchen, Fillmore Street",
+      "area": "westernaddition",
+      "price_usd": 0,
+      "group_size": "about 20",
+      "first_timer_friendly": true,
+      "tags": [
+        "hands-on",
+        "social",
+        "volunteer"
+      ],
+      "summary": "Bring your bike, borrow the tools, and have a volunteer mechanic show you how to fix it yourself.",
+      "details": "Volunteers teach rather than do the repair for you, so you will learn how to true a wheel, adjust a brake, or fix a flat. Tools and workstands are free to use. Parts are sold at cost. If you do not own a bike, you can help fix a donated one that will go to a neighbor in need."
+    },
+    {
+      "id": "making-leather-card-wallet",
+      "category": "making",
+      "title": "Hand-stitch a leather card wallet",
+      "host": "Soma Leather Co-op",
+      "start": "2026-12-19T13:00",
+      "duration_min": 180,
+      "venue": "Co-op studio, Folsom Street",
+      "area": "soma",
+      "price_usd": 60,
+      "group_size": "about 8",
+      "first_timer_friendly": true,
+      "tags": [
+        "hands-on",
+        "workshop",
+        "creative"
+      ],
+      "summary": "Cut, punch, and saddle-stitch a slim wallet from vegetable-tanned leather, and keep it.",
+      "details": "The price covers the leather, waxed thread, and a set of hand tools to use during class. You will learn to mark and cut cleanly, punch stitching holes, and sew with two needles. The result is sturdier than it looks. Instructors help each person and you can choose from four leather colors."
+    },
+    {
+      "id": "making-3d-printing-for-non-engineers",
+      "category": "making",
+      "title": "3D printing for non-engineers: print something you need",
+      "host": "Oakland Maker Library",
+      "start": "2026-12-10T18:30",
+      "duration_min": 120,
+      "venue": "Maker Library, Fourteenth Street",
+      "area": "oakland",
+      "price_usd": 10,
+      "group_size": "about 14",
+      "first_timer_friendly": true,
+      "tags": [
+        "hands-on",
+        "workshop",
+        "code"
+      ],
+      "summary": "Find a design online, tweak it, and print a replacement part, a phone stand, or a cookie cutter.",
+      "details": "No design skills are needed. A volunteer shows you how to browse free models, resize them, and send them to the printer. The first print takes about forty minutes while you learn about filaments and supports. You leave with a printed object and a short list of things to try next."
+    },
+    {
+      "id": "making-frame-loom-weaving",
+      "category": "making",
+      "title": "Weave a small wall hanging on a frame loom",
+      "host": "Berkeley Fiber Studio",
+      "start": "2026-12-12T13:00",
+      "duration_min": 150,
+      "venue": "Fiber Studio, Fourth Street",
+      "area": "berkeley",
+      "price_usd": 25,
+      "group_size": "about 12",
+      "first_timer_friendly": true,
+      "tags": [
+        "hands-on",
+        "creative",
+        "quiet"
+      ],
+      "summary": "Learn the basic over-under weave, then build a small wall hanging with textured yarns.",
+      "details": "Each person gets a pre-warped frame loom, a basket of yarns in warm colors, and a few weaving tools. The teacher demonstrates three stitches and shows how to finish the back. Everyone leaves with a small piece ready to hang. There is a calm, chatty mood and a pot of tea."
+    },
+    {
+      "id": "making-japanese-stab-bound-notebook",
+      "category": "making",
+      "title": "Bind a notebook with a Japanese stab stitch",
+      "host": "Japantown Paper Works",
+      "start": "2026-12-19T10:00",
+      "duration_min": 150,
+      "venue": "Paper Works studio, Post Street",
+      "area": "japantown",
+      "price_usd": 28,
+      "group_size": "about 10",
+      "first_timer_friendly": true,
+      "tags": [
+        "hands-on",
+        "creative",
+        "quiet"
+      ],
+      "summary": "Choose handmade paper and thread, then stitch a decorative binding that holds a notebook together.",
+      "details": "You will pick cover paper, punch holes with an awl, and stitch a classic pattern with waxed thread. The teacher explains how the pattern works so you can repeat it at home. Everything is provided, and the finished notebook is yours. Perfect if you like paper and tidy patterns."
+    },
+    {
+      "id": "making-forge-a-bottle-opener",
+      "category": "making",
+      "title": "Forge a bottle opener at a community blacksmith shop",
+      "host": "Marin Forge Collective",
+      "start": "2026-12-20T10:00",
+      "duration_min": 180,
+      "venue": "Forge shop, Sausalito",
+      "area": "marin",
+      "price_usd": 85,
+      "group_size": "about 6",
+      "first_timer_friendly": true,
+      "tags": [
+        "hands-on",
+        "workshop",
+        "physical"
+      ],
+      "summary": "Heat a bar of steel in a forge, hammer it into shape, and finish with a bottle opener you made yourself.",
+      "details": "The price includes steel, coal, safety gear, and an instructor for every three people. You will learn to heat metal to a glowing orange, hammer it on the anvil, and quench it. It is loud and warm. Wear closed-toe shoes and cotton clothes. No experience is needed."
+    },
+    {
+      "id": "art-found-object-assemblage",
+      "category": "art",
+      "title": "Found-object assemblage: make a small sculpture",
+      "host": "Dogpatch Art Garage",
+      "start": "2026-12-18T18:30",
+      "duration_min": 150,
+      "venue": "Art Garage, Third Street",
+      "area": "dogpatch",
+      "price_usd": 20,
+      "group_size": "about 14",
+      "first_timer_friendly": true,
+      "tags": [
+        "creative",
+        "hands-on",
+        "workshop"
+      ],
+      "summary": "Build a small sculpture from a box of buttons, gears, keys, and other discarded things.",
+      "details": "Tables are loaded with bins of objects sorted by shape and color. The teacher shows a few ways to fix, glue, and arrange them into something that feels intentional. Glue guns and wire are provided. Take home your piece, and the leftovers if you want them."
+    },
+    {
+      "id": "art-cyanotype-sun-prints",
+      "category": "art",
+      "title": "Cyanotype sun prints with leaves and lace",
+      "host": "Sunset Print Collective",
+      "start": "2026-12-13T14:00",
+      "duration_min": 120,
+      "venue": "Print Collective studio, Judah Street",
+      "area": "sunset",
+      "price_usd": 15,
+      "group_size": "about 16",
+      "first_timer_friendly": true,
+      "tags": [
+        "creative",
+        "hands-on",
+        "workshop"
+      ],
+      "summary": "Arrange leaves and lace on blue-sensitive paper, expose it to light, and rinse it to reveal a white-on-blue print.",
+      "details": "The group works in a bright room with a UV lamp so the weather does not matter. You will mix nothing yourself, as the paper is pre-coated. You can try three or four prints and take them home. The teacher shows how to frame them. Old gloves and aprons are provided."
+    },
+    {
+      "id": "art-community-mural-day",
+      "category": "art",
+      "title": "Paint a community mural wall, no skill needed",
+      "host": "Mission Wall Project",
+      "start": "2026-12-19T10:00",
+      "duration_min": 240,
+      "venue": "Alley wall off Twenty-fourth Street",
+      "area": "mission",
+      "price_usd": 0,
+      "group_size": "about 40",
+      "first_timer_friendly": true,
+      "tags": [
+        "creative",
+        "volunteer",
+        "outdoor"
+      ],
+      "summary": "Help paint a long alley wall using a paint-by-number plan drawn by neighborhood kids.",
+      "details": "Volunteers are given a section and a numbered set of colors, so you cannot go wrong. Paint, brushes, and ladders are supplied, and supervisors check your work with a smile. Wear clothes you do not mind spoiling. The mural will be finished that evening, and a few people always linger for a taco."
+    },
+    {
+      "id": "music-live-band-karaoke",
+      "category": "music",
+      "title": "Live band karaoke: you sing, they play",
+      "host": "Castro Karaoke Society",
+      "start": "2026-12-11T20:30",
+      "duration_min": 150,
+      "venue": "Backroom Stage, Castro Street",
+      "area": "castro",
+      "price_usd": 5,
+      "group_size": "about 80",
+      "first_timer_friendly": true,
+      "tags": [
+        "music",
+        "live",
+        "social",
+        "night"
+      ],
+      "summary": "Pick a song from a printed list and sing it with a real band behind you, no pre-recorded track.",
+      "details": "The house band knows around two hundred songs and will find your key. A short sign-up sheet and a bell keep things moving. Singers range from nervous to theatrical, and the audience is generous either way. The five dollars goes to the band."
+    },
+    {
+      "id": "music-ukulele-strum-along",
+      "category": "music",
+      "title": "Ukulele strum-along, instruments provided",
+      "host": "Richmond Strummers",
+      "start": "2026-12-16T18:30",
+      "duration_min": 90,
+      "venue": "Community room, Geary Boulevard",
+      "area": "richmond",
+      "price_usd": 0,
+      "group_size": "about 25",
+      "first_timer_friendly": true,
+      "tags": [
+        "music",
+        "social",
+        "hands-on"
+      ],
+      "summary": "Learn three chords on a borrowed ukulele and play a handful of easy songs together within the hour.",
+      "details": "A teacher passes out chord charts and walks you through three chords, which is enough for dozens of songs. Ukuleles are on loan, though you can bring your own. The room is friendly and noisy in the best way. Everyone leaves knowing one song start to finish."
+    },
+    {
+      "id": "music-pipe-organ-up-close",
+      "category": "music",
+      "title": "A pipe organ up close: climb inside the instrument",
+      "host": "Western Addition Organ Society",
+      "start": "2026-12-12T15:00",
+      "duration_min": 90,
+      "venue": "Cathedral loft, Gough Street",
+      "area": "westernaddition",
+      "price_usd": 10,
+      "group_size": "about 20",
+      "first_timer_friendly": true,
+      "tags": [
+        "music",
+        "live",
+        "history"
+      ],
+      "summary": "An organist shows you the keys, pedals, and the forest of pipes behind them, then plays a short concert.",
+      "details": "You will climb a short flight of stairs to the loft and see the console, then walk behind the pipes while the organist plays a few notes. Some pipes are as tall as a tree, and some as thin as a pencil. A short concert closes the visit. Wear flat shoes, and note that there is one narrow stair."
+    },
+    {
+      "id": "sports-surf-lesson-pacifica",
+      "category": "sports",
+      "title": "Beginner surf lesson at the beach",
+      "host": "Pacifica Surf School",
+      "start": "2026-12-19T08:30",
+      "duration_min": 150,
+      "venue": "Beach lot, Linda Mar",
+      "area": "pacifica",
+      "price_usd": 65,
+      "group_size": "about 10",
+      "first_timer_friendly": true,
+      "tags": [
+        "physical",
+        "outdoor",
+        "social"
+      ],
+      "summary": "A small-group lesson in a sheltered break, with a wetsuit and board, taught by a coach who knows the tide.",
+      "details": "The price includes a board, a thick wetsuit, and booties. You will start on the sand learning to pop up, then paddle into small waves with a coach beside you. Most people stand up at least once. Bring a towel and a thermos. It is cold but surprisingly fun."
+    },
+    {
+      "id": "sports-roller-derby-fresh-meat",
+      "category": "sports",
+      "title": "Roller derby intro: learn to skate and fall safely",
+      "host": "Bay Bridge Roller Derby",
+      "start": "2026-12-15T19:00",
+      "duration_min": 120,
+      "venue": "Warehouse rink, Oakland",
+      "area": "oakland",
+      "price_usd": 10,
+      "group_size": "about 20",
+      "first_timer_friendly": true,
+      "tags": [
+        "physical",
+        "social",
+        "night"
+      ],
+      "summary": "A beginner night where you learn to skate, stop, and fall without getting hurt, using loaner skates and pads.",
+      "details": "Coaches teach the fundamentals and then run drills where everyone moves at their own pace. Skates and protective gear are loaned for free. The mood is friendly and playful and more about balance than aggression. Adults of all sizes and ages are welcome."
+    },
+    {
+      "id": "sports-outrigger-canoe-paddle",
+      "category": "sports",
+      "title": "Outrigger canoe paddle on the bay",
+      "host": "Mission Creek Paddlers",
+      "start": "2026-12-20T08:30",
+      "duration_min": 120,
+      "venue": "Canoe dock, Mission Creek",
+      "area": "dogpatch",
+      "price_usd": 20,
+      "group_size": "about 12",
+      "first_timer_friendly": true,
+      "tags": [
+        "physical",
+        "outdoor",
+        "social"
+      ],
+      "summary": "Paddle a six-person outrigger canoe through the creek and out to the bay with a steersperson at the back.",
+      "details": "You will get a short safety talk and a paddling lesson on land. Then everyone gets in the canoe and paddles in time. It is surprisingly social, and the steerer tells jokes. Life jackets are provided, and you can bring a dry change of clothes. No swimming is required."
+    },
+    {
+      "id": "tech-mechanical-keyboard-build",
+      "category": "tech",
+      "title": "Build a mechanical keyboard from a kit",
+      "host": "Shoreline Makers Club",
+      "start": "2026-12-17T18:30",
+      "duration_min": 150,
+      "venue": "Makers Club, Castro Street",
+      "area": "mountainview",
+      "price_usd": 45,
+      "group_size": "about 14",
+      "first_timer_friendly": true,
+      "tags": [
+        "hands-on",
+        "workshop",
+        "code"
+      ],
+      "summary": "Solder or snap together a small keyboard kit and choose the switches by feel.",
+      "details": "A tray of switch testers lets you pick the click you like. The kits are hot-swap, so there is no soldering unless you prefer it. You will then flash the firmware and map the keys. The price covers the kit and you can take it home that night."
+    },
+    {
+      "id": "tech-open-source-first-contribution",
+      "category": "tech",
+      "title": "Make your first open-source contribution",
+      "host": "Embarcadero Open Source Night",
+      "start": "2026-12-09T18:00",
+      "duration_min": 150,
+      "venue": "Shared office, Embarcadero Center",
+      "area": "fidi",
+      "price_usd": 0,
+      "group_size": "about 40",
+      "first_timer_friendly": true,
+      "tags": [
+        "code",
+        "meetup",
+        "networking"
+      ],
+      "summary": "Pair up with a mentor, pick a small issue in a real open-source project, and send your first change.",
+      "details": "Mentors have pre-picked small, friendly issues in popular projects, such as fixing a typo or adding a test. You will install the tools, make a change, and send it before the end. Bring a laptop, and expect pizza. Newcomers outnumber veterans by about three to one."
+    },
+    {
+      "id": "tech-drone-flying-intro",
+      "category": "tech",
+      "title": "Fly a drone: a safe first flight in an open field",
+      "host": "Bay Drone Club",
+      "start": "2026-12-13T09:30",
+      "duration_min": 150,
+      "venue": "Field at the Marin Headlands, lot 4",
+      "area": "marin",
+      "price_usd": 15,
+      "group_size": "about 16",
+      "first_timer_friendly": true,
+      "tags": [
+        "hands-on",
+        "outdoor",
+        "code"
+      ],
+      "summary": "Try a small drone with an instructor beside you, with rules of the sky and the thrill of a first hover.",
+      "details": "An instructor teaches safe flying rules, how the controls work, and what the law says about flying in the Bay Area. Then you take turns on a small trainer drone in a roped-off area. You also get to watch more experienced pilots fly racers. Bring a jacket for the wind."
+    },
+    {
+      "id": "food-handmade-pasta-evening",
+      "category": "food",
+      "title": "Handmade pasta from scratch, then dinner",
+      "host": "North Beach Cooking Table",
+      "start": "2026-12-14T18:30",
+      "duration_min": 150,
+      "venue": "Teaching kitchen, Columbus Avenue",
+      "area": "northbeach",
+      "price_usd": 45,
+      "group_size": "about 12",
+      "first_timer_friendly": true,
+      "tags": [
+        "hands-on",
+        "social",
+        "tasting"
+      ],
+      "summary": "Roll and cut your own pasta dough, then eat what you made with a simple sauce and a glass of wine.",
+      "details": "The teacher shows how to make a dough from flour and eggs, then you roll it by hand and cut tagliatelle. A simple tomato sauce and a glass of wine come with dinner at a shared table. Aprons are provided and recipes are emailed afterward."
+    },
+    {
+      "id": "food-oyster-shucking-class",
+      "category": "food",
+      "title": "Oyster shucking and tasting class",
+      "host": "Marin Oyster Table",
+      "start": "2026-12-12T13:00",
+      "duration_min": 120,
+      "venue": "Oyster bar, Tomales Bay shore",
+      "area": "marin",
+      "price_usd": 75,
+      "group_size": "about 12",
+      "first_timer_friendly": true,
+      "tags": [
+        "tasting",
+        "hands-on",
+        "social"
+      ],
+      "summary": "Learn to open a dozen oysters safely and taste the differences between three local bays.",
+      "details": "A shucker shows you how to hold the oyster, find the hinge, and pop it without cutting yourself. You then shuck a dozen of your own and taste them with lemon and sauce. The price covers the oysters and a glass of white wine. Gloves and knives are provided."
+    },
+    {
+      "id": "food-sourdough-starter-swap",
+      "category": "food",
+      "title": "Sourdough starter swap and bake-along",
+      "host": "Bernal Bread Club",
+      "start": "2026-12-20T11:00",
+      "duration_min": 120,
+      "venue": "Bernal Bread Club, Cortland Avenue",
+      "area": "bernal",
+      "price_usd": 0,
+      "group_size": "about 25",
+      "first_timer_friendly": true,
+      "tags": [
+        "social",
+        "hands-on",
+        "tasting"
+      ],
+      "summary": "Bring a bit of your starter, trade for someone else's, and mix a loaf together using the new one.",
+      "details": "If you have no starter, there is a large jar to share. The host explains how to feed it and shapes a loaf in a short demo. Everyone leaves with a jar and written instructions. Bread to taste is on the table and a few advanced bakers answer questions."
+    }
+  ]
+}

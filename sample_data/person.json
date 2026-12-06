@@ -7,9 +7,9 @@
   "home_area": "mission",
   "familiar": ["ai", "meetup", "networking", "hackathon", "coffee"],
   "preferences": {
-    "categories": {"art": 3, "music": 6, "sports": 2, "tech": 9, "food": 7, "outdoors": 5, "wellness": 4, "learning": 6, "community": 3, "stage": 4},
-    "new_experiences": 7,
-    "stay_close": 7,
+    "categories": {"art": 3, "music": 6, "sports": 2, "tech": 9, "food": 7, "outdoors": 5, "wellness": 4, "learning": 6, "community": 3, "stage": 4, "dance": 3, "games": 6, "film": 5, "books": 4, "making": 6, "science": 7, "culture": 4, "nightlife": 3, "water": 2, "animals": 4},
+    "new_experiences": 9,
+    "travel": "city",
     "budget": 5
   }
 }
