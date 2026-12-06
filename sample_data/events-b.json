@@ -1,0 +1,1106 @@
+{
+  "source": "sample",
+  "note": "Fictional sample events written for the Forage v2 prototype. Not real listings.",
+  "events": [
+    {
+      "id": "science-observatory-dome-night",
+      "category": "science",
+      "title": "Observatory dome night: Moon, Saturn, and a star cluster",
+      "host": "Skyline Astronomy Club",
+      "start": "2026-12-12T19:30",
+      "duration_min": 120,
+      "venue": "Hilltop observatory dome, Skyline Boulevard",
+      "area": "oakland",
+      "price_usd": 0,
+      "group_size": "about 40",
+      "first_timer_friendly": true,
+      "tags": [
+        "science",
+        "night",
+        "quiet"
+      ],
+      "summary": "Climb into a real observatory dome and look through a big telescope at the Moon, Saturn's rings, and a glittering cluster of stars.",
+      "details": "Members open the dome roof and rotate the telescope for each target while a volunteer explains what you are seeing. The line moves slowly, so bring a warm layer and a thermos. If clouds roll in, the club runs an indoor talk and a tour of the equipment instead. Kids and total beginners are welcome, and nobody expects you to know a single constellation."
+    },
+    {
+      "id": "science-fog-sensor-citizen-science",
+      "category": "science",
+      "title": "Citizen science: build a fog sensor and give it a home",
+      "host": "Fog Watchers Collective",
+      "start": "2026-12-13T10:00",
+      "duration_min": 150,
+      "venue": "Community garden shed, Judah Street",
+      "area": "sunset",
+      "price_usd": 5,
+      "group_size": "about 16",
+      "first_timer_friendly": true,
+      "tags": [
+        "science",
+        "hands-on",
+        "outdoor"
+      ],
+      "summary": "Solder a small fog and temperature sensor, then mount it on a fence so it reports to a neighborhood fog map.",
+      "details": "The collective has been mapping which blocks fog in first and burns off last. You build your own sensor from a kit, learn how to read its numbers, and walk it to a host fence nearby. Soldering help is on hand, and a few spare kits are available if you want a second sensor for a friend. The five dollars covers parts."
+    },
+    {
+      "id": "science-microbe-lab-open-house",
+      "category": "science",
+      "title": "Microbiology lab open house: meet the bacteria",
+      "host": "Hillside University Microbiology Club",
+      "start": "2026-12-18T16:00",
+      "duration_min": 120,
+      "venue": "Teaching lab, Life Sciences Building",
+      "area": "berkeley",
+      "price_usd": 0,
+      "group_size": "about 30",
+      "first_timer_friendly": true,
+      "tags": [
+        "science",
+        "hands-on",
+        "family"
+      ],
+      "summary": "Look at living microbes under a microscope, streak your own agar plate, and see what lives on a phone screen.",
+      "details": "Graduate students run six stations: pond water under the microscope, glowing bacteria, yogurt cultures, and a swab-and-grow experiment you take home in a sealed dish. Everything is explained for people with no science background. Gloves and lab coats are provided, and the whole thing is a relaxed drop-in, so come and go as you like."
+    },
+    {
+      "id": "science-dune-ecology-walk",
+      "category": "science",
+      "title": "Dune ecology walk: what lives in the sand",
+      "host": "Coastal Dune Stewards",
+      "start": "2026-12-19T10:00",
+      "duration_min": 120,
+      "venue": "Parking lot at the dune trailhead, Skyline Boulevard",
+      "area": "sunset",
+      "price_usd": 0,
+      "group_size": "about 20",
+      "first_timer_friendly": true,
+      "tags": [
+        "science",
+        "walk",
+        "outdoor"
+      ],
+      "summary": "Walk the restored coastal dunes with a plant ecologist and learn why a few native shrubs matter so much.",
+      "details": "You will meet the dune plants that hold the sand in place, find tracks of mice and lizards, and look for the tiny beetles that hide under driftwood. The guide hands out hand lenses and a simple field card you can keep. The trail is soft sand and gentle slopes. Bring windproof layers and shoes that can get sandy."
+    },
+    {
+      "id": "science-sound-physics-demo-talk",
+      "category": "science",
+      "title": "The physics of sound: a talk with very loud demos",
+      "host": "Foundry Science Salon",
+      "start": "2026-12-09T19:00",
+      "duration_min": 90,
+      "venue": "Lecture room, Brannan Street",
+      "area": "soma",
+      "price_usd": 12,
+      "group_size": "about 70",
+      "first_timer_friendly": true,
+      "tags": [
+        "science",
+        "live",
+        "hands-on"
+      ],
+      "summary": "A physicist breaks glass with a note, makes fire dance to bass, and shows why your voice sounds odd on a recording.",
+      "details": "The talk is full of demos: singing wine glasses, a metal pipe that turns heat into sound, and a speaker that makes sand draw patterns. The audience gets to try a few of them. Earplugs are free at the door for anyone who wants them. Expect lots of questions and a short mingling hour with the presenter afterward."
+    },
+    {
+      "id": "science-bay-mud-lab",
+      "category": "science",
+      "title": "Bay mud lab: sieve, sort, and squint at the tiny things",
+      "host": "Baylands Learning Lab",
+      "start": "2026-12-20T11:00",
+      "duration_min": 150,
+      "venue": "Marsh education center, Crissy Field",
+      "area": "presidio",
+      "price_usd": 5,
+      "group_size": "about 24",
+      "first_timer_friendly": true,
+      "tags": [
+        "science",
+        "hands-on",
+        "outdoor"
+      ],
+      "summary": "Scoop up bay mud, sieve it, and find out which worms, snails, and shrimp-like critters call it home.",
+      "details": "You collect a sample at the edge of the marsh, then take it to a table of microscopes and field guides to identify what you found. A scientist explains why these small animals feed the shorebirds that visit each winter. Boots or old shoes are a good idea. The five dollar fee covers sieves, microscopes, and hot cocoa."
+    },
+    {
+      "id": "science-kitchen-chemistry-sourdough",
+      "category": "science",
+      "title": "Kitchen chemistry: why sourdough rises",
+      "host": "Mission Science Kitchen",
+      "start": "2026-12-10T18:30",
+      "duration_min": 120,
+      "venue": "Test kitchen, Valencia Street",
+      "area": "mission",
+      "price_usd": 20,
+      "group_size": "about 14",
+      "first_timer_friendly": true,
+      "tags": [
+        "science",
+        "tasting",
+        "hands-on"
+      ],
+      "summary": "Watch yeast and bacteria do their work in jars and in the oven, then taste three loaves that were made three different ways.",
+      "details": "A food chemist walks through fermentation using clear jars, simple pH strips, and a thermometer. You build a tiny starter to take home and learn how temperature changes the flavor. The class ends with a tasting of three loaves and some butter. Everyone leaves with a feeding schedule on a card."
+    },
+    {
+      "id": "science-planetarium-evening",
+      "category": "science",
+      "title": "Planetarium evening for curious grown-ups",
+      "host": "Park Planetarium Society",
+      "start": "2026-12-17T19:00",
+      "duration_min": 75,
+      "venue": "Planetarium dome, Music Concourse",
+      "area": "ggpark",
+      "price_usd": 15,
+      "group_size": "about 100",
+      "first_timer_friendly": true,
+      "tags": [
+        "science",
+        "quiet",
+        "live"
+      ],
+      "summary": "Lean back under the dome for a live tour of the winter sky, narrated by an astronomer who takes questions mid-show.",
+      "details": "The show begins with tonight's sky as it looks outside, then flies off to nebulae and galaxies. The astronomer pauses whenever someone has a question, and nothing is too basic. Seats recline, the room is dim, and the show is calm. Doors close at start time, so arrive a few minutes early."
+    },
+    {
+      "id": "culture-dongzhi-tangyuan-gathering",
+      "category": "culture",
+      "title": "Dongzhi winter solstice: roll and cook tangyuan",
+      "host": "Chinatown Family Association",
+      "start": "2026-12-19T15:00",
+      "duration_min": 120,
+      "venue": "Association hall, Stockton Street",
+      "area": "chinatown",
+      "price_usd": 10,
+      "group_size": "about 40",
+      "first_timer_friendly": true,
+      "tags": [
+        "social",
+        "hands-on",
+        "tasting"
+      ],
+      "summary": "Roll sticky rice dumplings with grandmothers and neighbors to mark the longest night of the year.",
+      "details": "Dongzhi is a family holiday, and this gathering invites newcomers to sit at a long table and learn how to roll the sweet dumplings in black sesame or peanut. Volunteers explain the stories behind the dish and cook each batch in a ginger syrup. You eat what you make. The room is warm, loud, and welcoming, and no cooking experience is required."
+    },
+    {
+      "id": "culture-las-posadas-procession",
+      "category": "culture",
+      "title": "Las Posadas: a candlelit procession and cocoa",
+      "host": "Mission Posada Committee",
+      "start": "2026-12-13T17:30",
+      "duration_min": 120,
+      "venue": "Starts at the church steps, Mission Street",
+      "area": "mission",
+      "price_usd": 0,
+      "group_size": "about 120",
+      "first_timer_friendly": true,
+      "tags": [
+        "social",
+        "walk",
+        "music"
+      ],
+      "summary": "Walk the neighborhood in a lantern procession with singers, then warm up with cocoa and pan dulce.",
+      "details": "Las Posadas re-enacts a search for shelter, with songs sung at a few doors along the way. Song sheets in Spanish and English are handed out, and kids lead some of the verses. The walk is about a mile on flat sidewalks. It ends in a courtyard with hot chocolate, tamales, and a pinata for the children. Everyone is welcome to join in."
+    },
+    {
+      "id": "culture-japanese-tea-first-sitting",
+      "category": "culture",
+      "title": "Japanese tea ceremony: your first sitting",
+      "host": "Japantown Tea Circle",
+      "start": "2026-12-12T14:00",
+      "duration_min": 90,
+      "venue": "Tatami room, Post Street",
+      "area": "japantown",
+      "price_usd": 35,
+      "group_size": "about 8",
+      "first_timer_friendly": true,
+      "tags": [
+        "quiet",
+        "tasting",
+        "hands-on"
+      ],
+      "summary": "Kneel at a low table, whisk a bowl of matcha, and learn the small bows that make the ritual feel like a conversation.",
+      "details": "A tea teacher explains each movement, from folding the cloth to turning the bowl before sipping. You make and drink a bowl, eat a seasonal sweet, and ask whatever you like. Socks are required and cushions are provided for anyone whose knees complain. The pace is slow on purpose."
+    },
+    {
+      "id": "culture-chinatown-temple-alley-tour",
+      "category": "culture",
+      "title": "Temple stairs and alleys: a Chinatown walking tour",
+      "host": "Old Chinatown Walking Club",
+      "start": "2026-12-20T11:00",
+      "duration_min": 120,
+      "venue": "Gate at Grant Avenue and Bush Street",
+      "area": "chinatown",
+      "price_usd": 25,
+      "group_size": "about 15",
+      "first_timer_friendly": true,
+      "tags": [
+        "history",
+        "walk",
+        "tasting"
+      ],
+      "summary": "Climb to a hidden rooftop temple, peek into old family association halls, and pause for a fortune cookie fresh from the machine.",
+      "details": "The guide grew up in the neighborhood and tells the stories behind the alleys, the murals, and the narrow stairs. You learn how the district rebuilt after the earthquake and what the association halls still do for their members. The route has a few steep sections and a stop at a bakery. Your ticket includes a snack."
+    },
+    {
+      "id": "culture-language-tables-night",
+      "category": "culture",
+      "title": "Language tables: Tagalog, Russian, Portuguese, Amharic",
+      "host": "Outer Sunset Language Swap",
+      "start": "2026-12-16T18:30",
+      "duration_min": 120,
+      "venue": "Cafe and bakery, Irving Street",
+      "area": "sunset",
+      "price_usd": 0,
+      "group_size": "about 35",
+      "first_timer_friendly": true,
+      "tags": [
+        "social",
+        "meetup"
+      ],
+      "summary": "Sit at a table for the language you want to try or the one you already speak, and chat in short rounds.",
+      "details": "Each table has a host who speaks the language and a few conversation cards for beginners. Every twenty minutes the bell rings and you can move to a new language or stay put. You do not need to know anything to sit at a table, and heritage speakers are especially welcome. The cafe sells drinks and pastries."
+    },
+    {
+      "id": "culture-museum-textile-family-day",
+      "category": "culture",
+      "title": "Museum family day: textiles of the world",
+      "host": "Folk Textile Museum",
+      "start": "2026-12-19T11:00",
+      "duration_min": 240,
+      "venue": "Museum galleries and studio, Howard Street",
+      "area": "soma",
+      "price_usd": 8,
+      "group_size": "about 90",
+      "first_timer_friendly": true,
+      "tags": [
+        "family",
+        "creative",
+        "hands-on"
+      ],
+      "summary": "Weave on a tiny loom, try on a collection of traditional garments, and follow a scavenger hunt through the galleries.",
+      "details": "The museum opens its studio for a whole afternoon of activities. Kids and adults weave together, try block printing, and listen to a short story hour. Tickets cost eight dollars for adults and children under twelve get in free. The galleries are step-free and a quiet corner is set aside for breaks."
+    },
+    {
+      "id": "culture-ethiopian-coffee-ceremony",
+      "category": "culture",
+      "title": "Ethiopian coffee ceremony and storytelling",
+      "host": "Telegraph Avenue Storytellers",
+      "start": "2026-12-13T15:00",
+      "duration_min": 120,
+      "venue": "Cafe and gallery, Telegraph Avenue",
+      "area": "oakland",
+      "price_usd": 15,
+      "group_size": "about 20",
+      "first_timer_friendly": true,
+      "tags": [
+        "coffee",
+        "social",
+        "tasting"
+      ],
+      "summary": "Watch green beans roasted over coals, ground by hand, and poured three times, with stories shared between rounds.",
+      "details": "A host walks the room through each step of the ceremony, from the incense to the first small cup. Between rounds, guests share stories about gatherings and family. Snacks of popcorn and injera are served along with the coffee. The room is cozy, and everyone sits on cushions or low stools."
+    },
+    {
+      "id": "culture-castro-stories-walk",
+      "category": "culture",
+      "title": "Castro stories walk: the neighborhood's organizers and artists",
+      "host": "Castro Storytellers Walk",
+      "start": "2026-12-10T17:30",
+      "duration_min": 90,
+      "venue": "Corner of Castro and Market Streets",
+      "area": "castro",
+      "price_usd": 0,
+      "group_size": "about 25",
+      "first_timer_friendly": true,
+      "tags": [
+        "history",
+        "walk",
+        "social"
+      ],
+      "summary": "Stroll the blocks with a longtime resident who tells how the neighborhood became what it is.",
+      "details": "The walk visits storefronts, murals, and corner spots with stories about organizers, local artists, and ordinary neighbors. It is pay-what-you-like with a donation jar at the end. The route is flat and takes about an hour and a half. Stops include a bakery for anyone who wants a snack."
+    },
+    {
+      "id": "nightlife-midnight-noodle-crawl",
+      "category": "nightlife",
+      "title": "Midnight noodle crawl: three bowls after ten",
+      "host": "Late Bites Social",
+      "start": "2026-12-11T22:00",
+      "duration_min": 150,
+      "venue": "Meet outside the corner noodle shop, Clement Street",
+      "area": "richmond",
+      "price_usd": 25,
+      "group_size": "about 12",
+      "first_timer_friendly": true,
+      "tags": [
+        "tasting",
+        "walk",
+        "night",
+        "social"
+      ],
+      "summary": "Three late-night spots, three small bowls of noodles, and a group of strangers who all stayed up for ramen.",
+      "details": "The guide books each stop in advance so nobody waits. You try a hand-pulled noodle soup, a spicy peanut bowl, and something brothy and herbal. Ticket price covers all three bowls. The walk between stops is about five minutes each. Vegetarian bowls are available if you tell the host."
+    },
+    {
+      "id": "nightlife-listening-bar-hifi",
+      "category": "nightlife",
+      "title": "Listening bar night: records on a hi-fi, no talking over the music",
+      "host": "Hayes Valley Listening Room",
+      "start": "2026-12-17T20:00",
+      "duration_min": 180,
+      "venue": "Listening bar, Hayes Street",
+      "area": "hayes",
+      "price_usd": 0,
+      "group_size": "about 35",
+      "first_timer_friendly": true,
+      "tags": [
+        "music",
+        "quiet",
+        "night"
+      ],
+      "summary": "Settle into a leather chair with a drink and hear whole sides of records on a tuned hi-fi system.",
+      "details": "A different guest picks the records each night. The rule is simple: no talking during the music, whispered chats are fine in between. Plenty of people come alone with a book or a notebook. There is no cover, though a drink or two is expected. The bar serves non-alcoholic cocktails too."
+    },
+    {
+      "id": "nightlife-silent-disco-three-channels",
+      "category": "nightlife",
+      "title": "Silent disco: three channels, one dance floor",
+      "host": "Wireless Wednesday Collective",
+      "start": "2026-12-18T20:30",
+      "duration_min": 180,
+      "venue": "Warehouse hall, Pier 26",
+      "area": "embarcadero",
+      "price_usd": 20,
+      "group_size": "about 150",
+      "first_timer_friendly": true,
+      "tags": [
+        "music",
+        "night",
+        "physical",
+        "social"
+      ],
+      "summary": "Put on a glowing headset, pick from three DJ channels, and dance with a room full of people moving to different songs.",
+      "details": "Switch channels whenever you like, and watch the headsets glow in each channel's color. The hall is quiet if you take them off. Water is free and drinks are sold at a small bar. Dancing skills are optional, and there is a chill corner with cushions."
+    },
+    {
+      "id": "nightlife-dogpatch-winter-night-market",
+      "category": "nightlife",
+      "title": "Dogpatch winter night market: lanterns, skewers, and vintage stalls",
+      "host": "Dogpatch Night Market",
+      "start": "2026-12-12T17:00",
+      "duration_min": 240,
+      "venue": "Warehouse lot, Third Street",
+      "area": "dogpatch",
+      "price_usd": 0,
+      "group_size": "about 300",
+      "first_timer_friendly": true,
+      "tags": [
+        "night",
+        "tasting",
+        "social"
+      ],
+      "summary": "Wander a warehouse lot of string lights with grilled skewers, hot buns, secondhand finds, and a little live music.",
+      "details": "More than forty stalls sell food, plants, vintage jackets, and handmade candles. Most food is under ten dollars and many vendors offer small tasting portions. Heaters are set up around the seating area. Entry is free and the market stays open late."
+    },
+    {
+      "id": "nightlife-roller-disco-night",
+      "category": "nightlife",
+      "title": "Roller disco night with loaner skates",
+      "host": "Fillmore Roller Collective",
+      "start": "2026-12-11T20:00",
+      "duration_min": 150,
+      "venue": "Skate rink, Fillmore Street",
+      "area": "westernaddition",
+      "price_usd": 15,
+      "group_size": "about 80",
+      "first_timer_friendly": true,
+      "tags": [
+        "music",
+        "night",
+        "physical"
+      ],
+      "summary": "Glide around a disco floor on rented skates while a DJ spins disco, funk, and soul.",
+      "details": "The ticket includes skate rental and a short beginner lesson at the start. Helmets are available for anyone who wants one, and a special slow lane keeps the beginners safe. Costumes are encouraged but never required. Snacks and drinks are sold at the rink."
+    },
+    {
+      "id": "nightlife-oakland-rooftop-session",
+      "category": "nightlife",
+      "title": "Rooftop session with heaters and blankets",
+      "host": "Uptown Rooftop Sessions",
+      "start": "2026-12-19T20:00",
+      "duration_min": 180,
+      "venue": "Rooftop deck, Telegraph Avenue",
+      "area": "oakland",
+      "price_usd": 10,
+      "group_size": "about 60",
+      "first_timer_friendly": true,
+      "tags": [
+        "music",
+        "night",
+        "social"
+      ],
+      "summary": "Sit under the skyline with a blanket, a hot drink, and a DJ playing mellow records until late.",
+      "details": "The rooftop has heaters, blankets, and a sheltered corner for anyone who gets cold. The set starts slow and builds as the night goes on. Hot cider and cocoa are sold alongside the usual drinks. Tickets are limited so the deck never feels crowded."
+    },
+    {
+      "id": "nightlife-after-hours-bookstore",
+      "category": "nightlife",
+      "title": "After-hours bookstore: read until midnight",
+      "host": "Columbus Corner Books",
+      "start": "2026-12-12T22:00",
+      "duration_min": 120,
+      "venue": "Bookstore reading room, Columbus Avenue",
+      "area": "northbeach",
+      "price_usd": 0,
+      "group_size": "about 30",
+      "first_timer_friendly": true,
+      "tags": [
+        "quiet",
+        "night",
+        "social"
+      ],
+      "summary": "The shelves stay open late for a quiet hour of reading, browsing, and tea with other night owls.",
+      "details": "Pick a book, find a chair, and read. Between chapters there is an optional chat table with free tea and cookies. The shop plays soft music and the lights stay low. No purchase is required, and the staff are happy to recommend something if you are not sure where to start."
+    },
+    {
+      "id": "nightlife-pub-trivia-strangers",
+      "category": "nightlife",
+      "title": "Pub trivia night, teams of strangers",
+      "host": "Outer Sunset Trivia League",
+      "start": "2026-12-09T19:30",
+      "duration_min": 120,
+      "venue": "Neighborhood bar, Judah Street",
+      "area": "sunset",
+      "price_usd": 0,
+      "group_size": "about 50",
+      "first_timer_friendly": true,
+      "tags": [
+        "games",
+        "social",
+        "night"
+      ],
+      "summary": "Get matched to a team of strangers and compete across six rounds of trivia, from food to maps to bad movies.",
+      "details": "The host assigns teams at the door so newcomers are never left out. Questions are mixed so nobody needs to know everything. The winning team gets a small prize and bragging rights. The bar serves food and non-alcoholic drinks."
+    },
+    {
+      "id": "water-shoreline-lake-kayak",
+      "category": "water",
+      "title": "Kayak the lake: first-time paddle at Shoreline",
+      "host": "Shoreline Paddle Club",
+      "start": "2026-12-12T10:00",
+      "duration_min": 120,
+      "venue": "Boathouse dock, Shoreline Lake",
+      "area": "mountainview",
+      "price_usd": 35,
+      "group_size": "about 16",
+      "first_timer_friendly": true,
+      "tags": [
+        "outdoor",
+        "physical",
+        "hands-on"
+      ],
+      "summary": "Learn to paddle a kayak on a calm lake with an instructor, then explore the shoreline and look for ducks.",
+      "details": "The lake is sheltered and shallow, which makes it a gentle place to try kayaking for the first time. You start with a short lesson on dry land, then paddle with the group. Life jackets and paddles are included. Wear layers that can get wet and shoes you do not mind soaking."
+    },
+    {
+      "id": "water-berkeley-sailing-taster",
+      "category": "water",
+      "title": "Sailing taster: your first hour on a small keelboat",
+      "host": "Berkeley Marina Sailing School",
+      "start": "2026-12-13T11:00",
+      "duration_min": 150,
+      "venue": "Guest dock, Berkeley Marina",
+      "area": "berkeley",
+      "price_usd": 85,
+      "group_size": "about 6",
+      "first_timer_friendly": true,
+      "tags": [
+        "outdoor",
+        "physical",
+        "hands-on"
+      ],
+      "summary": "Step aboard a small sailboat, take the tiller, and feel the wind do the work.",
+      "details": "A friendly instructor covers the basics: how a sail catches wind, how to steer, and how to tack. You each take a turn at the tiller and the sheets. Group sizes are tiny so everyone gets real time. Dress warm and wear shoes with non-marking soles. Water and a light snack are provided."
+    },
+    {
+      "id": "water-crissy-open-water-swim",
+      "category": "water",
+      "title": "Open-water swim group at Crissy Field",
+      "host": "Crissy Dolphins Swim Group",
+      "start": "2026-12-20T08:00",
+      "duration_min": 90,
+      "venue": "Beach near the Warming Hut, Crissy Field",
+      "area": "presidio",
+      "price_usd": 0,
+      "group_size": "about 25",
+      "first_timer_friendly": true,
+      "tags": [
+        "physical",
+        "outdoor",
+        "social"
+      ],
+      "summary": "Swim a short loop in the bay alongside a buddy and a safety kayaker, with a hot drink waiting on the sand afterward.",
+      "details": "Wetsuits are strongly recommended in December and the group has advice for beginners. The swimming loop is short and close to shore, and a safety paddler follows along. You will pair up with a buddy at the start. The water is cold, and nobody minds if you wade and watch the first time."
+    },
+    {
+      "id": "water-aquatic-park-sup-lesson",
+      "category": "water",
+      "title": "Stand-up paddle lesson in the sheltered cove",
+      "host": "Aquatic Park Paddle Collective",
+      "start": "2026-12-19T10:00",
+      "duration_min": 120,
+      "venue": "Beach steps, Aquatic Park",
+      "area": "northbeach",
+      "price_usd": 40,
+      "group_size": "about 12",
+      "first_timer_friendly": true,
+      "tags": [
+        "outdoor",
+        "physical",
+        "hands-on"
+      ],
+      "summary": "Kneel, stand, and wobble your way around a calm cove with an instructor close by.",
+      "details": "The cove is protected from waves, which makes it a good place to practice. You start by kneeling on the board and stand up when you feel ready. Falling in is part of the lesson, so bring a towel and a change of clothes. Boards, paddles, and wetsuits are included."
+    },
+    {
+      "id": "water-creek-rowing-intro",
+      "category": "water",
+      "title": "Rowing intro: a four-person boat at dawn",
+      "host": "Mission Creek Rowing Club",
+      "start": "2026-12-08T07:00",
+      "duration_min": 90,
+      "venue": "Boathouse, Terry Francois Boulevard",
+      "area": "dogpatch",
+      "price_usd": 25,
+      "group_size": "about 12",
+      "first_timer_friendly": true,
+      "tags": [
+        "physical",
+        "outdoor",
+        "social"
+      ],
+      "summary": "Learn to row in sync with three other people while the city wakes up across the water.",
+      "details": "A coach teaches the stroke on rowing machines first, then moves to the water in a stable four-person boat. The group practices pulling together and the coach calls the rhythm. No previous rowing experience is needed. The morning is chilly, so bring layers and gloves."
+    },
+    {
+      "id": "water-angel-island-tide-pool-boat",
+      "category": "water",
+      "title": "Boat to the tide pools: Angel Island coves",
+      "host": "Tiburon Ferry Explorers",
+      "start": "2026-12-20T09:30",
+      "duration_min": 240,
+      "venue": "Ferry dock, Tiburon",
+      "area": "marin",
+      "price_usd": 60,
+      "group_size": "about 20",
+      "first_timer_friendly": true,
+      "tags": [
+        "outdoor",
+        "science",
+        "walk"
+      ],
+      "summary": "Take a small boat across the bay and explore tide pools in a cove that most people never reach.",
+      "details": "A naturalist leads the group along the rocks and points out sea stars, anemones, and tiny crabs. The tide is timed for the best viewing. The boat ride is about twenty minutes each way. Wear waterproof shoes and bring a snack, because the cove has no shops. The ticket includes the ferry fare."
+    },
+    {
+      "id": "water-lake-merritt-dragon-boat",
+      "category": "water",
+      "title": "Dragon boat paddling: free taster",
+      "host": "Lake Merritt Dragon Boat Team",
+      "start": "2026-12-13T09:00",
+      "duration_min": 120,
+      "venue": "Boathouse dock, Lake Merritt",
+      "area": "oakland",
+      "price_usd": 0,
+      "group_size": "about 30",
+      "first_timer_friendly": true,
+      "tags": [
+        "physical",
+        "outdoor",
+        "social"
+      ],
+      "summary": "Sit in a twenty-person dragon boat and paddle in time to a drummer at the front.",
+      "details": "The team runs a free taster for newcomers every few months. A coach covers the basics on land, then everyone hops in the boat. The drummer sets the pace and the steersperson keeps the boat straight. Paddles and life jackets are provided, and there is no experience required."
+    },
+    {
+      "id": "water-lake-merced-paddle",
+      "category": "water",
+      "title": "Lake Merced group paddle for beginners",
+      "host": "Merced Boathouse",
+      "start": "2026-12-17T10:00",
+      "duration_min": 120,
+      "venue": "Boathouse, Harding Road",
+      "area": "sunset",
+      "price_usd": 25,
+      "group_size": "about 14",
+      "first_timer_friendly": true,
+      "tags": [
+        "outdoor",
+        "physical",
+        "social"
+      ],
+      "summary": "Rent a kayak or canoe and paddle gently around the lake with a small group.",
+      "details": "The group paddles slowly along the shoreline looking for herons and cormorants. A guide stays at the back for anyone who needs help. Rental and a short orientation are included in the price. Warm layers are a good idea because the lake can feel cold in the morning."
+    },
+    {
+      "id": "animals-shelter-dog-walk-morning",
+      "category": "animals",
+      "title": "Shelter morning: walk the dogs, socialize the cats",
+      "host": "Dogpatch Animal Friends",
+      "start": "2026-12-12T09:30",
+      "duration_min": 150,
+      "venue": "Animal shelter lobby, Illinois Street",
+      "area": "dogpatch",
+      "price_usd": 0,
+      "group_size": "about 20",
+      "first_timer_friendly": true,
+      "tags": [
+        "volunteer",
+        "social",
+        "outdoor"
+      ],
+      "summary": "Spend a morning walking shelter dogs and sitting with shy cats, no experience needed.",
+      "details": "A volunteer coordinator gives a short orientation, matches you with a calm dog or a cat room, and stays nearby. You are asked to commit just this one morning. The shelter provides leashes, treats, and gloves. Wear closed-toe shoes. If you love animals but cannot adopt, this is a good way to help."
+    },
+    {
+      "id": "animals-goat-farm-morning",
+      "category": "animals",
+      "title": "Goat and chicken farm morning",
+      "host": "Hillside Goat Farm",
+      "start": "2026-12-13T10:00",
+      "duration_min": 150,
+      "venue": "Farm gate, Linda Mar Boulevard",
+      "area": "pacifica",
+      "price_usd": 25,
+      "group_size": "about 15",
+      "first_timer_friendly": true,
+      "tags": [
+        "family",
+        "outdoor",
+        "hands-on"
+      ],
+      "summary": "Feed goats, collect eggs, and brush a very patient donkey at a small hillside farm.",
+      "details": "The farmer walks you through the morning chores and lets you take part: scooping feed, collecting eggs, and brushing the animals. Kids are welcome. Boots are recommended because the ground can be muddy. Tea and fresh eggs on toast are served at the end."
+    },
+    {
+      "id": "animals-shorebird-mudflat-walk",
+      "category": "animals",
+      "title": "Winter shorebird walk on the mudflats",
+      "host": "Baylands Birders",
+      "start": "2026-12-14T08:30",
+      "duration_min": 120,
+      "venue": "Marsh parking lot, Arrowhead Marsh",
+      "area": "oakland",
+      "price_usd": 0,
+      "group_size": "about 15",
+      "first_timer_friendly": true,
+      "tags": [
+        "science",
+        "walk",
+        "outdoor"
+      ],
+      "summary": "Walk the shoreline at high tide to see thousands of sandpipers and avocets packed onto small islands.",
+      "details": "A guide sets up spotting scopes so you can see the birds' colors and bills up close. The timing matters because high tide pushes the birds together. Loaner binoculars are available. The path is flat and paved, and the group moves slowly. Bring a warm hat."
+    },
+    {
+      "id": "animals-sunday-dog-hill-social",
+      "category": "animals",
+      "title": "Sunday dog hill social: bring a dog or borrow the vibe",
+      "host": "Bernal Dog Neighbors",
+      "start": "2026-12-20T10:00",
+      "duration_min": 90,
+      "venue": "Dog meadow at the base of the hill, Bernal Heights Park",
+      "area": "bernal",
+      "price_usd": 0,
+      "group_size": "drop-in, around 40",
+      "first_timer_friendly": true,
+      "tags": [
+        "social",
+        "outdoor",
+        "coffee"
+      ],
+      "summary": "Chat with neighbors while the dogs run in the meadow, with a thermos of coffee and a bin of spare balls.",
+      "details": "The meetup is an easy, regular Sunday ritual. Dogs of all sizes are welcome with their owners, and so are people who just want to say hello to a friendly pup. A volunteer brings coffee and a few treats. Please keep dogs on leash when you arrive and leave."
+    },
+    {
+      "id": "animals-aquarium-behind-the-scenes",
+      "category": "animals",
+      "title": "Aquarium behind the scenes: feed the rays and meet the jellies",
+      "host": "Waterfront Aquarium Education",
+      "start": "2026-12-18T18:00",
+      "duration_min": 120,
+      "venue": "Service entrance, Pier 33",
+      "area": "embarcadero",
+      "price_usd": 65,
+      "group_size": "about 12",
+      "first_timer_friendly": true,
+      "tags": [
+        "science",
+        "hands-on",
+        "night"
+      ],
+      "summary": "Go past the glass to see where the fish are fed, the jellies are grown, and the water is cleaned.",
+      "details": "An aquarist leads you through the back rooms and shows how the exhibits are kept running. You help prepare a meal for the rays and watch them feed. The tour involves some stairs and wet floors, so wear shoes with grip. Photos are allowed, and questions are encouraged."
+    },
+    {
+      "id": "animals-winter-beehive-intro",
+      "category": "animals",
+      "title": "Beekeeping intro: what bees do in winter",
+      "host": "Richmond Bee Garden",
+      "start": "2026-12-12T13:00",
+      "duration_min": 120,
+      "venue": "Community garden gate, Geary Boulevard",
+      "area": "richmond",
+      "price_usd": 35,
+      "group_size": "about 12",
+      "first_timer_friendly": true,
+      "tags": [
+        "hands-on",
+        "outdoor",
+        "science"
+      ],
+      "summary": "Learn what a hive does in December, see the cluster of winter bees, and taste local honey.",
+      "details": "A beekeeper explains the yearly cycle and why a hive is mostly quiet in winter. You see the outside of an active hive from a safe distance and handle empty frames. A protective veil is provided. You taste three kinds of honey at the end."
+    },
+    {
+      "id": "animals-wildlife-rescue-open-house",
+      "category": "animals",
+      "title": "Wildlife rescue open house: meet the owls and hawks",
+      "host": "Marin Wildlife Rescue",
+      "start": "2026-12-19T11:00",
+      "duration_min": 120,
+      "venue": "Rescue center, Miller Creek Road",
+      "area": "marin",
+      "price_usd": 10,
+      "group_size": "about 60",
+      "first_timer_friendly": true,
+      "tags": [
+        "family",
+        "science",
+        "outdoor"
+      ],
+      "summary": "Meet the resident owls, hawks, and a one-winged eagle, and learn how rescued wild animals are cared for.",
+      "details": "Staff and volunteers lead short talks beside the outdoor enclosures. You can ask about each animal's story and how it arrived. A small gift shop supports the center. The entry fee goes toward food and medicine. Paths are accessible and benches are scattered along the way."
+    },
+    {
+      "id": "animals-kitten-lounge-hour",
+      "category": "animals",
+      "title": "Kitten lounge hour",
+      "host": "Castro Cat Lounge",
+      "start": "2026-12-14T18:00",
+      "duration_min": 60,
+      "venue": "Cat lounge, Market Street",
+      "area": "castro",
+      "price_usd": 12,
+      "group_size": "about 10",
+      "first_timer_friendly": true,
+      "tags": [
+        "social",
+        "quiet",
+        "wellness"
+      ],
+      "summary": "Sit on a cushion with a roomful of playful kittens, tea in hand.",
+      "details": "A small group at a time share the lounge with adoptable kittens. Staff explain how to pick them up and what to watch for. Tea and cookies are included. If you fall in love, the staff will gladly tell you about adoption."
+    },
+    {
+      "id": "outdoors-corona-heights-stairways",
+      "category": "outdoors",
+      "title": "Secret stairways walk: Corona Heights and beyond",
+      "host": "Stairway Seekers",
+      "start": "2026-12-20T10:00",
+      "duration_min": 150,
+      "venue": "Corner of Roosevelt Way and Museum Way",
+      "area": "castro",
+      "price_usd": 0,
+      "group_size": "about 20",
+      "first_timer_friendly": true,
+      "tags": [
+        "outdoor",
+        "walk",
+        "social"
+      ],
+      "summary": "Follow hidden staircases and garden paths up and down a neighborhood of hills, with views at the top of each.",
+      "details": "The guide knows the little paths between streets that most residents never use. The walk covers three miles with some climbs, and there are breaks at viewpoints. Bring water. The group stops for coffee at the end."
+    },
+    {
+      "id": "outdoors-tule-elk-walk",
+      "category": "outdoors",
+      "title": "Tule elk meadow walk at the headlands",
+      "host": "Point Reyes Day Hikers",
+      "start": "2026-12-19T09:00",
+      "duration_min": 300,
+      "venue": "Trailhead lot, Pierce Point Road",
+      "area": "marin",
+      "price_usd": 20,
+      "group_size": "about 14",
+      "first_timer_friendly": true,
+      "tags": [
+        "outdoor",
+        "walk",
+        "science"
+      ],
+      "summary": "Hike a coastal meadow where wild tule elk graze, with a naturalist who knows their habits.",
+      "details": "The route is about five miles and mostly flat. The naturalist explains how elk herds move through winter and how to watch them from a respectful distance. Carpool seats are available from a meeting point in San Rafael. Bring lunch, water, and a warm jacket."
+    },
+    {
+      "id": "outdoors-stow-lake-loop",
+      "category": "outdoors",
+      "title": "Golden Gate Park easy loop: Stow Lake to the waterfall",
+      "host": "Park Strollers",
+      "start": "2026-12-16T11:00",
+      "duration_min": 120,
+      "venue": "Boathouse path, Stow Lake",
+      "area": "ggpark",
+      "price_usd": 0,
+      "group_size": "about 20",
+      "first_timer_friendly": true,
+      "tags": [
+        "outdoor",
+        "walk",
+        "social"
+      ],
+      "summary": "A gentle loop around the lake and up to a hidden waterfall, with plenty of stops for pictures and coffee.",
+      "details": "This is a relaxed walk for anyone who wants company in the park. The route is paved or packed dirt and takes about two hours. There is a short coffee stop at the boathouse. Strollers and slower walkers are welcome."
+    },
+    {
+      "id": "wellness-laughter-yoga-dolores",
+      "category": "wellness",
+      "title": "Laughter yoga in the park",
+      "host": "Dolores Laughter Club",
+      "start": "2026-12-13T10:00",
+      "duration_min": 60,
+      "venue": "Grass near the playground, Dolores Park",
+      "area": "mission",
+      "price_usd": 0,
+      "group_size": "about 25",
+      "first_timer_friendly": true,
+      "tags": [
+        "wellness",
+        "social",
+        "outdoor"
+      ],
+      "summary": "Clap, breathe, and laugh on purpose with a group until the laughs turn real.",
+      "details": "A laughter coach leads simple exercises that look silly at first and end with real giggles. Nothing is required except showing up. Wear comfortable clothes and bring a water bottle. The club meets on the grass whatever the weather, unless it is pouring."
+    },
+    {
+      "id": "wellness-wood-fired-sauna-evening",
+      "category": "wellness",
+      "title": "Wood-fired sauna evening",
+      "host": "Berkeley Sauna Collective",
+      "start": "2026-12-18T18:30",
+      "duration_min": 120,
+      "venue": "Backyard sauna, Shattuck Avenue",
+      "area": "berkeley",
+      "price_usd": 30,
+      "group_size": "about 10",
+      "first_timer_friendly": true,
+      "tags": [
+        "wellness",
+        "quiet",
+        "social"
+      ],
+      "summary": "Sweat in a wood-fired cedar sauna, cool off outside, and finish with tea around a fire pit.",
+      "details": "The host explains the cycle of heat, cooling, and rest, and everyone goes at their own pace. Swimsuits are required, and towels and robes are provided. The fire pit and tea table are open throughout. Please skip alcohol and bring plenty of water."
+    },
+    {
+      "id": "wellness-lunch-break-stretch",
+      "category": "wellness",
+      "title": "Lunchtime stretch and breathing for desk workers",
+      "host": "Financial District Stretch Club",
+      "start": "2026-12-09T12:15",
+      "duration_min": 45,
+      "venue": "Plaza steps, Montgomery Street",
+      "area": "fidi",
+      "price_usd": 0,
+      "group_size": "about 30",
+      "first_timer_friendly": true,
+      "tags": [
+        "wellness",
+        "quiet",
+        "physical"
+      ],
+      "summary": "Forty-five minutes of gentle stretching and slow breathing for people who have been sitting all morning.",
+      "details": "No mat or change of clothes is needed, and the stretches work in work clothes. The teacher focuses on shoulders, hips, and wrists. If it rains, the session moves to the lobby. Bring a coworker or come alone."
+    },
+    {
+      "id": "learning-intro-to-braille",
+      "category": "learning",
+      "title": "Intro to Braille: read your name with your fingertips",
+      "host": "Western Addition Braille Group",
+      "start": "2026-12-16T18:30",
+      "duration_min": 90,
+      "venue": "Library community room, Divisadero Street",
+      "area": "westernaddition",
+      "price_usd": 0,
+      "group_size": "about 15",
+      "first_timer_friendly": true,
+      "tags": [
+        "hands-on",
+        "quiet",
+        "workshop"
+      ],
+      "summary": "Learn the Braille alphabet and write your own name with a stylus and slate.",
+      "details": "A Braille teacher shows how the six-dot cell works and leads simple reading practice. You leave with a card that has your name and the alphabet to keep. The session is calm and the pace is slow. Sighted and blind participants are both welcome."
+    },
+    {
+      "id": "learning-freelancer-money-evening",
+      "category": "learning",
+      "title": "Money for freelancers: a no-jargon evening",
+      "host": "Civic Center Money Circle",
+      "start": "2026-12-15T18:30",
+      "duration_min": 90,
+      "venue": "Public library classroom, Larkin Street",
+      "area": "hayes",
+      "price_usd": 0,
+      "group_size": "about 25",
+      "first_timer_friendly": true,
+      "tags": [
+        "workshop",
+        "meetup"
+      ],
+      "summary": "Plain talk about taxes, saving, and pricing your work, with real examples and time for questions.",
+      "details": "A volunteer accountant explains quarterly taxes, retirement options, and how to set a rate. A short worksheet helps you plan next year's income. Questions are welcome throughout. There is no selling and no sign-up beyond your name at the door."
+    },
+    {
+      "id": "learning-how-maps-lie",
+      "category": "learning",
+      "title": "How maps lie: a map-making workshop",
+      "host": "Oakland Map Library",
+      "start": "2026-12-15T18:30",
+      "duration_min": 120,
+      "venue": "Map library reading room, Broadway",
+      "area": "oakland",
+      "price_usd": 10,
+      "group_size": "about 18",
+      "first_timer_friendly": true,
+      "tags": [
+        "history",
+        "workshop",
+        "creative"
+      ],
+      "summary": "Compare old survey maps with new ones, then draw a map of your own that tells one clear story.",
+      "details": "A cartographer shows how maps make choices about what to show and what to leave out. You draw your own map of a place you know well using pens and tracing paper. Everyone shares at the end. Materials are included."
+    },
+    {
+      "id": "community-bike-repair-morning",
+      "category": "community",
+      "title": "Free bike repair morning: fix your own",
+      "host": "Dogpatch Bike Co-op",
+      "start": "2026-12-19T10:00",
+      "duration_min": 180,
+      "venue": "Co-op workshop, Third Street",
+      "area": "dogpatch",
+      "price_usd": 0,
+      "group_size": "about 25",
+      "first_timer_friendly": true,
+      "tags": [
+        "hands-on",
+        "volunteer",
+        "social"
+      ],
+      "summary": "Bring a squeaky or flat bike and learn to fix it yourself with help from volunteer mechanics.",
+      "details": "Tools and parts are on hand, and mechanics teach rather than do the work for you. The most common fixes are tires, brakes, and chains. No bike? You can help refurbish donated bikes for people who need them. Drop in any time during the morning."
+    },
+    {
+      "id": "community-neighbor-skill-swap",
+      "category": "community",
+      "title": "Skill swap: teach one thing, learn one thing",
+      "host": "Western Addition Skill Swap",
+      "start": "2026-12-10T18:30",
+      "duration_min": 120,
+      "venue": "Community center, Fillmore Street",
+      "area": "westernaddition",
+      "price_usd": 0,
+      "group_size": "about 40",
+      "first_timer_friendly": true,
+      "tags": [
+        "social",
+        "meetup",
+        "hands-on"
+      ],
+      "summary": "Everyone teaches a ten-minute skill and learns a few from neighbors, from knitting to changing a tire.",
+      "details": "You sign up at the door and choose short sessions to join. Past skills have included braiding hair, fixing a zipper, and basic Spanish. There is no pressure to teach if you just want to learn. Snacks and tea are free."
+    },
+    {
+      "id": "community-holiday-cards-for-seniors",
+      "category": "community",
+      "title": "Write holiday cards for seniors",
+      "host": "North Beach Neighbors",
+      "start": "2026-12-07T17:30",
+      "duration_min": 90,
+      "venue": "Neighborhood center, Stockton Street",
+      "area": "northbeach",
+      "price_usd": 0,
+      "group_size": "about 30",
+      "first_timer_friendly": true,
+      "tags": [
+        "volunteer",
+        "creative",
+        "social"
+      ],
+      "summary": "Write warm, handmade holiday cards that will be delivered to seniors who live alone.",
+      "details": "Supplies, stickers, and sample messages are all provided. A volunteer coordinator explains who gets the cards and how they are delivered. You can write a few cards or a few dozen. Hot chocolate and cookies are provided."
+    },
+    {
+      "id": "stage-radio-play-foley",
+      "category": "stage",
+      "title": "Live radio play with a sound-effects table",
+      "host": "Hayes Valley Radio Theater",
+      "start": "2026-12-19T19:30",
+      "duration_min": 105,
+      "venue": "Small theater, Gough Street",
+      "area": "hayes",
+      "price_usd": 15,
+      "group_size": "about 60",
+      "first_timer_friendly": true,
+      "tags": [
+        "live",
+        "creative",
+        "music"
+      ],
+      "summary": "Watch actors perform a mystery as a live radio drama while a sound artist makes every footstep and slammed door by hand.",
+      "details": "The sound table is on stage, so you can see how each effect is made with coconut shells, gravel, and squeaky doors. The story is a short mystery with a twist. The show includes a short interval and a chance to try a few effects yourself. All seats have a good view."
+    },
+    {
+      "id": "stage-live-band-karaoke",
+      "category": "stage",
+      "title": "Live band karaoke: you sing, they play",
+      "host": "Sunset Karaoke Band",
+      "start": "2026-12-11T21:00",
+      "duration_min": 150,
+      "venue": "Bar with a stage, Irving Street",
+      "area": "sunset",
+      "price_usd": 10,
+      "group_size": "about 70",
+      "first_timer_friendly": true,
+      "tags": [
+        "music",
+        "live",
+        "night",
+        "social"
+      ],
+      "summary": "Pick a song from a big book, step up to the mic, and sing with a real band behind you.",
+      "details": "A house band knows hundreds of songs, and a host helps first-timers pick something in their range. Cheering is mandatory. Signing up is easy and you can sing in a group if you are nervous. The bar sells food and non-alcoholic drinks."
+    },
+    {
+      "id": "stage-family-holiday-matinee",
+      "category": "stage",
+      "title": "Community theater holiday matinee for all ages",
+      "host": "Richmond Players",
+      "start": "2026-12-20T14:00",
+      "duration_min": 90,
+      "venue": "Community theater, Clement Street",
+      "area": "richmond",
+      "price_usd": 15,
+      "group_size": "about 120",
+      "first_timer_friendly": true,
+      "tags": [
+        "family",
+        "live"
+      ],
+      "summary": "A cheerful holiday show with songs, silly villains, and a sing-along finale, put on by neighbors.",
+      "details": "The cast is local and the sets are homemade, which adds to the charm. The show runs about ninety minutes with a short interval. Children are welcome and there are booster seats for the smallest. A bake sale in the lobby supports the theater."
+    }
+  ]
+}
