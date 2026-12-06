@@ -50,7 +50,7 @@ LANES = (
 UNREADABLE = ("unreadable", "Unreadable (nothing legible, or nothing to judge)")
 LANE_KEYS = {key for key, _ in LANES} | {UNREADABLE[0]}
 DEFAULT_ROOTS = ("~/.claude/projects", "~/.codex/sessions", "~/.minds/accounts/*/projects")
-DEFAULT_URL = os.environ.get("MONOTHINKER_URL", "http://127.0.0.1:8084")
+DEFAULT_URL = os.environ.get("MONOTHINKER_URL", "http://127.0.0.1:8127")
 DIGEST_CHARS = 1500
 MAX_MESSAGES = 8
 
