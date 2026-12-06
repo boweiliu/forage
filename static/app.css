@@ -9,6 +9,7 @@
   background: var(--paper);
 }
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 html, body { margin: 0; height: 100%; overflow: hidden; }
 button { font: inherit; cursor: pointer; }
 button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid #f2c94c; outline-offset: 3px; }
@@ -46,6 +47,8 @@ svg { fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round
   opacity: 0; transition: opacity 150ms; pointer-events: none; overflow: hidden;
 }
 #card.show { opacity: 1; pointer-events: auto; }
+#card > * { flex-shrink: 0; }
+#card.giant { overflow-y: auto; justify-content: safe center; }
 #card .meta { font-size: calc(13px * var(--k, 1)); opacity: .92; font-weight: 600; }
 #card h1 { margin: 0; font-size: calc(22px * var(--k, 1)); line-height: 1.15; letter-spacing: -.01em; }
 #card .summary { margin: 0; font-size: calc(14.5px * var(--k, 1)); line-height: 1.45; opacity: .95; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: var(--lines, 3); overflow: hidden; }
@@ -97,6 +100,7 @@ header#top > * { pointer-events: auto; }
 .pill.icon { padding: 0; width: 38px; }
 .pill svg { width: 20px; height: 20px; }
 #going-count { font-variant-numeric: tabular-nums; }
+body[data-mode="list"] #going-btn { visibility: hidden; }
 
 /* One category's events, over that category's full-screen circle. */
 #list { position: absolute; inset: 0; z-index: 7; color: #fff; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 104px 0 40px; opacity: 0; transition: opacity 160ms; }

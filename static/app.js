@@ -126,6 +126,7 @@ function labelSpot(mode, circle) {
 }
 
 function placeBubbles() {
+  document.body.dataset.mode = ui.mode;
   for (const bubble of document.querySelectorAll(".bubble")) {
     const key = bubble.dataset.cat;
     const open = key === ui.openCat;
@@ -145,7 +146,8 @@ function placeBubbles() {
       label.style.transform = "translateY(-50%)";
     } else {
       label.style.top = `${geometry.d / 2}px`;
-      label.style.fontSize = `${Math.max(11, Math.min(17, geometry.d / 5.2))}px`;
+      const fit = (geometry.d * 0.8) / (0.6 * label.textContent.length);
+      label.style.fontSize = `${Math.max(10, Math.min(17, geometry.d / 5.2, fit))}px`;
       label.style.transform = "translateY(-50%)";
     }
     const empty = !data.events.some((event) => event.category === key && !isDone(event));
@@ -155,13 +157,14 @@ function placeBubbles() {
 
 // ---------- the open suggestion ----------
 
-const dateFormat = new Intl.DateTimeFormat(undefined, { weekday: "short", day: "numeric", month: "short" });
-const timeFormat = new Intl.DateTimeFormat(undefined, { hour: "numeric", minute: "2-digit" });
+const dateFormat = new Intl.DateTimeFormat("en-US", { weekday: "short", day: "numeric", month: "short" });
+const timeFormat = new Intl.DateTimeFormat("en-US", { hour: "numeric", minute: "2-digit" });
 
 function when(event) {
   const start = new Date(event.start);
   return `${dateFormat.format(start)} · ${timeFormat.format(start)}`;
 }
+const away = (event) => (event.distance_km < 1.5 ? "near home" : `${event.distance_km} km from home`);
 const price = (event) => (event.price_usd ? `$${event.price_usd}` : "Free");
 const escapeHtml = (text) => String(text).replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[ch]);
 const chips = (event, count) => `<div class="chips">${event.reasons.slice(0, count).map((r) => `<span class="chip">${escapeHtml(r)}</span>`).join("")}</div>`;
@@ -209,7 +212,7 @@ function fillCard(event) {
       <p class="summary">${escapeHtml(event.summary)}</p>
       <p class="details">${escapeHtml(event.details)}</p>
       <dl class="facts">
-        <dt>Where</dt><dd>${escapeHtml(event.venue)}, ${event.distance_km} km from home</dd>
+        <dt>Where</dt><dd>${escapeHtml(event.venue)}, ${away(event)}</dd>
         <dt>Host</dt><dd>${escapeHtml(event.host)}</dd>
         <dt>Group</dt><dd>${escapeHtml(event.group_size)}${event.first_timer_friendly ? " · first-timers welcome" : ""}</dd>
       </dl>
@@ -223,6 +226,11 @@ function fillCard(event) {
       <button class="more" type="button">Explore more in ${label}</button>`;
   }
   card.querySelector(".more").addEventListener("click", () => openList(event.category));
+  // Drop summary lines until everything fits inside the circle.
+  if (ui.mode === "feed") {
+    let lines = Number(card.style.getPropertyValue("--lines")) || 3;
+    while (card.scrollHeight > card.clientHeight + 1 && lines > 1) card.style.setProperty("--lines", --lines);
+  }
 }
 
 function showCard(visible) {
@@ -345,7 +353,7 @@ function renderList() {
         </div>
         <p class="summary">${escapeHtml(event.summary)}</p>
         ${open ? `<p class="details">${escapeHtml(event.details)}</p>
-          <p class="details">${escapeHtml(event.venue)}, ${event.distance_km} km from home · Host: ${escapeHtml(event.host)} · ${escapeHtml(event.group_size)}${event.first_timer_friendly ? " · first-timers welcome" : ""}</p>
+          <p class="details">${escapeHtml(event.venue)}, ${away(event)} · Host: ${escapeHtml(event.host)} · ${escapeHtml(event.group_size)}${event.first_timer_friendly ? " · first-timers welcome" : ""}</p>
           <a class="raw" href="/api/events/${encodeURIComponent(event.id)}" target="_blank" rel="noopener">Event record</a>` : ""}
         <div class="actions">
           <button class="in" type="button" data-act="signup" aria-pressed="${going}">
