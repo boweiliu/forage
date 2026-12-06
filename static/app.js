@@ -65,13 +65,16 @@ function packSlots() {
   let scale = 1;
   for (let attempt = 0; attempt < 10; attempt++, scale *= 0.9) {
     const random = mulberry32(7);
-    const minD = 44 * k * scale;
-    const maxD = 100 * k * scale;
+    const minD = 38 * k * scale;
+    const maxD = 108 * k * scale;
     const order = [...data.categories].sort((a, b) => b.weight - a.weight);
+    const high = order[0]?.weight ?? 1;
+    const low = order[order.length - 1]?.weight ?? 0;
     const placed = [];
     let ok = true;
     for (const cat of order) {
-      const d = minD + (maxD - minD) * Math.max(0, Math.min(1, cat.weight));
+      // Spread sizes across the range: the best-fitting category is biggest, the weakest smallest.
+      const d = minD + (maxD - minD) * Math.pow((cat.weight - low) / (high - low || 1), 0.8);
       const r = d / 2;
       let best = null;
       for (let i = 0; i < 700; i++) {
@@ -151,7 +154,7 @@ function placeBubbles() {
       label.style.transform = "translateY(-50%)";
     } else {
       label.style.top = `${geometry.d / 2}px`;
-      const fit = (geometry.d * 0.8) / (0.6 * label.textContent.length);
+      const fit = (geometry.d * 0.84) / (0.68 * label.textContent.length);
       label.style.fontSize = `${Math.max(10, Math.min(17, geometry.d / 5.2, fit))}px`;
       label.style.transform = "translateY(-50%)";
     }
