@@ -3,7 +3,7 @@
 ## Sapiens Hackathon
 
 - December 5, 2026
-- Names of contributors: Bowei and Cayden
+- Names of contributors: Bowei and LuggageWizard
 - Track: Thinking
 
 Forage is an early prototype for helping students meet outside their usual circles. The idea is to bring a small group together for one new experience each week.
