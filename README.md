@@ -47,4 +47,4 @@ Non-secret settings (`FORAGE_PUBLIC_URL`, the address links in messages point at
 
 ## Credit
 
-Sapiens Hackathon, December 5, 2026. Bowei and Cayden, Thinking track.
+Sapiens Hackathon, December 5, 2026. Bowei and LuggageWizard, Thinking track.
