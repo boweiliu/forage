@@ -3,7 +3,7 @@
 ## Sapiens Hackathon
 
 - December 5, 2026
-- Names of contributors: Bowei and Cayden
+- Names of contributors: Bowei and LuggageWizard
 - Track: Thinking
 
 ## Run locally
